@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.15 · сборка №59</title>
+<title>Расположение рабочего места — 0.3.16 · сборка №60</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -306,7 +306,7 @@ body.map-expanded{overflow:hidden}
 </div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.15 · Сборка №59 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.16 · Сборка №60 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -466,6 +466,210 @@ const demoEmployees=[
   "department": "Председатель правления — генеральный директор",
   "directorate": "Управление (демо)",
   "phone": "3346"
+ },
+ {
+  "email": "demo-staff-01@example.com",
+  "full_name": "Иванов Сергей Александрович (демо)",
+  "seat_code": "6.04.06",
+  "position": "Начальник управления",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "phone": "3347"
+ },
+ {
+  "email": "demo-staff-02@example.com",
+  "full_name": "Иванов Алексей Дмитриевич (демо)",
+  "seat_code": "6.1",
+  "position": "Заместитель начальника управления",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "phone": "3348"
+ },
+ {
+  "email": "demo-staff-03@example.com",
+  "full_name": "Иванова Дарья Павловна (демо)",
+  "seat_code": "6.2",
+  "position": "Главный специалист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "unit": "Отдел планирования",
+  "phone": "3349"
+ },
+ {
+  "email": "demo-staff-04@example.com",
+  "full_name": "Кузнецова Марина Олеговна (демо)",
+  "seat_code": "6.3",
+  "position": "Ведущий экономист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "unit": "Отдел планирования",
+  "phone": "3350"
+ },
+ {
+  "email": "demo-staff-05@example.com",
+  "full_name": "Смирнов Павел Андреевич (демо)",
+  "seat_code": "6.4",
+  "position": "Начальник отдела",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "unit": "Отдел планирования",
+  "phone": "3351"
+ },
+ {
+  "email": "demo-staff-06@example.com",
+  "full_name": "Попова Екатерина Ильинична (демо)",
+  "seat_code": "6.5",
+  "position": "Главный экономист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "unit": "Отдел планирования",
+  "group": "Группа бюджетирования",
+  "phone": "3352"
+ },
+ {
+  "email": "demo-staff-07@example.com",
+  "full_name": "Соколов Артём Викторович (демо)",
+  "seat_code": "6.6",
+  "position": "Ведущий специалист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "group": "Группа мониторинга",
+  "phone": "3353"
+ },
+ {
+  "email": "demo-staff-08@example.com",
+  "full_name": "Лебедев Максим Игоревич (демо)",
+  "seat_code": "6.7",
+  "position": "Специалист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "group": "Группа мониторинга",
+  "phone": "3354"
+ },
+ {
+  "email": "demo-staff-09@example.com",
+  "full_name": "Морозова Алина Сергеевна (демо)",
+  "seat_code": "6.8",
+  "position": "Экономист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "phone": "3355"
+ },
+ {
+  "email": "demo-staff-10@example.com",
+  "full_name": "Волков Денис Романович (демо)",
+  "seat_code": "6.9",
+  "position": "Главный специалист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "unit": "Отдел отчетности",
+  "phone": "3356"
+ },
+ {
+  "email": "demo-staff-11@example.com",
+  "full_name": "Новикова Ксения Андреевна (демо)",
+  "seat_code": "6.10",
+  "position": "Ведущий специалист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "unit": "Отдел отчетности",
+  "phone": "3357"
+ },
+ {
+  "email": "demo-staff-12@example.com",
+  "full_name": "Фёдоров Андрей Валерьевич (демо)",
+  "seat_code": "6.11",
+  "position": "Начальник управления",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление строительного контроля",
+  "phone": "3358"
+ },
+ {
+  "email": "demo-staff-13@example.com",
+  "full_name": "Романова Ирина Викторовна (демо)",
+  "seat_code": "7.04.14",
+  "position": "Начальник управления",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент экономического планирования и инвестиционных программ",
+  "directorate": "Управление инвестиционных программ",
+  "phone": "3359"
+ },
+ {
+  "email": "demo-staff-14@example.com",
+  "full_name": "Семенов Николай Олегович (демо)",
+  "seat_code": "7.1",
+  "position": "Главный специалист",
+  "legal_entity": "Организация А (демо)",
+  "department": "Департамент экономического планирования и инвестиционных программ",
+  "directorate": "Управление инвестиционных программ",
+  "group": "Группа анализа",
+  "phone": "3360"
+ },
+ {
+  "email": "demo-staff-15@example.com",
+  "full_name": "Павлова Юлия Дмитриевна (демо)",
+  "seat_code": "7.2",
+  "position": "Секретарь",
+  "legal_entity": "Организация А (демо)",
+  "phone": "3361"
+ },
+ {
+  "email": "demo-staff-16@example.com",
+  "full_name": "Иванов Михаил Петрович (демо)",
+  "seat_code": "8.04.13",
+  "position": "Начальник управления",
+  "legal_entity": "Организация Б (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "phone": "3362"
+ },
+ {
+  "email": "demo-staff-17@example.com",
+  "full_name": "Орлова Полина Максимовна (демо)",
+  "seat_code": "8.1",
+  "position": "Специалист",
+  "legal_entity": "Организация Б (демо)",
+  "department": "Департамент капитального строительства",
+  "directorate": "Управление планирования и контроля",
+  "group": "Группа мониторинга",
+  "phone": "3363"
+ },
+ {
+  "email": "demo-staff-18@example.com",
+  "full_name": "Васильева Наталья Олеговна (демо)",
+  "seat_code": "8.04.14",
+  "position": "Руководитель аппарата",
+  "legal_entity": "Организация Б (демо)",
+  "phone": "3364"
+ },
+ {
+  "email": "demo-staff-19@example.com",
+  "full_name": "Никитин Константин Юрьевич (демо)",
+  "seat_code": "9.04.09",
+  "position": "Директор департамента",
+  "legal_entity": "Организация В (демо)",
+  "department": "Департамент закупок, маркетинга и ценообразования",
+  "phone": "3365"
+ },
+ {
+  "email": "demo-staff-20@example.com",
+  "full_name": "Григорьева Ольга Андреевна (демо)",
+  "seat_code": "9.1",
+  "position": "Помощник руководителя",
+  "legal_entity": "Организация В (демо)",
+  "phone": "3366"
  }
 ];
 const ORG_FIELDS=[['legal_entity','Юр. лицо'],['department','Департамент'],['directorate','Управление'],['unit','Отдел'],['group','Группа']];
@@ -473,7 +677,7 @@ function orgValue(p,key){const aliases={legal_entity:['legal_entity','organizati
 function orgPath(p){return ORG_FIELDS.map(([key,label])=>({key,label,value:orgValue(p,key)})).filter(x=>x.value)}
 function orgScope(p,key){const i=ORG_FIELDS.findIndex(x=>x[0]===key);return ORG_FIELDS.slice(0,i+1).map(([k,label])=>({key:k,label,value:orgValue(p,k)}))}
 function orgMatchesScope(p,scope){return scope.every(x=>departmentKey(orgValue(p,x.key))===departmentKey(x.value))}
-for(const [i,p] of demoEmployees.entries()){p.hostname='DEMO-PC-'+String(i+1).padStart(3,'0');p.legal_entity=['Организация А (демо)','Организация Б (демо)','Организация В (демо)'][i%3];if(i%3===0)p.unit='Отдел (демо)';if(i%6===0)p.group='Группа (демо)'}
+for(const [i,p] of demoEmployees.entries()){p.hostname='DEMO-PC-'+String(i+1).padStart(3,'0');if(!p.legal_entity){p.legal_entity=['Организация А (демо)','Организация Б (демо)','Организация В (демо)'][i%3];if(i%3===0)p.unit='Отдел (демо)';if(i%6===0)p.group='Группа (демо)'}}
 let directoryState=null,directoryPageSize=10;
 // Portal deployment: change enabled to true, keep secrets on the server.
 const RG_MAGNET_CONFIG=Object.freeze({enabled:false,base:'/api/rg-magnet',intervalMs:900000,demoFallback:false,reportsEnabled:false,reportsBase:'/api/reports'});
@@ -501,7 +705,7 @@ function setEmployees(records){
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||emails.has(email))throw Error('Некорректная или повторная почта: строка '+(i+1));
   if(seat_code&&codes.has(seat_code))throw Error('Повторное место: '+seat_code);
   if(email)emails.add(email);if(seat_code)codes.add(seat_code);
-  const obj={email,employee_id:String(p.employee_id??email),location_floor:p.location_floor??null,seat_code,visibility:visibilityValue(p.visibility),seat_code_source:seat_code};if(normalizeCode(obj.seat_code_source)!==seat_code)obj.seat_code_source=seat_code;for(const k of ['full_name','position','department','directorate','phone','birthday'])obj[k]=String(p[k]??'');for(const key of ['legal_entity','unit','group'])obj[key]=orgValue(p,key);obj.hostname=cleanHostname(p.hostname);
+  const obj={email,employee_id:String(p.employee_id??email),location_floor:p.location_floor??null,seat_code,visibility:visibilityValue(p.visibility),seat_code_source:seat_code};if(normalizeCode(obj.seat_code_source)!==seat_code)obj.seat_code_source=seat_code;for(const k of ['full_name','position','phone','birthday'])obj[k]=String(p[k]??'').trim();for(const [key] of ORG_FIELDS)obj[key]=orgValue(p,key);obj.hostname=cleanHostname(p.hostname);
   return obj;
  });
  employees=next;selectedCode=null;targetCode=null;profile=null;cardOpen=false;$('mapPanel').hidden=false;message('');paintSelection();showCard();renderQuickPeople();clearResults();if(adminReady)refreshAdmin();renderFloorDepartments();return next.length;
@@ -532,7 +736,7 @@ function showCard(){
  $('personLocation').textContent=level==='floor'&&p?.seat_code?seatFloor(p.seat_code)+' этаж':level==='full'&&code?seatFloor(code)+' этаж'+(s?' · '+wing(s):''):'';
  const info=$('personInfo');info.replaceChildren();
  for(const [key,title] of [...ORG_FIELDS,['email','Почта'],['birthday','День рождения'],['phone','Телефон']]){
-  if(!p||!p[key])continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;if(ORG_FIELDS.some(x=>x[0]===key))dd.append(directoryLink(p[key],()=>openOrgDirectory(p,key)));else dd.textContent=key==='phone'?displayOfficePhone(p[key]):p[key];info.append(dt,dd);
+  if(!p)continue;const isOrg=ORG_FIELDS.some(x=>x[0]===key),value=isOrg?orgValue(p,key):String(p[key]??'').trim();if(!value)continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;if(isOrg)dd.append(directoryLink(value,()=>openOrgDirectory(p,key)));else dd.textContent=key==='phone'?displayOfficePhone(value):value;info.append(dt,dd);
  }
  if(p&&level==='full'&&hostnameAdminAllowed()){const dt=document.createElement('dt'),dd=document.createElement('dd'),v=document.createElement('span');dt.className='hostname-mobile-label';dt.textContent='ПК (hostname)';dd.className='hostname-mobile-value';v.className='hostname-value';const b=document.createElement('button');b.type='button';b.className='hostname-copy';bindHostnameValue(b,hostname);v.append(b);dd.append(v);info.append(dt,dd)}
  updateQuickSelection();
@@ -629,7 +833,7 @@ function personButton(p){
  const b=document.createElement('button');b.type='button';b.className='quick-person';b.setAttribute('aria-pressed',String(p===profile));
  const name=document.createElement('span'),code=document.createElement('small');name.textContent=p.full_name||p.email||'Сотрудник';const phone=shortOfficePhone(p.phone);code.textContent=[locationText(p),phone].filter(Boolean).join(' · ');b.append(name,code);b.onclick=()=>selectEmployee(p);return b;
 }
-function rgQuickRecords(){const people=publicPeople();return rgState.mode==='demo'?people.filter(p=>demoEmployees.some(d=>d.email===p.email)):rgState.history.map(id=>people.find(p=>p.employee_id===id)).filter(Boolean)}
+function rgQuickRecords(){const people=publicPeople();return rgState.mode==='demo'?people.filter(p=>demoEmployees.some(d=>d.email===p.email)).slice(0,10):rgState.history.map(id=>people.find(p=>p.employee_id===id)).filter(Boolean)}
 function renderQuickPeople(){const box=$('quickPeople');box.replaceChildren();const records=rgQuickRecords(),real=rgState.mode==='live'||rgState.mode==='stale';$('rgRecentHead').hidden=!real||!records.length;box.setAttribute('aria-label',real?'Недавний поиск':'Тестовые сотрудники');for(const p of records)box.append(personButton(p))}
 function updateQuickSelection(){const people=rgQuickRecords();Array.from($('quickPeople').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(people[i]===profile)))}
 function rgHistoryKey(){return 'rg-recent-v1:'+encodeURIComponent(rgState.userId)}
@@ -1063,7 +1267,7 @@ async function readEmployeeWorkbook(buffer){
  const alias={'электронная почта':'email','эл. почта':'email','e-mail':'email','номер телефона':'phone','юрлицо':'legal_entity','юр.лицо':'legal_entity','юридическое лицо':'legal_entity','организация':'legal_entity','отдел/группа':'unit','отдел / группа':'unit'};
  const mapping=new Map();
  for(const [i,c] of header){const name=norm(c.value),key=EMPLOYEE_COLUMNS.find(x=>norm(x[0])===name||x[1]===name)?.[1]||alias[name];if(key){if([...mapping.values()].includes(key))throw Error('Повторная колонка: '+c.value);mapping.set(i,key)}}
- const missing=EMPLOYEE_COLUMNS.filter(c=>!['visibility','hostname','legal_entity','unit','group'].includes(c[1])&&![...mapping.values()].includes(c[1]));
+ const missing=EMPLOYEE_COLUMNS.filter(c=>!['visibility','hostname',...ORG_FIELDS.map(x=>x[0])].includes(c[1])&&![...mapping.values()].includes(c[1]));
  if(missing.length)throw Error('Не хватает колонок: '+missing.map(c=>c[0]).join(', ')+'. Используйте шаблон выгрузки.');
  const result=[],errors=[];
  if(rows.length>10001)throw Error('Поддерживается до 10 000 строк сотрудников.');
@@ -1089,13 +1293,13 @@ function normalizeRecord(p){
  if(code&&!validMappedSeat(code))throw Error('Место '+raw+' не нанесено на доступную схему.');
  const birthday=String(p.birthday??'').trim();
  if(birthday){const m=birthday.match(/^(\d{2})\.(\d{2})$/),day=m?Number(m[1]):0,month=m?Number(m[2]):0;const max=[31,29,31,30,31,30,31,31,30,31,30,31][month-1]||0;if(day<1||day>max)throw Error('День рождения должен быть в формате ДД.ММ.')}
- const obj={email,seat_code:code,seat_code_source:code,visibility:visibilityValue(p.visibility)};for(const k of ['full_name','position','department','directorate','phone','birthday'])obj[k]=String(p[k]??'').trim();for(const key of ['legal_entity','unit','group'])obj[key]=orgValue(p,key);obj.hostname=cleanHostname(p.hostname);return obj;
+ const obj={email,seat_code:code,seat_code_source:code,visibility:visibilityValue(p.visibility)};for(const k of ['full_name','position','phone','birthday'])obj[k]=String(p[k]??'').trim();for(const [key] of ORG_FIELDS)obj[key]=orgValue(p,key);obj.hostname=cleanHostname(p.hostname);return obj;
 }
 function checkImport(data,base=employees){
  const errors=data.errors.slice(),seen=new Set(),existing=new Map(base.map(p=>[p.email,p])),next=new Map(existing),lineByEmail=new Map();
  let added=0,updated=0,unchanged=0;
  for(const {line,p} of data.rows){
-  try{const previous=existing.get(normalizeEmail(p.email));const obj=normalizeRecord({...p,legal_entity:p.legal_entity??previous?.legal_entity??'',unit:p.unit??previous?.unit??'',group:p.group??previous?.group??'',hostname:p.hostname??previous?.hostname??'',visibility:String(p.visibility??'').trim()||previous?.visibility||'full'});if(seen.has(obj.email))throw Error('Повторный email '+obj.email);seen.add(obj.email);lineByEmail.set(obj.email,line);
+  try{const previous=existing.get(normalizeEmail(p.email));const obj=normalizeRecord({...p,hostname:p.hostname??previous?.hostname??'',visibility:String(p.visibility??'').trim()||previous?.visibility||'full'});if(seen.has(obj.email))throw Error('Повторный email '+obj.email);seen.add(obj.email);lineByEmail.set(obj.email,line);
    const old=existing.get(obj.email);
    if(!old)added++;else if(EMPLOYEE_COLUMNS.every(([,key])=>String(old[key]??(key==='visibility'?'full':''))===String(obj[key]??''))&&String(old.seat_code_source??old.seat_code??'')===obj.seat_code_source)unchanged++;else updated++;
    next.set(obj.email,obj);
@@ -2631,7 +2835,7 @@ function rgNormalize(payload){
   if(visibility==='floor'&&p.location_floor!==null&&p.location_floor!==undefined){const f=Number(p.location_floor);if(Number.isInteger(f)&&allFloors.includes(f))location_floor=f}
   if(visibility==='full'&&raw&&(!seat_code||!validMappedSeat(seat_code))){seat_code='';errors++}else if(visibility==='full'&&!raw)unassigned++;
   if(seat_code)counts.set(seat_code,(counts.get(seat_code)||0)+1);
-  rows.push({employee_id,email,full_name,seat_code,location_floor,visibility,position:String(p.position??''),legal_entity:orgValue(p,'legal_entity'),department:String(p.department??''),directorate:String(p.directorate??''),unit:orgValue(p,'unit'),group:orgValue(p,'group'),phone:String(p.phone??''),birthday:String(p.birthday??''),hostname:rgState.isAdmin&&visibility==='full'?cleanHostname(p.hostname):''});
+  rows.push({employee_id,email,full_name,seat_code,location_floor,visibility,position:String(p.position??'').trim(),legal_entity:orgValue(p,'legal_entity'),department:orgValue(p,'department'),directorate:orgValue(p,'directorate'),unit:orgValue(p,'unit'),group:orgValue(p,'group'),phone:String(p.phone??'').trim(),birthday:String(p.birthday??'').trim(),hostname:rgState.isAdmin&&visibility==='full'?cleanHostname(p.hostname):''});
  }
  for(const p of rows)if(p.seat_code&&counts.get(p.seat_code)>1){p.seat_code='';errors++}
  return {rows,stats:{received:rows.length,mapped:rows.filter(p=>p.seat_code).length,unassigned,errors},updated_at:payload.updated_at}
