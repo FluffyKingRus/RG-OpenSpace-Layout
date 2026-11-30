@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.13 · сборка №57</title>
+<title>Расположение рабочего места — 0.3.14 · сборка №58</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -41,7 +41,7 @@
 /* Portrait: the map reaches the right edge of the module, controls remain above it. */
 .quick-people{display:flex;flex-wrap:nowrap;gap:6px;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:4px;overscroll-behavior-x:contain;touch-action:pan-x}
 .quick-people .quick-person{flex:0 0 auto;min-width:138px;max-width:220px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.quick-people .quick-person span{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.quick-people .quick-person span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 .quick-people .quick-person small{white-space:nowrap}
 .export-row{display:flex;justify-content:flex-end;align-items:center;gap:8px}
 .export-button{display:inline-flex;align-items:center;gap:6px}
@@ -181,8 +181,7 @@ body.map-expanded{overflow:hidden}
 <body>
 <main class="page">
 <section class="profile-preview" aria-label="Демонстрационный выбор сотрудника">
-<form id="searchForm" class="search-form" role="search"><div class="search-input-wrap"><input type="search" id="employeeSearch" placeholder="ФИО, место, hostname, оборудование" autocomplete="off" aria-label="Поиск по ФИО, email, рабочему месту, hostname, IP или ID принтера, названию холодильника"><button type="button" id="clearEmployeeSearch" aria-label="Очистить поиск" title="Очистить поиск">×</button></div><button type="submit">Найти</button></form>
-<div class="unified-search-hint">Сотрудники · рабочие места · ПК · принтеры · холодильники</div>
+<form id="searchForm" class="search-form" role="search"><div class="search-input-wrap"><input type="search" id="employeeSearch" placeholder="ФИО, место, телефон, подразделение" autocomplete="off" aria-label="Поиск по ФИО, месту, телефону, подразделению, электронной почте и оборудованию"><button type="button" id="clearEmployeeSearch" aria-label="Очистить поиск" title="Очистить поиск">×</button></div><button type="submit">Найти</button></form>
 <div id="rgDataNotice" class="rg-integration-banner" role="status">Демонстрационный режим. На схеме отображаются тестовые сотрудники. Для отображения актуальных данных необходимо заполнить сведения о рабочих местах в 1С Магнит и подключить интеграцию.</div>
 <div id="rgRecentHead" class="rg-recent-head" hidden><strong>Недавний поиск</strong><button class="control" id="rgClearRecent" type="button">Очистить</button></div>
 <div class="quick-people" id="quickPeople" aria-label="Тестовые сотрудники"></div>
@@ -293,7 +292,7 @@ body.map-expanded{overflow:hidden}
 </div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.13 · Сборка №57 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.14 · Сборка №58 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -330,7 +329,7 @@ let seats=[],zoneRefs=new Map(),flipped=false,selectedCode=null,targetCode=null,
 const demoEmployees=[
  {
   "email": "employee1@example.com",
-  "full_name": "Анна Иванова (демо)",
+  "full_name": "Иванова Анна Сергеевна (демо)",
   "seat_code": "6.80",
   "position": "Главный специалист",
   "department": "Департамент капитального строительства",
@@ -340,7 +339,7 @@ const demoEmployees=[
  },
  {
   "email": "employee2@example.com",
-  "full_name": "Александр Петров (демо)",
+  "full_name": "Петров Александр Викторович (демо)",
   "seat_code": "6.164",
   "position": "Специалист",
   "department": "Департамент контроля и управления рисками",
@@ -349,7 +348,7 @@ const demoEmployees=[
  },
  {
   "email": "employee3@example.com",
-  "full_name": "Мария Соколова (демо)",
+  "full_name": "Соколова Мария Андреевна (демо)",
   "seat_code": "3.73",
   "position": "Специалист",
   "department": "Департамент безопасности",
@@ -357,7 +356,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-3@example.com",
-  "full_name": "Дмитрий Орлов (демо)",
+  "full_name": "Орлов Дмитрий Олегович (демо)",
   "seat_code": "3.20",
   "position": "Специалист",
   "department": "Департамент ситуационного управления и безопасности производства",
@@ -366,7 +365,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-4@example.com",
-  "full_name": "Елена Волкова (демо)",
+  "full_name": "Волкова Елена Игоревна (демо)",
   "seat_code": "4.54",
   "position": "Специалист",
   "department": "Департамент реализации производственных программ",
@@ -375,7 +374,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-5@example.com",
-  "full_name": "Илья Морозов (демо)",
+  "full_name": "Морозов Илья Алексеевич (демо)",
   "seat_code": "5.90",
   "position": "Специалист",
   "department": "Департамент инноваций",
@@ -384,7 +383,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-6@example.com",
-  "full_name": "Ольга Крылова (демо)",
+  "full_name": "Крылова Ольга Владимировна (демо)",
   "seat_code": "6.135",
   "position": "Специалист",
   "department": "Департамент внутреннего аудита",
@@ -393,7 +392,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-7@example.com",
-  "full_name": "Никита Беляев (демо)",
+  "full_name": "Беляев Никита Максимович (демо)",
   "seat_code": "7.173",
   "position": "Специалист",
   "department": "Департамент корпоративного учета и отчетности",
@@ -402,7 +401,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-8@example.com",
-  "full_name": "Виктория Лебедева (демо)",
+  "full_name": "Лебедева Виктория Романовна (демо)",
   "seat_code": "8.205",
   "position": "Специалист",
   "department": "Аппарат председателя правления — генерального директора",
@@ -411,7 +410,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-9@example.com",
-  "full_name": "Артём Громов (демо)",
+  "full_name": "Громов Артём Евгеньевич (демо)",
   "seat_code": "9.11",
   "position": "Специалист",
   "department": "Департамент закупок, маркетинга и ценообразования",
@@ -420,7 +419,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-10@example.com",
-  "full_name": "София Котова (демо)",
+  "full_name": "Котова София Павловна (демо)",
   "seat_code": "10.04.20",
   "position": "Руководитель (демо)",
   "department": "Руководство",
@@ -429,7 +428,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-11@example.com",
-  "full_name": "Роман Синицын (демо)",
+  "full_name": "Синицын Роман Валерьевич (демо)",
   "seat_code": "11.04.08",
   "position": "Руководитель (демо)",
   "department": "Руководство",
@@ -438,7 +437,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-12@example.com",
-  "full_name": "Наталья Зайцева (демо)",
+  "full_name": "Зайцева Наталья Михайловна (демо)",
   "seat_code": "12.04.02",
   "position": "Руководитель (демо)",
   "department": "Правление",
@@ -447,7 +446,7 @@ const demoEmployees=[
  },
  {
   "email": "demo-floor-13@example.com",
-  "full_name": "Павел Рябов (демо)",
+  "full_name": "Рябов Павел Николаевич (демо)",
   "seat_code": "13.04.01",
   "position": "Руководитель (демо)",
   "department": "Председатель правления — генеральный директор",
@@ -495,7 +494,8 @@ function paintSelection(){
 }
 function displayOfficePhone(value){const raw=String(value??'').trim();return /^\d{4}$/.test(raw)?'+7 (495) 122-05-55 (001) '+raw:raw}
 function cleanHostname(value){return typeof value==='string'?value.trim().slice(0,253):''}
-function employeeHostname(p){return p&&visibleLevel(p)==='full'?cleanHostname(p.hostname):''}
+function hostnameAdminAllowed(){return adminOpen&&(!RG_MAGNET_CONFIG.enabled||rgState.isAdmin)}
+function employeeHostname(p){return hostnameAdminAllowed()&&p&&visibleLevel(p)==='full'?cleanHostname(p.hostname):''}
 let hostnameToastTimer=null;
 function hostnameFeedback(text){let toast=$('hostnameToast');if(!toast){toast=document.createElement('div');toast.id='hostnameToast';toast.className='hostname-toast';toast.setAttribute('role','status');document.body.append(toast)}toast.textContent=text;toast.hidden=false;clearTimeout(hostnameToastTimer);hostnameToastTimer=setTimeout(()=>{toast.hidden=true},2000)}
 async function copyHostnameValue(value){if(!value)return;try{let copied=false;if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(value);copied=true}catch{}}if(!copied){const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{if(!document.execCommand('copy'))throw Error('copy')}finally{t.remove()}}hostnameFeedback('Hostname скопирован')}catch{hostnameFeedback('Не удалось скопировать hostname')}}
@@ -503,7 +503,7 @@ function bindHostnameValue(node,value){node.textContent=value||'Не указа�
 function showCard(){
  screenDirty=true;updateSeatNote();
  const code=targetCode,s=findSeat(code),p=profile,level=visibleLevel(p);
- const hostname=employeeHostname(p);$('cardHostname').hidden=!cardOpen||!p||level!=='full';bindHostnameValue($('cardHostnameValue'),hostname);
+ const hostname=employeeHostname(p);$('cardHostname').hidden=!cardOpen||!p||level!=='full'||!hostnameAdminAllowed();bindHostnameValue($('cardHostnameValue'),hostname);
  $('employeeCard').hidden=!cardOpen||(!s&&!p);if(!cardOpen||(!s&&!p)){for(const id of ['cardCode','personName','personPosition','personLocation','avatar'])$(id).textContent='';$('personInfo').replaceChildren();return}
  $('cardCode').textContent=p&&level!=='full'?(level==='floor'?'Точное место скрыто':'Расположение скрыто'):code?'Рабочее место '+code:'Рабочее место не назначено';
  const name=p?(p.full_name||'Сотрудник'):'Нет доступных сведений о сотруднике';
@@ -514,7 +514,7 @@ function showCard(){
  for(const [key,title] of [['department','Департамент'],['directorate','Управление'],['email','Почта'],['birthday','День рождения'],['phone','Телефон']]){
   if(!p||!p[key])continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;dd.textContent=key==='phone'?displayOfficePhone(p[key]):p[key];info.append(dt,dd);
  }
- if(p&&level==='full'){const dt=document.createElement('dt'),dd=document.createElement('dd'),v=document.createElement('span');dt.className='hostname-mobile-label';dt.textContent='ПК (hostname)';dd.className='hostname-mobile-value';v.className='hostname-value';const b=document.createElement('button');b.type='button';b.className='hostname-copy';bindHostnameValue(b,hostname);v.append(b);dd.append(v);info.append(dt,dd)}
+ if(p&&level==='full'&&hostnameAdminAllowed()){const dt=document.createElement('dt'),dd=document.createElement('dd'),v=document.createElement('span');dt.className='hostname-mobile-label';dt.textContent='ПК (hostname)';dd.className='hostname-mobile-value';v.className='hostname-value';const b=document.createElement('button');b.type='button';b.className='hostname-copy';bindHostnameValue(b,hostname);v.append(b);dd.append(v);info.append(dt,dd)}
  updateQuickSelection();
 }
 function pick(code){
@@ -541,7 +541,7 @@ function updateSeatNote(){
  $('notePosition').textContent=allowed?p.position||'':'';$('notePosition').hidden=!$('notePosition').textContent;
  $('noteDepartment').textContent=allowed?[p.department,p.directorate].filter(Boolean).join(' · '):'';$('noteDepartmentRow').hidden=!$('noteDepartment').textContent;
  $('notePhone').textContent=allowed?p.phone||'Не указан':'';$('notePhoneRow').hidden=!allowed;
- $('noteHostnameRow').hidden=!allowed;bindHostnameValue($('noteHostname'),allowed?employeeHostname(p):'');
+ $('noteHostnameRow').hidden=!allowed||!hostnameAdminAllowed();bindHostnameValue($('noteHostname'),allowed?employeeHostname(p):'');
  updateNoteSide(s);screenDirty=true;
 }
 function updateNoteSide(s){
@@ -647,11 +647,18 @@ function focusEquipment(item){
  requestAnimationFrame(()=>{if(node.isConnected){equipmentShow(node,true);node.classList.add('equipment-found');setTimeout(()=>node.classList.remove('equipment-found'),3000)}});return true
 }
 function equipmentResultButton(item){const b=document.createElement('button');b.type='button';b.className='quick-person equipment-search-result';const name=document.createElement('span'),detail=document.createElement('small');name.textContent=(item.kind==='printer'?'▣ ':'▤ ')+item.title;detail.textContent=item.floor+' этаж · '+item.detail;b.append(name,detail);b.onclick=()=>focusEquipment(item);return b}
+function employeeMatchesQuery(p,query){
+ const q=searchText(query),terms=q.split(/\s+/),phone=String(p.phone??''),short=shortOfficePhone(phone),formatted=displayOfficePhone(phone),digits=v=>String(v).replace(/\D/g,'');
+ const text=searchText([p.full_name,p.email,p.department,p.directorate,phone,short,formatted,digits(phone),digits(short),digits(formatted),employeeHostname(p)].join(' '));
+ if(terms.every(t=>text.includes(t)))return true;
+ if(/^\+?[\d()\s-]+$/.test(q)&&digits(q).length>=4)return [phone,short,formatted].some(v=>digits(v).includes(digits(q)));
+ return false;
+}
 function searchPeople(){
  const query=searchText($('employeeSearch').value);clearResults();message('');
- if(!query){message('Введите ФИО, email, номер места, hostname, IP / ID принтера или название холодильника.');return}
+ if(!query){message('Введите ФИО, номер места, телефон, подразделение, email, IP / ID принтера или название холодильника.'+(hostnameAdminAllowed()?' Также доступен поиск по hostname.':''));return}
  if(!$('ed-bar').hidden||assigningSeat){message('Завершите редактирование перед поиском.');return}
- const terms=query.split(/\s+/),matches=publicPeople().filter(p=>{const t=searchText([p.full_name,p.email,employeeHostname(p)].join(' '));return terms.every(q=>t.includes(q))}),objects=equipmentMatches(query,localModels.values());
+ const matches=publicPeople().filter(p=>employeeMatchesQuery(p,query)),objects=equipmentMatches(query,localModels.values());
  const exact=objects.filter(o=>o.terms.some(v=>searchText(v)===query));const exactPeople=matches.filter(p=>searchText(employeeHostname(p))===query||searchText(p.email)===query);
  if(exact.length===1&&!exactPeople.length){focusEquipment(exact[0]);return}
  if(normalizeCode(query)&&validMappedSeat(query)&&!exact.length&&!exactPeople.length){searchSeat(query);return}
@@ -2569,7 +2576,7 @@ function rgNormalize(payload){
   if(visibility==='floor'&&p.location_floor!==null&&p.location_floor!==undefined){const f=Number(p.location_floor);if(Number.isInteger(f)&&allFloors.includes(f))location_floor=f}
   if(visibility==='full'&&raw&&(!seat_code||!validMappedSeat(seat_code))){seat_code='';errors++}else if(visibility==='full'&&!raw)unassigned++;
   if(seat_code)counts.set(seat_code,(counts.get(seat_code)||0)+1);
-  rows.push({employee_id,email,full_name,seat_code,location_floor,visibility,position:String(p.position??''),department:String(p.department??''),directorate:String(p.directorate??''),phone:String(p.phone??''),birthday:String(p.birthday??''),hostname:visibility==='full'?cleanHostname(p.hostname):''});
+  rows.push({employee_id,email,full_name,seat_code,location_floor,visibility,position:String(p.position??''),department:String(p.department??''),directorate:String(p.directorate??''),phone:String(p.phone??''),birthday:String(p.birthday??''),hostname:rgState.isAdmin&&visibility==='full'?cleanHostname(p.hostname):''});
  }
  for(const p of rows)if(p.seat_code&&counts.get(p.seat_code)>1){p.seat_code='';errors++}
  return {rows,stats:{received:rows.length,mapped:rows.filter(p=>p.seat_code).length,unassigned,errors},updated_at:payload.updated_at}
