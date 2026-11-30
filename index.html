@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.16 · сборка №60</title>
+<title>Расположение рабочего места — 0.3.17 · сборка №61</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -190,6 +190,18 @@ body.map-expanded{overflow:hidden}
 .directory-scope{display:grid;gap:5px;background:#f4f8fc;border-radius:8px;padding:8px}.directory-scope .control{justify-self:start}
 .directory-equipment{display:flex;flex-wrap:wrap;gap:7px}
 @media(max-width:650px){.employee-directory{padding:9px;gap:7px}.directory-row{gap:6px}.directory-row>.control{max-width:100px;font-size:11px;white-space:normal}.directory-name{font-size:13px}.directory-path{font-size:11px}}
+/* Department selection and provisional fire-safety preview */
+.desk.department-selected:not(.selected){fill:#79d6ac!important;stroke:#167c54!important;stroke-width:1.9!important}
+.seat-code.department-selected:not(.selected){fill:#075a39!important;font-weight:800}
+.floor-department-list .directory-link{flex:1;min-width:0}
+.floor-department-list .directory-link[aria-pressed=true]{font-weight:700;color:#08774a}
+.department-selection{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;background:#edf9f2;border:1px solid #b8dfc7;border-radius:8px;color:#176044;font-size:12px;margin:6px 0}
+.safety-preview{display:none;pointer-events:none}.safety-visible .safety-preview{display:inline}
+.safety-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;background:#fff8e9;border:1px solid #e8c98d;border-radius:8px;font-size:12px;line-height:1.4;margin:8px 0;color:#6b4611}
+.safety-legend strong{width:100%;font-size:12px}.safety-legend span{display:inline-flex;align-items:center;gap:4px}
+.safety-legend i{font-style:normal;font-weight:700;color:#b91c28}.safety-legend .green{color:#087b3e}.safety-legend .yellow{color:#805600}
+.stair-tread{stroke:#425264;stroke-width:.7;fill:none}.stair-flight{fill:#f4f6f7;stroke:#536577;stroke-width:.8}
+.safety-route{stroke:#168143;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 2}
 </style>
 </head>
 <body>
@@ -255,6 +267,7 @@ body.map-expanded{overflow:hidden}
 </section>
 <section class="panel" id="mapPanel" aria-label="Схема этажа">
 <div class="map-heading"><h1 class="module-title">Схема размещения</h1><strong class="floor-title" id="floorTitle"></strong></div>
+<div id="departmentSelection" class="department-selection" hidden><span id="departmentSelectionText"></span><button type="button" class="control" id="clearDepartmentSelection">Снять подсветку</button></div><div id="safetyLegend" class="safety-legend" hidden></div>
 <div class="layout">
 <nav class="floors" id="floors" aria-label="Выбор этажа"></nav>
 <div class="map-column">
@@ -300,13 +313,13 @@ body.map-expanded{overflow:hidden}
 <button class="side-button" id="flip" aria-pressed="false" title="Повернуть карту на 180 градусов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6l3 3M21 4v5h-5M21 12a9 9 0 0 1-15 6l-3-3M3 20v-5h5"/></svg><span>180°</span></button>
 <label class="codes-toggle"><input type="checkbox" id="showCodes" checked><span>Показывать <br>коды мест</span></label>
 <label class="codes-toggle" id="officeAnimationToggle" title="Условные декоративные персонажи, не реальные сотрудники"><input type="checkbox" id="officeAnimation"><span>Анимация <br>офиса</span></label>
-<label class="codes-toggle" id="safetyModeToggle" title="Показывать только вручную размещённые обозначения"><input type="checkbox" id="safetyMode"><span>Пожарная <br>безопасность</span></label>
+<label class="codes-toggle" id="safetyModeToggle" title="Пожарные обозначения; демонстрационные данные требуют проверки"><input type="checkbox" id="safetyMode"><span>Пожарная <br>безопасность</span></label>
 <label class="codes-toggle" id="holidayToggle" hidden title="Декорации ближайшего праздника"><input type="checkbox" id="holidayMode"><span>Включить <br>праздник</span><small id="holidayName" hidden></small></label>
 </aside>
 </div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.16 · Сборка №60 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.17 · Сборка №61 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -711,8 +724,9 @@ function setEmployees(records){
  employees=next;selectedCode=null;targetCode=null;profile=null;cardOpen=false;$('mapPanel').hidden=false;message('');paintSelection();showCard();renderQuickPeople();clearResults();if(adminReady)refreshAdmin();renderFloorDepartments();return next.length;
 }
 function paintSelection(){
- let activeZone=null;
- for(const s of seats){const code=s.code.textContent;const sel=code===selectedCode||(!selectedCode&&code===targetCode);const p=findPerson(code);s.desk.classList.toggle('assigned',!!p&&visibleLevel(p)==='full');s.desk.classList.toggle('selected',sel);s.code.classList.toggle('selected',sel);if(sel&&s.zoneId)activeZone=s.zoneId}
+ let activeZone=null;const group=directoryState&&(directoryState.scope||directoryState.floorDepartment)?new Set(directoryRecords(directoryState,publicPeople()).filter(p=>visibleLevel(p)==='full'&&p.seat_code&&seatFloor(p.seat_code)===floor).map(p=>p.seat_code)):new Set();
+ const groupPanel=$('departmentSelection');groupPanel.hidden=!(directoryState&&(directoryState.scope||directoryState.floorDepartment));$('departmentSelectionText').textContent=groupPanel.hidden?'':(directoryState.floorDepartment||directoryState.scope.filter(x=>x.value).at(-1)?.value||'Подразделение')+' · рабочих мест на этаже: '+group.size;
+ for(const s of seats){const code=s.code.textContent;const sel=code===selectedCode||(!selectedCode&&code===targetCode);const p=findPerson(code);s.desk.classList.toggle('assigned',!!p&&visibleLevel(p)==='full');s.desk.classList.toggle('selected',sel);s.code.classList.toggle('selected',sel);s.desk.classList.toggle('department-selected',group.has(code));s.code.classList.toggle('department-selected',group.has(code));if(sel&&s.zoneId)activeZone=s.zoneId}
  for(const [id,node] of zoneRefs)node.classList.toggle('zone-active',id===activeZone);
  $('focus').disabled=!targetCode||!active(seatFloor(targetCode));
 }
@@ -839,7 +853,7 @@ function updateQuickSelection(){const people=rgQuickRecords();Array.from($('quic
 function rgHistoryKey(){return 'rg-recent-v1:'+encodeURIComponent(rgState.userId)}
 function rgSaveHistory(){if(!rgState.userId)return;try{sessionStorage.setItem(rgHistoryKey(),JSON.stringify(rgState.history))}catch{}}
 function rgRemember(p){if(!rgState.userId||!['live','stale'].includes(rgState.mode)||!p.employee_id||p.visibility==='hidden')return;rgState.history=[p.employee_id,...rgState.history.filter(x=>x!==p.employee_id)].slice(0,10);rgSaveHistory();renderQuickPeople()}
-function clearResults(){directoryState=null;$('searchResults').replaceChildren();$('searchResults').hidden=true}
+function clearResults(){directoryState=null;$('searchResults').replaceChildren();$('searchResults').hidden=true;paintSelection()}
 function directoryLink(label,action,name=false){const b=document.createElement('button');b.type='button';b.className='directory-link'+(name?' directory-name':'');b.textContent=label;b.onclick=action;return b}
 function directoryControl(label,action,disabled=false){const b=document.createElement('button');b.type='button';b.className='control';b.textContent=label;b.disabled=disabled;b.onclick=action;return b}
 function directoryShow(p){
@@ -853,15 +867,16 @@ function openOrgDirectory(p,key){
  if(visibleLevel(p)==='hidden'||!orgValue(p,key))return;
  directoryState={scope:orgScope(p,key),query:'',objects:[],page:1,previous:directoryState};message('');renderDirectory();$('searchResults').scrollIntoView({block:'start',behavior:'smooth'});
 }
-function directoryRecords(state,people){return people.filter(p=>state.scope?orgMatchesScope(p,state.scope):employeeMatchesQuery(p,state.query)).sort((a,b)=>String(a.full_name||a.email).localeCompare(String(b.full_name||b.email),'ru')||String(a.email).localeCompare(String(b.email)))}
+function directoryRecords(state,people){return people.filter(p=>state.floorDepartment?employeeInNamedDepartment(p,state.floorDepartment):state.scope?orgMatchesScope(p,state.scope):employeeMatchesQuery(p,state.query)).sort((a,b)=>String(a.full_name||a.email).localeCompare(String(b.full_name||b.email),'ru')||String(a.email).localeCompare(String(b.email)))}
 function directoryPages(total,size,page){const pages=Math.max(1,Math.ceil(total/size)),current=Math.max(1,Math.min(pages,page));return {pages,current,start:(current-1)*size,end:Math.min(current*size,total)}}
 function directoryNode(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e}
 function directoryPath(items,onClick){const path=directoryNode('div','directory-path');items.forEach((x,i)=>{if(!x.value)return;if(path.childNodes.length)path.append(directoryNode('span','directory-separator','›'));const b=directoryLink(x.value,()=>onClick(x,i));b.title=x.label;path.append(b)});return path}
 function renderDirectory(){
  const state=directoryState,box=$('searchResults');if(!state){clearResults();return}
- const matches=directoryRecords(state,publicPeople()),objects=state.objects||[],{pages,current,start,end}=directoryPages(matches.length,directoryPageSize,state.page);state.page=current;box.replaceChildren();box.hidden=false;
- const head=directoryNode('div','directory-head'),title=directoryNode('strong','',(state.scope?'Сотрудники подразделения':'Найдено сотрудников')+': '+matches.length);title.setAttribute('aria-live','polite');
+ const matches=directoryRecords(state,publicPeople()),objects=state.objects||[],{pages,current,start,end}=directoryPages(matches.length,directoryPageSize,state.page);state.page=current;box.replaceChildren();box.hidden=false;paintSelection();
+ const head=directoryNode('div','directory-head'),title=directoryNode('strong','',(state.scope||state.floorDepartment?'Сотрудники подразделения':'Найдено сотрудников')+': '+matches.length);title.setAttribute('aria-live','polite');
  const label=directoryNode('label','directory-size','На странице: '),size=directoryNode('select');size.setAttribute('aria-label','Сотрудников на странице');for(const n of [10,25,50,100]){const o=directoryNode('option','',String(n));o.value=String(n);size.append(o)}size.value=String(directoryPageSize);size.onchange=()=>{directoryPageSize=Number(size.value);state.page=1;renderDirectory()};label.append(size);head.append(title,label);box.append(head);
+ if(state.floorDepartment){const scope=directoryNode('div','directory-scope');scope.append(directoryNode('strong','',state.floorDepartment),directoryControl('← К поиску',()=>{clearResults();$('employeeSearch').focus()}));box.append(scope)}
  if(state.scope){const scope=directoryNode('div','directory-scope');scope.append(directoryPath(state.scope,(x,i)=>{directoryState={...state,scope:state.scope.slice(0,i+1),page:1};renderDirectory()}),directoryControl(state.previous?'← Назад к результатам':'← К поиску',()=>{directoryState=state.previous||null;if(directoryState)renderDirectory();else clearResults()}));box.append(scope)}
  const list=directoryNode('div','directory-list');
  for(const p of matches.slice(start,end)){const row=directoryNode('div','directory-row'),person=directoryNode('div','directory-person');
@@ -1050,9 +1065,18 @@ function special(f){
 }
 const floorDepartmentsData={"1":["Парковка"],"2":["ООО «РусГидро Охрана»","Управление документооборота и контроля, экспедиция","Спортзал","Медицинский кабинет"],"3":["Департамент безопасности","Департамент ситуационного управления и безопасности производства","Дирекция по специальным проектам","Департамент международного сотрудничества и устойчивого развития","Департамент проектного инжиниринга","Специальное управление","Управление мобилизационной работы"],"4":["Департамент реализации производственных программ","Департамент корпоративного управления","Департамент корпоративных финансов","Департамент организации производственной деятельности объектов энергетики ДФО","Департамент технического регулирования","Департамент эксплуатации","Управление строительной инспекции"],"5":["Департамент инноваций","Департамент по управлению персоналом и организационному развитию","Департамент стратегии и перспективного развития","Департамент структурирования активов","Департамент тарифного регулирования и экономического анализа","Юридический департамент","Корпоративный университет гидроэнергетики","АО «Нижне-Бурейская ГЭС»"],"6":["Департамент капитального строительства","Департамент контроля и управления рисками","Департамент внутреннего аудита","АО «УК ГидроОГК»"],"7":["Департамент корпоративного учета и отчетности","Департамент по работе на оптовом рынке электроэнергии и мощности и анализа рынков","Департамент стратегических сделок","Департамент управления имуществом","Департамент экономического планирования и инвестиционных программ","АО «ЭСК РусГидро»","АО «РусГидро ОЦО» отдел по взаимодействию с клиентами"],"8":["Аппарат председателя правления — генерального директора","Департамент информационных технологий и цифрового развития","Департамент корпоративных коммуникаций","Департамент топливообеспечения","ООО «РГЦР»","ООО «РусГидро ИТ Сервис»"],"9":["Департамент закупок, маркетинга и ценообразования","Департамент управления делами","АО «РусГидро Снабжение»","ООО «СНРГ»"],"10":["Руководство"],"11":["Руководство"],"12":["Правление"],"13":["Председатель правления — генеральный директор"]};
 function departmentKey(v){return String(v??'').normalize('NFKC').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/[«»„“”"]/g,'').replace(/\s+/g,' ').trim()}
-function departmentCounts(f,records,canSee,exists){const counts=new Map();for(const p of records){if(!p.seat_code||seatFloor(p.seat_code)!==f||!exists(p.seat_code)||!canSee(p))continue;const key=departmentKey(p.department);if(key)counts.set(key,(counts.get(key)||0)+1)}return counts}
+function employeeInNamedDepartment(p,name){const key=departmentKey(name);return !!key&&orgPath(p).some(x=>departmentKey(x.value)===key)}
+function departmentCounts(f,records,canSee,exists){const counts=new Map();for(const p of records){if(!p.seat_code||seatFloor(p.seat_code)!==f||!exists(p.seat_code)||!canSee(p))continue;for(const key of new Set(orgPath(p).map(x=>departmentKey(x.value)).filter(Boolean)))counts.set(key,(counts.get(key)||0)+1)}return counts}
 function departmentPlural(n){const k=n%10,h=n%100;return n+' '+(k===1&&h!==11?'подразделение':k>=2&&k<=4&&(h<12||h>14)?'подразделения':'подразделений')}
-function renderFloorDepartments(){const root=$('floorDepartmentList'),details=$('floorDepartments'),entries=floorDepartmentsData[floor]||[];details.hidden=!entries.length;$('departmentFloor').textContent=floor+' этаж';$('floorDepartmentCaption').textContent=departmentPlural(entries.length);if(!entries.length){root.replaceChildren();details.open=false;delete details.dataset.key;return}const counts=departmentCounts(floor,employees,p=>adminOpen||['full','floor'].includes(visibleLevel(p)),validMappedSeat),values=entries.map(name=>counts.get(departmentKey(name))||0),key=JSON.stringify([floor,values]);if(details.dataset.key===key)return;details.dataset.key=key;root.replaceChildren();const ul=document.createElement('ul');for(const [i,name] of entries.entries()){const li=document.createElement('li'),label=document.createElement('span'),count=document.createElement('span');label.textContent=name;count.className='department-count';count.textContent=values[i];count.setAttribute('aria-label','Сотрудников: '+values[i]);li.append(label,count);ul.append(li)}root.append(ul)}
+function openFloorDepartment(name){
+ if(!$('ed-bar').hidden||assigningSeat){message('Завершите редактирование перед поиском.');return}
+ directoryState={floorDepartment:name,scope:null,query:'',objects:[],page:1,previous:null};profile=null;targetCode=null;selectedCode=null;cardOpen=false;$('mapPanel').hidden=false;message('');renderDirectory();showCard();fit();renderFloorDepartments();$('searchResults').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function renderFloorDepartments(){
+ const root=$('floorDepartmentList'),details=$('floorDepartments'),people=publicPeople(),counts=departmentCounts(floor,people,p=>visibleLevel(p)==='full',validMappedSeat),entries=[...(floorDepartmentsData[floor]||[])];const known=new Set(entries.map(departmentKey));for(const p of people){if(visibleLevel(p)!=='full'||!p.seat_code||seatFloor(p.seat_code)!==floor)continue;const name=orgValue(p,'department')||orgValue(p,'directorate')||orgValue(p,'legal_entity');if(name&&!known.has(departmentKey(name))){entries.push(name);known.add(departmentKey(name))}}
+ details.hidden=!entries.length;$('departmentFloor').textContent=floor+' этаж';$('floorDepartmentCaption').textContent=departmentPlural(entries.length);if(!entries.length){root.replaceChildren();details.open=false;delete details.dataset.key;return}const values=entries.map(name=>counts.get(departmentKey(name))||0),key=JSON.stringify([floor,entries,values,directoryState?.floorDepartment]);if(details.dataset.key===key)return;details.dataset.key=key;root.replaceChildren();const ul=document.createElement('ul');for(const [i,name] of entries.entries()){const li=document.createElement('li'),label=directoryLink(name,()=>openFloorDepartment(name)),count=document.createElement('span');label.setAttribute('aria-pressed',String(directoryState?.floorDepartment===name));count.className='department-count';count.textContent=values[i];count.setAttribute('aria-label','Сотрудников: '+values[i]);li.append(label,count);ul.append(li)}root.append(ul)
+}
+$('clearDepartmentSelection').onclick=()=>{clearResults();renderFloorDepartments()};
 function render(resetView=true){localModel=modelForFloor(floor);const rebuild=renderedFloor!==floor;if(rebuild){equipmentHide();drawing.replaceChildren();seats=[];zoneRefs.clear();}$('soon').hidden=active(floor);svg.style.visibility=active(floor)?'visible':'hidden';$('floorTitle').textContent=floor+' этаж';$('floorTitle').setAttribute('title',localModel?.typicalCopy?'Типовая копия шестого этажа':localModel?.outlineOnly?'Условная компоновка':'');renderFloorDepartments();document.querySelectorAll('.floor').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.floor)===floor)));for(const id of ['minus','plus','reset','flip'])$(id).disabled=!active(floor);$('full').disabled=false;if(rebuild){if(active(floor)){if(localModel&&floor===localModel.floor){renderLocalFloor(localModel)}else{if(floor>=4&&floor<=9)standard();else special(floor);assignCodes()}}renderedFloor=floor;applyOrientation()}$('showCodes').disabled=!active(floor);syncCodes();paintSelection();showCard();if(resetView)fit();if(active(floor))rememberFloor(floor)}
 // Camera math is independent of DOM layout. Read viewport dimensions once per gesture.
 let screenBox=null,screenDirty=true,paintFrame=null,lastViewKey='',lastZoom='';
@@ -1630,16 +1654,12 @@ function localRoomFurniture(r,g){
   const startY=y+Math.min(14,h*.28),endY=y+h*.76,depth=Math.min(9,w*.23),n=Math.max(2,Math.floor((endY-startY)/6)),unit=(endY-startY)/n;
   for(const k of [.31,.69])for(let i=0;i<n;i++){const xx=x+w*k-depth/2,yy=startY+i*unit;if(R(xx,yy,depth,Math.max(1,unit-.55),'room-table'))el('line',{x1:x+w*k+depth*.22,y1:yy+unit*.34,x2:x+w*k+depth*.22,y2:yy+unit*.66,stroke:'#8797a0','stroke-width':.55},g)}
  }else if(r.type==='stairs'){
-  if(r.stairLayout==='three-clockwise'){
-   const a=x+4,b=y+4,c=x+w-4,e=y+h-7,t=Math.min((c-a)*.28,(e-b)*.28);
-   const runs=[[a,b+t,t,e-b-t],[a+t,b,c-a-2*t,t],[c-t,b+t,t,e-b-t]];
-   for(const [xx,yy,ww,hh] of runs){rect(xx,yy,ww,hh,'fixture',g);const vertical=hh>ww;for(let i=1;i<9;i++){const k=i/9;el('line',{x1:vertical?xx:xx+ww*k,y1:vertical?yy+hh*k:yy,x2:vertical?xx+ww:xx+ww*k,y2:vertical?yy+hh*k:yy+hh,class:'stair-step'},g)}}
-   rect(a,b,t,t,'fixture',g);rect(c-t,b,t,t,'fixture',g);
-   const lx=a+t/2,rx=c-t/2,top=b+t/2,bot=e-2;el('path',{d:'M'+lx+' '+bot+' V'+top+' H'+rx+' V'+bot+' m-2 -3 l2 3 l2 -3',fill:'none',stroke:'#607b90','stroke-width':1.1,'stroke-linecap':'round','stroke-linejoin':'round'},g);
-   occupied.push(...runs.map(([xx,yy,ww,hh])=>[xx,yy,xx+ww,yy+hh]));
-  }else{
-  let xx=x+w*.22,yy=y+4,ww=w*.56,hh=h*.61;let drawn=R(xx,yy,ww,hh,'fixture');if(!drawn){ww=w*.44;hh=h*.42;for(const fx of [.12,.44,.28]){if(drawn)break;for(const fy of [.10,.43,.27]){xx=x+w*fx;yy=y+h*fy;if(R(xx,yy,ww,hh,'fixture')){drawn=true;break}}}}if(drawn){for(let i=1;i<10;i++)el('line',{x1:xx,y1:yy+hh*i/10,x2:xx+ww,y2:yy+hh*i/10,class:'stair-step'},g);el('path',{d:'M'+(xx+ww/2)+' '+(yy+hh*.82)+' V'+(yy+hh*.15)+' l-2 3 m2 -3 l2 3',stroke:'#607b90','stroke-width':.8,fill:'none'},g)}
-  }
+  const pad=Math.min(3,w*.09,h*.09),xx=x+pad,yy=y+pad,ww=w-2*pad,hh=h-2*pad,vertical=hh>=ww;
+  const g2=el('g',{'data-stair-treads':'true'},g);
+  const gap=Math.min(2.2,(vertical?ww:hh)*.09),landing=Math.min(8,(vertical?hh:ww)*.18);
+  if(vertical){const run=(ww-gap)/2;for(let j=0;j<2;j++){const ax=xx+j*(run+gap),ay=yy+landing,dh=hh-2*landing;rect(ax,ay,run,dh,'stair-flight',g2);for(let i=1;i<12;i++)el('line',{x1:ax,y1:ay+dh*i/12,x2:ax+run,y2:ay+dh*i/12,class:'stair-tread'},g2)}rect(xx,yy,ww,landing,'stair-flight',g2);rect(xx,yy+hh-landing,ww,landing,'stair-flight',g2)}
+  else{const run=(hh-gap)/2;for(let j=0;j<2;j++){const ay=yy+j*(run+gap),ax=xx+landing,dw=ww-2*landing;rect(ax,ay,dw,run,'stair-flight',g2);for(let i=1;i<12;i++)el('line',{x1:ax+dw*i/12,y1:ay,x2:ax+dw*i/12,y2:ay+run,class:'stair-tread'},g2)}rect(xx,yy,landing,hh,'stair-flight',g2);rect(xx+ww-landing,yy,landing,hh,'stair-flight',g2)}
+  occupied.push([xx,yy,xx+ww,yy+hh]);
  }else if(r.type==='lifts'){
   const pad=Math.min(3,w*.065,h*.13),gap=Math.min(3,w*.065),cw=(w-2*pad-2*gap)/3,ch=h-2*pad-1.6;
   ['Л1','Л2','Л3 (ПП)'].forEach((name,i)=>{
@@ -1914,6 +1934,63 @@ function renderTurnstiles(m){
   const t=el('text',{x:p.x+p.w/2,y:p.y+p.h+4.5,class:'local-room-label','font-size':4.4},g);t.textContent='Турникеты';
  }
 }
+
+/* Photo registration: reference floor 6, approximate transfer from rotated evacuation-plan image.
+   All generated signs/routes are preview only; never use as a live evacuation plan. */
+const safetyPhoto6={
+ signs:[
+ ['fireExtinguisher',637,440],['fireExtinguisher',759,505],['fireExtinguisher',670,624],['fireExtinguisher',799,683],['fireExtinguisher',741,926],['fireExtinguisher',769,1115],
+ ['fireAlarm',604,330],['fireAlarm',766,521],['fireAlarm',762,655],['fireAlarm',762,749],['fireAlarm',840,1057],
+ ['firstAid',758,585],['firstAid',710,1055],['electrical',711,672],
+ ['fireHose',637,440],['fireHose',759,505],['fireHose',670,624],['fireHose',799,683],['fireHose',741,926],['fireHose',769,1115]
+ ],
+ arrows:[
+ [[552,382],[616,382],[616,419]],[[563,419],[616,419],[616,404]],[[700,455],[700,420]],[[833,417],[773,417]],[[813,369],[773,369],[773,491]],
+ [[585,537],[657,537],[657,562]],[[735,565],[699,565]],[[835,565],[771,565]],[[593,650],[648,650],[648,624]],[[724,625],[754,625]],[[851,669],[768,669]],[[648,721],[648,680]],
+ [[720,780],[765,780]],[[845,779],[782,779]],[[678,773],[678,808],[753,808]],[[753,807],[753,864]],[[798,856],[755,856]],[[755,867],[755,925]],
+ [[692,929],[692,969],[730,969]],[[807,971],[757,971]],[[755,975],[755,1006]],[[688,1017],[708,1017]],[[686,1030],[708,1030]],[[695,1095],[695,1074],[748,1074]],
+ [[754,1181],[754,1109]],[[725,1206],[752,1206]],[[818,1206],[770,1206]],[[763,1235],[763,1209]]
+ ]};
+function photoSafetyPoint(x,y){const right=875-(y-322)*17/955;return [+(25+(y-322)*1031/955).toFixed(2),+(40+(right-x)*1.04).toFixed(2)]}
+function safetyPreviewAllowed(){return !RG_MAGNET_CONFIG.enabled&&rgState.mode==='demo'}
+function drawStairLift4(m){
+ if(!m||m.floor===-1)return;
+ const left=m.rooms.filter(r=>r.type==='stairs'&&r.x<360).sort((a,b)=>a.x-b.x)[0];if(!left)return;
+ let x=left.x+2,y=left.y-18,w=Math.min(18,left.w-4),h=16;
+ if(m.floor===1){x=left.x+left.w+2;y=left.y+5;w=12;h=14}
+ if(m.floor===2){x=left.x+2;y=left.y-15;h=13}
+ const g=el('g',{'data-extra-lift':'4'}),car=rect(x,y,w,h,'lift-car',g);car.setAttribute('data-lift-number','4');rect(x+1.5,y+1.5,w-3,h-3,'lift-car-inner',g);
+ el('line',{x1:x+w/2,y1:y+1.5,x2:x+w/2,y2:y+h-1.5,stroke:'#91afbd','stroke-width':.45},g);const t=el('text',{x:x+w/2,y:y+h/2,class:'lift-label','font-size':4.8},g);t.textContent='Л4';el('title',{},g).textContent='Л4 — необщедоступный лифт; привязка требует сверки на нетиповых этажах';
+}
+function previewSign(kind,x,y,parent){
+ const g=el('g',{transform:'translate('+x+' '+y+')'},parent),red='#c22535',green='#168343',labels={fireExtinguisher:'Огнетушитель',fireHose:'Пожарный кран (предварительно)',fireAlarm:'Ручной пожарный извещатель',firstAid:'Аптечка',electrical:'Электрощитовая (предварительно)'};
+ el('title',{},g).textContent=labels[kind]+' — сверить на месте';
+ if(kind==='electrical'){el('path',{d:'M0 -6 L6 5 H-6 Z',fill:'#ffe16a',stroke:'#674d0c','stroke-width':.7},g);el('path',{d:'M1 -4 L-2 0 H0 L-1 4 L3 -1 H1 Z',fill:'#483500'},g);return}
+ el('rect',{x:-5,y:-5,width:10,height:10,rx:.7,fill:kind==='firstAid'?green:red,stroke:'#fff','stroke-width':.6},g);
+ const p=el('g',{stroke:'#fff',fill:'none','stroke-width':.8,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+ if(kind==='firstAid')el('path',{d:'M-1 -3 H1 V-1 H3 V1 H1 V3 H-1 V1 H-3 V-1 H-1 Z',fill:'#fff',stroke:'none'},p);
+ if(kind==='fireAlarm'){el('rect',{x:-3,y:-3,width:6,height:6,rx:.5},p);el('circle',{cx:0,cy:0,r:1.4},p)}
+ if(kind==='fireExtinguisher'){el('rect',{x:-1.6,y:-1,width:3.2,height:4,rx:.7},p);el('path',{d:'M0 -1 V-3 H2 L3 -1 M-1 -3 H1'},p)}
+ if(kind==='fireHose'){el('circle',{cx:-.5,cy:-.5,r:2.6},p);el('circle',{cx:-.5,cy:-.5,r:1.2},p);el('path',{d:'M1.5 1.5 L3 3'},p)}
+}
+function previewArrow(points,g){if(points.length<2)return;el('polyline',{points:points.map(p=>p.join(',')).join(' '),class:'safety-route'},g);const [a,b]=points.slice(-2),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<1)return;const ux=dx/l,uy=dy/l;el('polygon',{points:[b,[b[0]-5*ux+2.6*uy,b[1]-5*uy-2.6*ux],[b[0]-5*ux-2.6*uy,b[1]-5*uy+2.6*ux]].map(p=>p.join(',')).join(' '),fill:'#168143'},g)}
+function drawSafetyPreview(m){
+ if(!m||!safetyPreviewAllowed())return;
+ const g=el('g',{class:'safety-preview','data-preview-floor':m.floor});
+ if(m.floor>=4&&m.floor<=9){
+  for(const [kind,x,y] of safetyPhoto6.signs){const p=photoSafetyPoint(x,y);if(kind==='fireHose')p[0]+=9;previewSign(kind,...p,g)}
+  for(const route of safetyPhoto6.arrows)previewArrow(route.map(([x,y])=>photoSafetyPoint(x,y)),g);
+ }else{
+  // No floor-specific source: example symbols near room anchors; no invented evacuation directions.
+  const stairs=m.rooms.filter(r=>r.type==='stairs'),utility=m.rooms.filter(r=>r.type==='plain'&&/техническ|электр|служеб/i.test(r.name)),food=m.rooms.filter(r=>r.type==='food');
+  for(const r of stairs){const x=r.x+r.w/2,y=r.y+r.h/2;previewSign('fireExtinguisher',x-6,y,g);previewSign('fireAlarm',x+6,y,g);previewSign('fireHose',x,y+11,g)}
+  for(const r of utility.slice(0,2))previewSign('electrical',r.x+r.w/2,r.y+r.h/2,g);
+  const aid=food[0]||stairs[0];if(aid)previewSign('firstAid',aid.x+aid.w*.65,aid.y+aid.h*.25,g);
+ }
+ for(const car of drawing.querySelectorAll('[data-lift-number]')){const n=Number(car.dataset.liftNumber),x=Number(car.getAttribute('x')),y=Number(car.getAttribute('y')),w=Number(car.getAttribute('width')),h=Number(car.getAttribute('height'));if(!w||!h)continue;const layer=el('g',{},g);el('rect',{x,y,width:w,height:h,fill:'#ffe4e4','fill-opacity':.88,stroke:'#b91c2a','stroke-width':1.4},layer);if(n!==3)el('path',{d:'M'+x+' '+y+' L'+(x+w)+' '+(y+h)+' M'+(x+w)+' '+y+' L'+x+' '+(y+h),stroke:'#bd2430','stroke-width':1.5,fill:'none'},layer);const fs=Math.min(4.5,w/5,h/4),lines=n===3?['Л3','Только для','пожарных']:['Л'+n];for(const [i,line] of lines.entries()){const t=el('text',{x:x+w/2,y:y+h/2+(i-(lines.length-1)/2)*(fs+1),'text-anchor':'middle','dominant-baseline':'middle',fill:'#8e1522','font-weight':'700','font-size':n===3?Math.min(fs,w/8):fs,stroke:'#fff','stroke-width':.45,'paint-order':'stroke'},layer);t.textContent=line}}
+}
+function updateSafetyLegend(){const box=$('safetyLegend');box.hidden=!$('safetyMode').checked;if(box.hidden)return;box.replaceChildren();const demo=safetyPreviewAllowed(),typical=floor>=4&&floor<=9;const head=document.createElement('strong');head.textContent=demo?(typical?'ДЕМО · перенос с фото 6 этажа, координаты и маршруты не утверждены. Не использовать при эвакуации.':'ДЕМО · пример размещения. Данные этого этажа не проверены; маршруты не показаны. Не использовать при эвакуации.'):'Показываются только вручную внесённые обозначения. Руководствуйтесь утверждёнными планами эвакуации.';box.append(head);for(const [symbol,label,cls] of [['▣','Огнетушитель',''],['⊚','Пожарный кран',''],['▣','Ручной извещатель',''],['✚','Аптечка','green'],['⚡','Электрощитовая','yellow'],['→','Направление (демо)','green']]){if(symbol==='→'&&(!demo||!typical))continue;const span=document.createElement('span'),i=document.createElement('i');i.className=cls;i.textContent=symbol;span.append(i,document.createTextNode(label));box.append(span)}}
+
 function renderLocalFloor(m){
  const outline='M'+m.outline.map(p=>p.join(' ')).join(' L')+' Z';
  el('path',{d:outline,class:'shell-shadow',transform:'translate(2 5)'});el('path',{d:outline,class:'shell'});
@@ -1945,6 +2022,7 @@ function renderLocalFloor(m){
   seats.push({desk,code,x:p.x,y:p.y,id:p.id,zoneId:p.roomId||groupZones.get(p.groupId)||null});
  }
  renderPrintStations(m);
+ drawStairLift4(m);
 }
 function loadLocalFloor(m){
  m=validateFloorModel(JSON.parse(JSON.stringify(m)));
@@ -2160,7 +2238,7 @@ const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED
    case 'firstAid':el('path',{d:'M9 4h6v5h5v6h-5v5H9v-5H4V9h5Z',fill:'#fff',stroke:'none'},a);break;
   }
  }
- const safetyCheckbox=$('safetyMode');safetyCheckbox.addEventListener('change',()=>svg.classList.toggle('safety-visible',safetyCheckbox.checked));svg.classList.toggle('safety-visible',safetyCheckbox.checked);
+ const safetyCheckbox=$('safetyMode');safetyCheckbox.addEventListener('change',()=>{svg.classList.toggle('safety-visible',safetyCheckbox.checked);updateSafetyLegend()});svg.classList.toggle('safety-visible',safetyCheckbox.checked);
 
  const originalRenderFloor=renderLocalFloor;
  renderLocalFloor=function(m){
@@ -2182,9 +2260,10 @@ const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED
    if(o.kind==='table')for(const x of [-o.w/3,0,o.w/3])for(const y of [-o.h/2-3,o.h/2+3])rect(x-2,y-2,4,4,'room-chair',g);
    el('title',{},g).textContent=catalog[o.kind];
   }
+  drawSafetyPreview(m);
  };
  const baseRender=render;
- render=function(reset=true){baseRender(reset);if(open){if(activeFloor!==floor){resetEditorGesture();clearHistory()}paint()}};
+ render=function(reset=true){baseRender(reset);updateSafetyLegend();if(open){if(activeFloor!==floor){resetEditorGesture();clearHistory()}paint()}};
  function paint(){
   if(!open)return;placeEditorProps();
   $e('title').textContent=labelEditor?'Редактирование наименований':wallEditor?'Редактирование стен':'Редактирование объектов';$e('object-tools').hidden=wallEditor||labelEditor;$e('wall-tools').hidden=!wallEditor;$e('label-tools').hidden=!labelEditor;$e('label-props').hidden=true;svg.classList.toggle('wall-edit-active',wallEditor);svg.classList.toggle('label-edit-active',labelEditor);if(labelEditor){svg.classList.add('editor-active');$e('props').hidden=true;$e('wall-props').hidden=true;paintLabels();return}if(wallEditor){$e('props').hidden=true;paintWalls();return}$e('wall-props').hidden=true;drawing.querySelector('#ed-wall-overlay')?.remove();
