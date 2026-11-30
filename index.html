@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.20 · сборка №64</title>
+<title>Расположение рабочего места — 0.3.21 · сборка №65</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -200,6 +200,7 @@ body.map-expanded{overflow:hidden}
 .safety-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;background:#fff8e9;border:1px solid #e8c98d;border-radius:8px;font-size:12px;line-height:1.4;margin:8px 0;color:#6b4611}
 .safety-legend strong{width:100%;font-size:12px}.safety-legend span{display:inline-flex;align-items:center;gap:4px}
 .safety-legend .legend-symbol{display:block;width:19px;height:19px;flex:0 0 19px;overflow:visible}.safety-legend .legend-route{width:26px;flex-basis:26px}.safety-legend .legend-note{width:100%}
+.safety-legend{margin:12px 0 0}.safety-legend .legend-symbol{max-width:none;min-width:19px;max-height:none;min-height:19px;pointer-events:none}.safety-legend .legend-note{font-size:11px}
 .stair-tread{stroke:#425264;stroke-width:.7;fill:none}.stair-flight{fill:#f4f6f7;stroke:#536577;stroke-width:.8}
 .safety-route{stroke:#168143;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 1.5}
 </style>
@@ -267,7 +268,7 @@ body.map-expanded{overflow:hidden}
 </section>
 <section class="panel" id="mapPanel" aria-label="Схема этажа">
 <div class="map-heading"><h1 class="module-title">Схема размещения</h1><strong class="floor-title" id="floorTitle"></strong></div>
-<div id="departmentSelection" class="department-selection" hidden><span id="departmentSelectionText"></span><button type="button" class="control" id="clearDepartmentSelection">Снять подсветку</button></div><div id="safetyLegend" class="safety-legend" hidden></div>
+<div id="departmentSelection" class="department-selection" hidden><span id="departmentSelectionText"></span><button type="button" class="control" id="clearDepartmentSelection">Снять подсветку</button></div>
 <div class="layout">
 <nav class="floors" id="floors" aria-label="Выбор этажа"></nav>
 <div class="map-column">
@@ -317,9 +318,10 @@ body.map-expanded{overflow:hidden}
 <label class="codes-toggle" id="holidayToggle" hidden title="Декорации ближайшего праздника"><input type="checkbox" id="holidayMode"><span>Включить <br>праздник</span><small id="holidayName" hidden></small></label>
 </aside>
 </div>
+<div id="safetyLegend" class="safety-legend" hidden></div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.20 · Сборка №64 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.21 · Сборка №65 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
