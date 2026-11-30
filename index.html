@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.11 · сборка №55</title>
+<title>Расположение рабочего места — 0.3.12 · сборка №56</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -175,7 +175,7 @@ body.map-expanded{overflow:hidden}
 .rg-integration-box .admin-note{overflow-wrap:anywhere}
  .equipment-hotspot{cursor:pointer;outline:none}.equipment-hotspot:focus-visible{filter:drop-shadow(0 0 1px #1676ee)}.equipment-fridge{fill:#dce7ef;stroke:#668299;stroke-width:.7}.equipment-fridge-inner{fill:#f4f8fa;stroke:#9aafbf;stroke-width:.45}.equipment-tooltip{position:fixed;z-index:2000;width:max-content;max-width:min(280px,calc(100vw - 24px));padding:10px 12px;border:1px solid #d5e0e9;border-radius:10px;background:#fff;box-shadow:0 6px 24px #263e5630;color:#243b50;font:13px/1.45 Arial,sans-serif;pointer-events:none;overflow-wrap:anywhere;white-space:pre-wrap}.equipment-tooltip strong{display:block;font-size:14px;margin-bottom:3px}.equipment-tooltip div{color:#516779}.editor-active .plant-hit{pointer-events:all!important}
  .employee-editor-section{margin:8px 0 12px;display:grid;gap:8px}.employee-editor-toggle{display:flex;align-items:center;gap:8px}.employee-editor-toggle::after{content:'▾';font-size:12px;margin-left:4px}.employee-editor-toggle[aria-expanded="true"]::after{content:'▴'}.employee-editor-filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.employee-editor-filters label{display:flex;gap:6px;align-items:center;color:#52677f;font-size:12px}.employee-editor-filters .admin-search{min-width:145px}.employee-editor-section .admin-list-head{justify-content:space-between}
- .unified-search-hint{font-size:11px;color:#60768a;margin:0 2px 3px}.search-form input:focus{outline:2px solid #85b8f5;outline-offset:1px;background:#fff}.hostname-card{display:flex;flex-direction:column;gap:3px;max-width:210px;min-width:0;background:#f3f7fc;border:1px solid #dfe8f3;padding:6px 9px;border-radius:8px}.hostname-card small{font-size:10px;color:#60768a}.hostname-value{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0;overflow-wrap:anywhere}.hostname-copy{background:#fff;border:1px solid #d6e0ed;color:#0757bd;border-radius:5px;padding:3px 6px;font-size:11px;cursor:pointer;flex:none}.hostname-mobile-label,.hostname-mobile-value{display:none}.equipment-search-result{flex-direction:column;align-items:flex-start;max-width:100%;overflow-wrap:anywhere}.equipment-search-result small{white-space:normal}.equipment-found{filter:drop-shadow(0 0 1.5px #0076ff)}@media(max-width:650px){.hostname-card{display:none!important}.hostname-mobile-label,.hostname-mobile-value{display:block}.hostname-mobile-value .hostname-value{flex-wrap:wrap}.unified-search-hint{font-size:10px}}
+ .unified-search-hint{font-size:11px;color:#60768a;margin:0 2px 3px}.search-form input:focus{outline:2px solid #85b8f5;outline-offset:1px;background:#fff}.hostname-card{display:flex;flex-direction:column;gap:3px;max-width:210px;min-width:0;background:#f3f7fc;border:1px solid #dfe8f3;padding:6px 9px;border-radius:8px}.hostname-card small{font-size:10px;color:#60768a}.hostname-value{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0;overflow-wrap:anywhere}.hostname-copy{appearance:none;background:transparent;border:0;color:#235e97;padding:0;margin:0;font:inherit;font-weight:700;line-height:inherit;text-align:left;cursor:pointer;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex:0 1 auto}.hostname-copy:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px}.hostname-copy:focus-visible{outline:2px solid #85b8f5;outline-offset:3px;border-radius:3px}.hostname-copy:disabled{color:#60768a;font-weight:500;cursor:default;opacity:1}.hostname-toast{position:fixed;z-index:100000;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:#20384e;color:#fff;font-size:13px;font-weight:600;box-shadow:0 4px 18px #172e4340;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}.hostname-toast[hidden]{display:none}.hostname-mobile-label,.hostname-mobile-value{display:none}.equipment-search-result{flex-direction:column;align-items:flex-start;max-width:100%;overflow-wrap:anywhere}.equipment-search-result small{white-space:normal}.equipment-found{filter:drop-shadow(0 0 1.5px #0076ff)}@media(max-width:650px){.hostname-card{display:none!important}.hostname-mobile-label,.hostname-mobile-value{display:block}.hostname-mobile-value .hostname-value{flex-wrap:wrap}.unified-search-hint{font-size:10px}}
 </style>
 </head>
 <body>
@@ -191,7 +191,7 @@ body.map-expanded{overflow:hidden}
 <div class="search-results" id="searchResults" hidden></div>
 <div class="status" id="status" role="status" hidden></div>
 <section class="employee-card" id="employeeCard" aria-label="Карточка сотрудника" hidden>
-<div class="card-head"><strong id="cardCode"></strong><div class="card-address"><span>г. Красноярск, ул. Перенсона, д. 2а, главный офис ПАО «РусГидро»</span><a href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D1%81%D0%BE%D0%BD%D0%B0%2C%202%D0%90" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a></div><div id="cardHostname" class="hostname-card" hidden><small>Компьютер · hostname</small><div class="hostname-value"><strong id="cardHostnameValue"></strong><button class="hostname-copy" type="button" id="copyHostname" aria-label="Скопировать hostname" title="Скопировать hostname">Коп.</button></div></div><button class="control" id="closeCard" aria-label="Закрыть карточку">×</button></div>
+<div class="card-head"><strong id="cardCode"></strong><div class="card-address"><span>г. Красноярск, ул. Перенсона, д. 2а, главный офис ПАО «РусГидро»</span><a href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D1%81%D0%BE%D0%BD%D0%B0%2C%202%D0%90" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a></div><div id="cardHostname" class="hostname-card" hidden><small>Компьютер · hostname</small><div class="hostname-value"><button class="hostname-copy" type="button" id="cardHostnameValue" title="Нажмите, чтобы скопировать hostname"></button></div></div><button class="control" id="closeCard" aria-label="Закрыть карточку">×</button></div>
 <div class="profile-main"><div class="avatar" id="avatar" aria-hidden="true"></div><div><div class="person" id="personName"></div><div class="profile-position" id="personPosition"></div><div class="meta" id="personLocation"></div></div></div>
 <dl class="person-info" id="personInfo"></dl>
 </section>
@@ -277,6 +277,7 @@ body.map-expanded{overflow:hidden}
 <div id="notePosition" class="seat-note-position" hidden></div>
 <div class="seat-note-field" id="noteDepartmentRow" hidden><span>Подразделение</span><strong id="noteDepartment"></strong></div>
 <div class="seat-note-field" id="notePhoneRow" hidden><span>Телефон</span><strong id="notePhone"></strong></div>
+<div class="seat-note-field" id="noteHostnameRow" hidden><span>ПК (hostname)</span><button class="hostname-copy" type="button" id="noteHostname" title="Нажмите, чтобы скопировать hostname"></button></div>
 </aside>
 </div>
 <div class="toolbar"><div class="actions"><button class="control zoom-button" id="minus" aria-label="Уменьшить">−</button><span class="number" id="zoom">100%</span><button class="control zoom-button" id="plus" aria-label="Увеличить">+</button><button class="control" id="reset">⛶ Весь этаж</button><button class="control" id="focus" disabled title="Вернуть исходный этаж, крыло и выделение">↶ К исходному сотруднику</button><button class="control" id="myWorkplace" type="button" hidden>Моё рабочее место</button><button class="control" id="full">Открыть во весь экран</button></div></div>
@@ -292,7 +293,7 @@ body.map-expanded{overflow:hidden}
 </div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.11 · Сборка №55 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.12 · Сборка №56 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -495,11 +496,14 @@ function paintSelection(){
 function displayOfficePhone(value){const raw=String(value??'').trim();return /^\d{4}$/.test(raw)?'+7 (495) 122-05-55 (001) '+raw:raw}
 function cleanHostname(value){return typeof value==='string'?value.trim().slice(0,253):''}
 function employeeHostname(p){return p&&visibleLevel(p)==='full'?cleanHostname(p.hostname):''}
-async function copyHostnameValue(value){if(!value)return;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{if(!document.execCommand('copy'))throw Error('copy')}finally{t.remove()}}message('Hostname скопирован.')}catch{message('Не удалось скопировать. Выделите номер компьютера вручную.')}}
+let hostnameToastTimer=null;
+function hostnameFeedback(text){let toast=$('hostnameToast');if(!toast){toast=document.createElement('div');toast.id='hostnameToast';toast.className='hostname-toast';toast.setAttribute('role','status');document.body.append(toast)}toast.textContent=text;toast.hidden=false;clearTimeout(hostnameToastTimer);hostnameToastTimer=setTimeout(()=>{toast.hidden=true},2000)}
+async function copyHostnameValue(value){if(!value)return;try{let copied=false;if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(value);copied=true}catch{}}if(!copied){const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{if(!document.execCommand('copy'))throw Error('copy')}finally{t.remove()}}hostnameFeedback('Hostname скопирован')}catch{hostnameFeedback('Не удалось скопировать hostname')}}
+function bindHostnameValue(node,value){node.textContent=value||'Не указан';node.disabled=!value;node.title=value?'Нажмите, чтобы скопировать hostname':'';node.setAttribute('aria-label',value?'Скопировать hostname '+value:'Hostname не указан');node.onclick=value?()=>copyHostnameValue(value):null}
 function showCard(){
  screenDirty=true;updateSeatNote();
  const code=targetCode,s=findSeat(code),p=profile,level=visibleLevel(p);
- const hostname=employeeHostname(p);$('cardHostname').hidden=!cardOpen||!p||level!=='full';$('cardHostnameValue').textContent=hostname||'Не указан';$('copyHostname').hidden=!hostname;$('copyHostname').onclick=()=>copyHostnameValue(hostname);
+ const hostname=employeeHostname(p);$('cardHostname').hidden=!cardOpen||!p||level!=='full';bindHostnameValue($('cardHostnameValue'),hostname);
  $('employeeCard').hidden=!cardOpen||(!s&&!p);if(!cardOpen||(!s&&!p)){for(const id of ['cardCode','personName','personPosition','personLocation','avatar'])$(id).textContent='';$('personInfo').replaceChildren();return}
  $('cardCode').textContent=p&&level!=='full'?(level==='floor'?'Точное место скрыто':'Расположение скрыто'):code?'Рабочее место '+code:'Рабочее место не назначено';
  const name=p?(p.full_name||'Сотрудник'):'Нет доступных сведений о сотруднике';
@@ -510,7 +514,7 @@ function showCard(){
  for(const [key,title] of [['department','Департамент'],['directorate','Управление'],['email','Почта'],['birthday','День рождения'],['phone','Телефон']]){
   if(!p||!p[key])continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;dd.textContent=key==='phone'?displayOfficePhone(p[key]):p[key];info.append(dt,dd);
  }
- if(p&&level==='full'){const dt=document.createElement('dt'),dd=document.createElement('dd'),v=document.createElement('span');dt.className='hostname-mobile-label';dt.textContent='ПК (hostname)';dd.className='hostname-mobile-value';v.className='hostname-value';const strong=document.createElement('strong');strong.textContent=hostname||'Не указан';v.append(strong);if(hostname){const b=document.createElement('button');b.type='button';b.className='hostname-copy';b.textContent='Коп.';b.setAttribute('aria-label','Скопировать hostname');b.onclick=()=>copyHostnameValue(hostname);v.append(b)}dd.append(v);info.append(dt,dd)}
+ if(p&&level==='full'){const dt=document.createElement('dt'),dd=document.createElement('dd'),v=document.createElement('span');dt.className='hostname-mobile-label';dt.textContent='ПК (hostname)';dd.className='hostname-mobile-value';v.className='hostname-value';const b=document.createElement('button');b.type='button';b.className='hostname-copy';bindHostnameValue(b,hostname);v.append(b);dd.append(v);info.append(dt,dd)}
  updateQuickSelection();
 }
 function pick(code){
@@ -530,13 +534,14 @@ function updateSeatNote(){
  const s=selectedCode&&findSeat(selectedCode),p=s?findPerson(selectedCode):null,show=!!s&&selectedCode!==targetCode;
  const note=$('seatNote'),stage=$('mapStage'),wasOpen=!note.hidden;
  note.hidden=!show;stage.classList.toggle('note-open',show);
- if(!show){for(const id of ['noteCode','noteName','notePosition','noteDepartment','notePhone'])$(id).textContent='';for(const id of ['notePosition','noteDepartmentRow','notePhoneRow'])$(id).hidden=true;if(wasOpen)screenDirty=true;return}
+ if(!show){for(const id of ['noteCode','noteName','notePosition','noteDepartment','notePhone','noteHostname'])$(id).textContent='';for(const id of ['notePosition','noteDepartmentRow','notePhoneRow','noteHostnameRow'])$(id).hidden=true;bindHostnameValue($('noteHostname'),'');if(wasOpen)screenDirty=true;return}
  const allowed=p&&visibleLevel(p)==='full';
  $('noteCode').textContent=selectedCode;
  $('noteName').textContent=allowed?p.full_name||'Сотрудник':p?'Сведения о сотруднике скрыты':'Свободное рабочее место';
  $('notePosition').textContent=allowed?p.position||'':'';$('notePosition').hidden=!$('notePosition').textContent;
  $('noteDepartment').textContent=allowed?[p.department,p.directorate].filter(Boolean).join(' · '):'';$('noteDepartmentRow').hidden=!$('noteDepartment').textContent;
  $('notePhone').textContent=allowed?p.phone||'Не указан':'';$('notePhoneRow').hidden=!allowed;
+ $('noteHostnameRow').hidden=!allowed;bindHostnameValue($('noteHostname'),allowed?employeeHostname(p):'');
  updateNoteSide(s);screenDirty=true;
 }
 function updateNoteSide(s){
