@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.19 · сборка №63</title>
+<title>Расположение рабочего места — 0.3.20 · сборка №64</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -199,7 +199,7 @@ body.map-expanded{overflow:hidden}
 .safety-preview{display:none;pointer-events:none}.safety-visible .safety-preview{display:inline}
 .safety-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;background:#fff8e9;border:1px solid #e8c98d;border-radius:8px;font-size:12px;line-height:1.4;margin:8px 0;color:#6b4611}
 .safety-legend strong{width:100%;font-size:12px}.safety-legend span{display:inline-flex;align-items:center;gap:4px}
-.safety-legend i{font-style:normal;font-weight:700;color:#b91c28}.safety-legend .green{color:#087b3e}.safety-legend .yellow{color:#805600}
+.safety-legend .legend-symbol{display:block;width:19px;height:19px;flex:0 0 19px;overflow:visible}.safety-legend .legend-route{width:26px;flex-basis:26px}.safety-legend .legend-note{width:100%}
 .stair-tread{stroke:#425264;stroke-width:.7;fill:none}.stair-flight{fill:#f4f6f7;stroke:#536577;stroke-width:.8}
 .safety-route{stroke:#168143;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 1.5}
 </style>
@@ -319,7 +319,7 @@ body.map-expanded{overflow:hidden}
 </div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.19 · Сборка №63 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.20 · Сборка №64 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -2085,7 +2085,16 @@ function drawSafetyPreview(m){
  const signs=snapSafetySigns(m,items);for(const [kind,x,y] of signs)previewSign(kind,x,y,g);g.setAttribute('data-signs-unplaced',String(items.length-signs.length));
  for(const car of drawing.querySelectorAll('[data-lift-number]')){const n=Number(car.dataset.liftNumber),x=Number(car.getAttribute('x')),y=Number(car.getAttribute('y')),w=Number(car.getAttribute('width')),h=Number(car.getAttribute('height'));if(!w||!h)continue;const layer=el('g',{},g);el('rect',{x,y,width:w,height:h,fill:'#ffe4e4','fill-opacity':.88,stroke:'#b91c2a','stroke-width':1.4},layer);if(n!==3)el('path',{d:'M'+x+' '+y+' L'+(x+w)+' '+(y+h)+' M'+(x+w)+' '+y+' L'+x+' '+(y+h),stroke:'#bd2430','stroke-width':1.5,fill:'none'},layer);const fs=Math.min(4.5,w/5,h/4),lines=n===3?['Л3','Только для','пожарных']:['Л'+n];for(const [i,line] of lines.entries()){const t=el('text',{x:x+w/2,y:y+h/2+(i-(lines.length-1)/2)*(fs+1),'text-anchor':'middle','dominant-baseline':'middle',fill:'#8e1522','font-weight':'700','font-size':n===3?Math.min(fs,w/8):fs,stroke:'#fff','stroke-width':.45,'paint-order':'stroke'},layer);t.textContent=line}}
 }
-function updateSafetyLegend(){const box=$('safetyLegend');box.hidden=!$('safetyMode').checked;if(box.hidden)return;box.replaceChildren();const demo=safetyPreviewAllowed(),typical=floor>=4&&floor<=9;const head=document.createElement('strong');head.textContent=demo?(typical?'ДЕМО · обозначения по фото 6 этажа, линии рассчитаны по геометрии, не утверждены. Не использовать при эвакуации.':'ДЕМО · пример размещения и расчётные линии. Не подтверждены; не использовать при эвакуации.'):'Показываются только вручную внесённые обозначения. Руководствуйтесь утверждёнными планами эвакуации.';box.append(head);if(demo){const note=document.createElement('span');const n=drawing.querySelector('[data-draft-unlinked]')?.getAttribute('data-draft-unlinked');note.textContent='Не соединено с сетью: '+(n??'—')+'. Вход на балкон условный, требует сверки. Не размещено значков: '+(drawing.querySelector('[data-signs-unplaced]')?.getAttribute('data-signs-unplaced')??'—')+'.';box.append(note)}for(const [symbol,label,cls] of [['▣','Огнетушитель',''],['⊚','Пожарный кран',''],['▣','Ручной извещатель',''],['✚','Аптечка','green'],['⚡','Электрощитовая','yellow'],['→','Направление (демо)','green']]){if(symbol==='→'&&!demo)continue;const span=document.createElement('span'),i=document.createElement('i');i.className=cls;i.textContent=symbol;span.append(i,document.createTextNode(label));box.append(span)}}
+function updateSafetyLegend(){
+ const box=$('safetyLegend');box.hidden=!$('safetyMode').checked;if(box.hidden)return;box.replaceChildren();const demo=safetyPreviewAllowed(),typical=floor>=4&&floor<=9;const head=document.createElement('strong');head.textContent=demo?(typical?'ДЕМО · обозначения по фото 6 этажа, линии рассчитаны по геометрии, не утверждены. Не использовать при эвакуации.':'ДЕМО · пример размещения и расчётные линии. Не подтверждены; не использовать при эвакуации.'):'Показываются только вручную внесённые обозначения. Руководствуйтесь утверждёнными планами эвакуации.';box.append(head);
+ if(demo){const note=document.createElement('span');note.className='legend-note';const n=drawing.querySelector('[data-draft-unlinked]')?.getAttribute('data-draft-unlinked');note.textContent='Не соединено с сетью: '+(n??'—')+'. Не размещено значков: '+(drawing.querySelector('[data-signs-unplaced]')?.getAttribute('data-signs-unplaced')??'—')+'.';box.append(note)}
+ for(const [kind,label] of [['fireExtinguisher','Огнетушитель'],['fireHose','Пожарный кран'],['fireAlarm','Ручной извещатель'],['firstAid','Аптечка'],['electrical','Электрощитовая'],['route','Направление (демо)']]){
+  if(kind==='route'&&!demo)continue;
+  const span=document.createElement('span'),symbol=el('svg',{class:'legend-symbol'+(kind==='route'?' legend-route':''),viewBox:kind==='route'?'0 -7 23 14':'-7 -7 14 14','aria-hidden':'true',focusable:'false'},span);
+  if(kind==='route')previewArrow([[1,0],[21,0]],symbol);else previewSign(kind,0,0,symbol);
+  span.append(document.createTextNode(label));box.append(span);
+ }
+}
 
 function renderLocalFloor(m){
  const outline='M'+m.outline.map(p=>p.join(' ')).join(' L')+' Z';
@@ -2323,6 +2332,7 @@ const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED
  const safetyKinds=new Set(['fireExtinguisher','fireHose','evacExit','evacPlan','fireAlarm','firstAid']);
  function drawSafetySign(o,g){
   const red=['fireExtinguisher','fireHose','fireAlarm'].includes(o.kind),label=catalog[o.kind];g.classList.add('safety-object');g.setAttribute('aria-label',label);el('title',{},g).textContent=label;
+  if(['fireExtinguisher','fireHose','fireAlarm','firstAid'].includes(o.kind)){const shared=el('g',{transform:'scale('+o.w/10+' '+o.h/10+')'},g);previewSign(o.kind,0,0,shared);return}
   const p=el('g',{transform:'scale('+o.w/24+' '+o.h/24+')'},g);el('rect',{x:-12,y:-12,width:24,height:24,rx:1.6,fill:red?'#bc2832':'#16783b',stroke:'#fff','stroke-width':.8},p);
   const a=el('g',{transform:'translate(-12 -12)',fill:'none',stroke:'#fff','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'},p);
   const path=d=>el('path',{d},a),rect=(x,y,w,h,rx=0)=>el('rect',{x,y,width:w,height:h,rx},a),circle=(cx,cy,r)=>el('circle',{cx,cy,r},a);
