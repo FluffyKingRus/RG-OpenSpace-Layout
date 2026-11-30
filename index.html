@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.14 · сборка №58</title>
+<title>Расположение рабочего места — 0.3.15 · сборка №59</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -176,18 +176,32 @@ body.map-expanded{overflow:hidden}
  .equipment-hotspot{cursor:pointer;outline:none}.equipment-hotspot:focus-visible{filter:drop-shadow(0 0 1px #1676ee)}.equipment-fridge{fill:#dce7ef;stroke:#668299;stroke-width:.7}.equipment-fridge-inner{fill:#f4f8fa;stroke:#9aafbf;stroke-width:.45}.equipment-tooltip{position:fixed;z-index:2000;width:max-content;max-width:min(280px,calc(100vw - 24px));padding:10px 12px;border:1px solid #d5e0e9;border-radius:10px;background:#fff;box-shadow:0 6px 24px #263e5630;color:#243b50;font:13px/1.45 Arial,sans-serif;pointer-events:none;overflow-wrap:anywhere;white-space:pre-wrap}.equipment-tooltip strong{display:block;font-size:14px;margin-bottom:3px}.equipment-tooltip div{color:#516779}.editor-active .plant-hit{pointer-events:all!important}
  .employee-editor-section{margin:8px 0 12px;display:grid;gap:8px}.employee-editor-toggle{display:flex;align-items:center;gap:8px}.employee-editor-toggle::after{content:'▾';font-size:12px;margin-left:4px}.employee-editor-toggle[aria-expanded="true"]::after{content:'▴'}.employee-editor-filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.employee-editor-filters label{display:flex;gap:6px;align-items:center;color:#52677f;font-size:12px}.employee-editor-filters .admin-search{min-width:145px}.employee-editor-section .admin-list-head{justify-content:space-between}
  .unified-search-hint{font-size:11px;color:#60768a;margin:0 2px 3px}.search-form input:focus{outline:2px solid #85b8f5;outline-offset:1px;background:#fff}.hostname-card{display:flex;flex-direction:column;gap:3px;max-width:210px;min-width:0;background:#f3f7fc;border:1px solid #dfe8f3;padding:6px 9px;border-radius:8px}.hostname-card small{font-size:10px;color:#60768a}.hostname-value{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0;overflow-wrap:anywhere}.hostname-copy{appearance:none;background:transparent;border:0;color:#235e97;padding:0;margin:0;font:inherit;font-weight:700;line-height:inherit;text-align:left;cursor:pointer;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;flex:0 1 auto}.hostname-copy:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px}.hostname-copy:focus-visible{outline:2px solid #85b8f5;outline-offset:3px;border-radius:3px}.hostname-copy:disabled{color:#60768a;font-weight:500;cursor:default;opacity:1}.hostname-toast{position:fixed;z-index:100000;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:#20384e;color:#fff;font-size:13px;font-weight:600;box-shadow:0 4px 18px #172e4340;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}.hostname-toast[hidden]{display:none}.hostname-mobile-label,.hostname-mobile-value{display:none}.equipment-search-result{flex-direction:column;align-items:flex-start;max-width:100%;overflow-wrap:anywhere}.equipment-search-result small{white-space:normal}.equipment-found{filter:drop-shadow(0 0 1.5px #0076ff)}@media(max-width:650px){.hostname-card{display:none!important}.hostname-mobile-label,.hostname-mobile-value{display:block}.hostname-mobile-value .hostname-value{flex-wrap:wrap}.unified-search-hint{font-size:10px}}
+/* Employee directory */
+.employee-directory{display:grid;gap:10px;border:1px solid #dce5ef;border-radius:12px;padding:12px;background:#fff;min-width:0}
+.directory-head,.directory-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.directory-head strong{font-size:15px}.directory-size{display:flex;align-items:center;gap:6px;color:#60768a;font-size:12px}
+.directory-size select{font:inherit;color:#173357;padding:5px 8px;border:1px solid #dce4ee;border-radius:8px;background:#fff}
+.directory-list{display:grid;min-width:0}.directory-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid #e8edf4}
+.directory-row:first-child{border-top:0}.directory-person{display:grid;gap:4px;min-width:0}
+.directory-link{border:0;background:none;color:#0757bd;text-align:left;padding:0;font:inherit;cursor:pointer;overflow-wrap:anywhere;white-space:normal;line-height:1.35}
+.directory-link:hover{text-decoration:underline}.directory-name{font-weight:700;font-size:14px}.directory-meta{font-size:12px;color:#5d7189;overflow-wrap:anywhere}
+.directory-path{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:12px}.directory-separator{color:#93a1b0}
+.directory-pagination{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.directory-pagination button[aria-current=page]{background:#0757bd;color:#fff;border-color:#0757bd}
+.directory-scope{display:grid;gap:5px;background:#f4f8fc;border-radius:8px;padding:8px}.directory-scope .control{justify-self:start}
+.directory-equipment{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:650px){.employee-directory{padding:9px;gap:7px}.directory-row{gap:6px}.directory-row>.control{max-width:100px;font-size:11px;white-space:normal}.directory-name{font-size:13px}.directory-path{font-size:11px}}
 </style>
 </head>
 <body>
 <main class="page">
 <section class="profile-preview" aria-label="Демонстрационный выбор сотрудника">
-<form id="searchForm" class="search-form" role="search"><div class="search-input-wrap"><input type="search" id="employeeSearch" placeholder="ФИО, место, телефон, подразделение" autocomplete="off" aria-label="Поиск по ФИО, месту, телефону, подразделению, электронной почте и оборудованию"><button type="button" id="clearEmployeeSearch" aria-label="Очистить поиск" title="Очистить поиск">×</button></div><button type="submit">Найти</button></form>
+<form id="searchForm" class="search-form" role="search"><div class="search-input-wrap"><input type="search" id="employeeSearch" placeholder="ФИО, место, телефон, юр. лицо, подразделение" autocomplete="off" aria-label="Поиск по ФИО, месту, телефону, юридическому лицу, подразделению, электронной почте и оборудованию"><button type="button" id="clearEmployeeSearch" aria-label="Очистить поиск" title="Очистить поиск">×</button></div><button type="submit">Найти</button></form>
 <div id="rgDataNotice" class="rg-integration-banner" role="status">Демонстрационный режим. На схеме отображаются тестовые сотрудники. Для отображения актуальных данных необходимо заполнить сведения о рабочих местах в 1С Магнит и подключить интеграцию.</div>
 <div id="rgRecentHead" class="rg-recent-head" hidden><strong>Недавний поиск</strong><button class="control" id="rgClearRecent" type="button">Очистить</button></div>
 <div class="quick-people" id="quickPeople" aria-label="Тестовые сотрудники"></div>
 <div class="export-row"><button class="control export-button" id="exportEmployees" type="button" hidden>↓ XLSX</button><button class="control" id="loadFloorModel" type="button">Загрузить планировку</button><input id="floorModelFile" type="file" accept=".json,application/json" hidden><button class="control" id="unloadFloorModel" type="button" hidden>Вернуть демо</button><button class="control" id="saveLocalHtml" type="button" hidden>Скачать локальный HTML</button></div>
 <form id="adminLogin" class="login-panel" hidden><strong>Вход в панель администратора</strong><input id="adminPassword" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль администратора" required><div class="admin-actions"><button class="control admin-primary" id="loginSubmit" type="submit">Войти</button><button class="control" id="loginCancel" type="button">Отмена</button></div><div class="login-error" id="loginError" role="status"></div><p class="admin-note">Временный вход для демонстрации. Не является защитой персональных данных.</p></form>
-<div class="search-results" id="searchResults" hidden></div>
+<section class="search-results employee-directory" id="searchResults" aria-label="Результаты поиска сотрудников" hidden></section>
 <div class="status" id="status" role="status" hidden></div>
 <section class="employee-card" id="employeeCard" aria-label="Карточка сотрудника" hidden>
 <div class="card-head"><strong id="cardCode"></strong><div class="card-address"><span>г. Красноярск, ул. Перенсона, д. 2а, главный офис ПАО «РусГидро»</span><a href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BD%D1%81%D0%BE%D0%BD%D0%B0%2C%202%D0%90" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a></div><div id="cardHostname" class="hostname-card" hidden><small>Компьютер · hostname</small><div class="hostname-value"><button class="hostname-copy" type="button" id="cardHostnameValue" title="Нажмите, чтобы скопировать hostname"></button></div></div><button class="control" id="closeCard" aria-label="Закрыть карточку">×</button></div>
@@ -230,7 +244,7 @@ body.map-expanded{overflow:hidden}
 <div class="admin-actions"><button class="control admin-primary" id="importEmployees">↑ Загрузить XLSX</button><button class="control" id="adminExport">↓ Выгрузить XLSX</button><button class="control" id="downloadTemplate">Пустой шаблон</button><input id="xlsxFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
 <div class="import-preview" id="importPreview" hidden><strong>Проверка файла</strong><div id="importSummary" class="import-summary"></div><ul id="importErrors" class="import-errors"></ul><div class="admin-actions"><button class="control admin-primary" id="applyImport" disabled>Применить изменения</button><button class="control" id="cancelImport">Отмена</button></div></div>
 <div class="admin-list-head"><strong>Сотрудники</strong><button class="control" id="addEmployee">+ Добавить</button></div>
-<div class="employee-editor-filters"><input class="admin-search" id="adminSearch" type="search" placeholder="ФИО, email или код места" aria-label="Фильтр сотрудников"><label>Сортировка <select class="admin-select" id="adminSort" aria-label="Сортировка сотрудников"><option value="name">По алфавиту ФИО</option><option value="seat">По номеру кабинета / места</option></select></label></div>
+<div class="employee-editor-filters"><input class="admin-search" id="adminSearch" type="search" placeholder="ФИО, email, место или подразделение" aria-label="Фильтр сотрудников"><label>Сортировка <select class="admin-select" id="adminSort" aria-label="Сортировка сотрудников"><option value="name">По алфавиту ФИО</option><option value="seat">По номеру кабинета / места</option></select></label></div>
 <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Сотрудник</th><th>Место</th><th>Действия</th></tr></thead><tbody id="adminRows"></tbody></table></div>
 <form class="admin-edit" id="adminEdit" hidden><strong id="adminEditTitle">Редактирование сотрудника</strong><div class="admin-fields" id="adminFields"></div><div class="admin-edit-actions"><button class="control admin-primary" type="submit">Сохранить</button><button class="control" id="chooseSeat" type="button">Выбрать стол на схеме</button><button class="control" id="cancelEdit" type="button">Отмена</button></div><div class="admin-note" id="chooseSeatHint"></div></form>
 </section>
@@ -292,7 +306,7 @@ body.map-expanded{overflow:hidden}
 </div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.14 · Сборка №58 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.15 · Сборка №59 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -454,7 +468,13 @@ const demoEmployees=[
   "phone": "3346"
  }
 ];
-for(const [i,p] of demoEmployees.entries())p.hostname='DEMO-PC-'+String(i+1).padStart(3,'0');
+const ORG_FIELDS=[['legal_entity','Юр. лицо'],['department','Департамент'],['directorate','Управление'],['unit','Отдел'],['group','Группа']];
+function orgValue(p,key){const aliases={legal_entity:['legal_entity','organization','company'],unit:['unit','section','division'],group:['group','team']};for(const k of aliases[key]||[key]){if(typeof p?.[k]==='string'&&p[k].trim())return p[k].trim()}return ''}
+function orgPath(p){return ORG_FIELDS.map(([key,label])=>({key,label,value:orgValue(p,key)})).filter(x=>x.value)}
+function orgScope(p,key){const i=ORG_FIELDS.findIndex(x=>x[0]===key);return ORG_FIELDS.slice(0,i+1).map(([k,label])=>({key:k,label,value:orgValue(p,k)}))}
+function orgMatchesScope(p,scope){return scope.every(x=>departmentKey(orgValue(p,x.key))===departmentKey(x.value))}
+for(const [i,p] of demoEmployees.entries()){p.hostname='DEMO-PC-'+String(i+1).padStart(3,'0');p.legal_entity=['Организация А (демо)','Организация Б (демо)','Организация В (демо)'][i%3];if(i%3===0)p.unit='Отдел (демо)';if(i%6===0)p.group='Группа (демо)'}
+let directoryState=null,directoryPageSize=10;
 // Portal deployment: change enabled to true, keep secrets on the server.
 const RG_MAGNET_CONFIG=Object.freeze({enabled:false,base:'/api/rg-magnet',intervalMs:900000,demoFallback:false,reportsEnabled:false,reportsBase:'/api/reports'});
 const rgState={mode:RG_MAGNET_CONFIG.enabled?'loading':'demo',userId:'',employeeId:'',isAdmin:false,csrf:'',history:[],last:null,stats:null,busy:false,hasSnapshot:false,error:''};
@@ -481,7 +501,7 @@ function setEmployees(records){
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||emails.has(email))throw Error('Некорректная или повторная почта: строка '+(i+1));
   if(seat_code&&codes.has(seat_code))throw Error('Повторное место: '+seat_code);
   if(email)emails.add(email);if(seat_code)codes.add(seat_code);
-  const obj={email,employee_id:String(p.employee_id??email),location_floor:p.location_floor??null,seat_code,visibility:visibilityValue(p.visibility),seat_code_source:seat_code};if(normalizeCode(obj.seat_code_source)!==seat_code)obj.seat_code_source=seat_code;for(const k of ['full_name','position','department','directorate','phone','birthday'])obj[k]=String(p[k]??'');obj.hostname=cleanHostname(p.hostname);
+  const obj={email,employee_id:String(p.employee_id??email),location_floor:p.location_floor??null,seat_code,visibility:visibilityValue(p.visibility),seat_code_source:seat_code};if(normalizeCode(obj.seat_code_source)!==seat_code)obj.seat_code_source=seat_code;for(const k of ['full_name','position','department','directorate','phone','birthday'])obj[k]=String(p[k]??'');for(const key of ['legal_entity','unit','group'])obj[key]=orgValue(p,key);obj.hostname=cleanHostname(p.hostname);
   return obj;
  });
  employees=next;selectedCode=null;targetCode=null;profile=null;cardOpen=false;$('mapPanel').hidden=false;message('');paintSelection();showCard();renderQuickPeople();clearResults();if(adminReady)refreshAdmin();renderFloorDepartments();return next.length;
@@ -511,8 +531,8 @@ function showCard(){
  $('avatar').textContent=p?name.replace(/\s*\(демо\)/i,'').trim().split(/\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase():'—';
  $('personLocation').textContent=level==='floor'&&p?.seat_code?seatFloor(p.seat_code)+' этаж':level==='full'&&code?seatFloor(code)+' этаж'+(s?' · '+wing(s):''):'';
  const info=$('personInfo');info.replaceChildren();
- for(const [key,title] of [['department','Департамент'],['directorate','Управление'],['email','Почта'],['birthday','День рождения'],['phone','Телефон']]){
-  if(!p||!p[key])continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;dd.textContent=key==='phone'?displayOfficePhone(p[key]):p[key];info.append(dt,dd);
+ for(const [key,title] of [...ORG_FIELDS,['email','Почта'],['birthday','День рождения'],['phone','Телефон']]){
+  if(!p||!p[key])continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;if(ORG_FIELDS.some(x=>x[0]===key))dd.append(directoryLink(p[key],()=>openOrgDirectory(p,key)));else dd.textContent=key==='phone'?displayOfficePhone(p[key]):p[key];info.append(dt,dd);
  }
  if(p&&level==='full'&&hostnameAdminAllowed()){const dt=document.createElement('dt'),dd=document.createElement('dd'),v=document.createElement('span');dt.className='hostname-mobile-label';dt.textContent='ПК (hostname)';dd.className='hostname-mobile-value';v.className='hostname-value';const b=document.createElement('button');b.type='button';b.className='hostname-copy';bindHostnameValue(b,hostname);v.append(b);dd.append(v);info.append(dt,dd)}
  updateQuickSelection();
@@ -539,7 +559,7 @@ function updateSeatNote(){
  $('noteCode').textContent=selectedCode;
  $('noteName').textContent=allowed?p.full_name||'Сотрудник':p?'Сведения о сотруднике скрыты':'Свободное рабочее место';
  $('notePosition').textContent=allowed?p.position||'':'';$('notePosition').hidden=!$('notePosition').textContent;
- $('noteDepartment').textContent=allowed?[p.department,p.directorate].filter(Boolean).join(' · '):'';$('noteDepartmentRow').hidden=!$('noteDepartment').textContent;
+ $('noteDepartment').textContent=allowed?orgPath(p).map(x=>x.value).join(' · '):'';$('noteDepartmentRow').hidden=!$('noteDepartment').textContent;
  $('notePhone').textContent=allowed?p.phone||'Не указан':'';$('notePhoneRow').hidden=!allowed;
  $('noteHostnameRow').hidden=!allowed||!hostnameAdminAllowed();bindHostnameValue($('noteHostname'),allowed?employeeHostname(p):'');
  updateNoteSide(s);screenDirty=true;
@@ -589,11 +609,11 @@ function focusTarget(){
  if(flipped){x=1080-x-w;y=500-y-hh}
  view={x,y,w,h:hh};apply();selectedCode=null;cardOpen=true;paintSelection();showCard();return true;
 }
-function selectEmployee(p){
+function selectEmployee(p,keepDirectory=false){
  if(p&&visibleLevel(p)==='hidden')p=null;
- $('mapPanel').hidden=false;profile=p||null;targetCode=null;selectedCode=null;cardOpen=!!p;message('');clearResults();
+ $('mapPanel').hidden=false;profile=p||null;targetCode=null;selectedCode=null;cardOpen=!!p;message('');if(!keepDirectory)clearResults();
  if(!p){$('employeeSearch').value='';paintSelection();showCard();updateQuickSelection();message('Сотрудник не найден.');return false}
- $('employeeSearch').value=p.full_name||p.email||'';
+ if(!keepDirectory)$('employeeSearch').value=p.full_name||p.email||'';
  rgRemember(p);
  const level=visibleLevel(p);
  if(level==='private'||level==='floor'&&!p.seat_code&&p.location_floor==null){$('mapPanel').hidden=true;paintSelection();showCard();updateQuickSelection();message('Расположение сотрудника скрыто.');return false}
@@ -615,7 +635,42 @@ function updateQuickSelection(){const people=rgQuickRecords();Array.from($('quic
 function rgHistoryKey(){return 'rg-recent-v1:'+encodeURIComponent(rgState.userId)}
 function rgSaveHistory(){if(!rgState.userId)return;try{sessionStorage.setItem(rgHistoryKey(),JSON.stringify(rgState.history))}catch{}}
 function rgRemember(p){if(!rgState.userId||!['live','stale'].includes(rgState.mode)||!p.employee_id||p.visibility==='hidden')return;rgState.history=[p.employee_id,...rgState.history.filter(x=>x!==p.employee_id)].slice(0,10);rgSaveHistory();renderQuickPeople()}
-function clearResults(){$('searchResults').replaceChildren();$('searchResults').hidden=true}
+function clearResults(){directoryState=null;$('searchResults').replaceChildren();$('searchResults').hidden=true}
+function directoryLink(label,action,name=false){const b=document.createElement('button');b.type='button';b.className='directory-link'+(name?' directory-name':'');b.textContent=label;b.onclick=action;return b}
+function directoryControl(label,action,disabled=false){const b=document.createElement('button');b.type='button';b.className='control';b.textContent=label;b.disabled=disabled;b.onclick=action;return b}
+function directoryShow(p){
+ if(!$('ed-bar').hidden||assigningSeat){message('Завершите редактирование перед поиском.');return}
+ const found=selectEmployee(p,true);
+ if(found&&!$('mapPanel').hidden)$('mapPanel').scrollIntoView({block:'start',behavior:'smooth'});
+ else if(!$('employeeCard').hidden)$('employeeCard').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function openOrgDirectory(p,key){
+ if(!$('ed-bar').hidden||assigningSeat){message('Завершите редактирование перед поиском.');return}
+ if(visibleLevel(p)==='hidden'||!orgValue(p,key))return;
+ directoryState={scope:orgScope(p,key),query:'',objects:[],page:1,previous:directoryState};message('');renderDirectory();$('searchResults').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function directoryRecords(state,people){return people.filter(p=>state.scope?orgMatchesScope(p,state.scope):employeeMatchesQuery(p,state.query)).sort((a,b)=>String(a.full_name||a.email).localeCompare(String(b.full_name||b.email),'ru')||String(a.email).localeCompare(String(b.email)))}
+function directoryPages(total,size,page){const pages=Math.max(1,Math.ceil(total/size)),current=Math.max(1,Math.min(pages,page));return {pages,current,start:(current-1)*size,end:Math.min(current*size,total)}}
+function directoryNode(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e}
+function directoryPath(items,onClick){const path=directoryNode('div','directory-path');items.forEach((x,i)=>{if(!x.value)return;if(path.childNodes.length)path.append(directoryNode('span','directory-separator','›'));const b=directoryLink(x.value,()=>onClick(x,i));b.title=x.label;path.append(b)});return path}
+function renderDirectory(){
+ const state=directoryState,box=$('searchResults');if(!state){clearResults();return}
+ const matches=directoryRecords(state,publicPeople()),objects=state.objects||[],{pages,current,start,end}=directoryPages(matches.length,directoryPageSize,state.page);state.page=current;box.replaceChildren();box.hidden=false;
+ const head=directoryNode('div','directory-head'),title=directoryNode('strong','',(state.scope?'Сотрудники подразделения':'Найдено сотрудников')+': '+matches.length);title.setAttribute('aria-live','polite');
+ const label=directoryNode('label','directory-size','На странице: '),size=directoryNode('select');size.setAttribute('aria-label','Сотрудников на странице');for(const n of [10,25,50,100]){const o=directoryNode('option','',String(n));o.value=String(n);size.append(o)}size.value=String(directoryPageSize);size.onchange=()=>{directoryPageSize=Number(size.value);state.page=1;renderDirectory()};label.append(size);head.append(title,label);box.append(head);
+ if(state.scope){const scope=directoryNode('div','directory-scope');scope.append(directoryPath(state.scope,(x,i)=>{directoryState={...state,scope:state.scope.slice(0,i+1),page:1};renderDirectory()}),directoryControl(state.previous?'← Назад к результатам':'← К поиску',()=>{directoryState=state.previous||null;if(directoryState)renderDirectory();else clearResults()}));box.append(scope)}
+ const list=directoryNode('div','directory-list');
+ for(const p of matches.slice(start,end)){const row=directoryNode('div','directory-row'),person=directoryNode('div','directory-person');
+ person.append(directoryLink(p.full_name||p.email||'Сотрудник',()=>directoryShow(p),true),directoryNode('div','directory-meta',[p.position,locationText(p),shortOfficePhone(p.phone)].filter(Boolean).join(' · ')));
+ const path=directoryPath(orgPath(p),x=>openOrgDirectory(p,x.key));if(path.childNodes.length)person.append(path);
+ const hostname=employeeHostname(p);if(hostname)person.append(directoryNode('div','directory-meta','ПК: '+hostname));
+ row.append(person,directoryControl('Показать на схеме',()=>directoryShow(p)));list.append(row)}
+ if(!matches.length)list.append(directoryNode('div','directory-meta','Сотрудники не найдены.'));box.append(list);
+ const foot=directoryNode('div','directory-footer');foot.append(directoryNode('span','directory-meta',matches.length?'Показано '+(start+1)+'–'+end+' из '+matches.length:'Показано 0'));
+ if(pages>1){const nav=directoryNode('nav','directory-pagination');nav.setAttribute('aria-label','Страницы сотрудников');const go=n=>{state.page=n;renderDirectory()};nav.append(directoryControl('‹',()=>go(current-1),current===1));const nums=[...new Set([1,current-2,current-1,current,current+1,current+2,pages].filter(n=>n>=1&&n<=pages))].sort((a,b)=>a-b);for(const [i,n] of nums.entries()){if(i&&n-nums[i-1]>1)nav.append(directoryNode('span','','…'));const b=directoryControl(String(n),()=>go(n));if(n===current)b.setAttribute('aria-current','page');nav.append(b)}nav.append(directoryControl('›',()=>go(current+1),current===pages));foot.append(nav)}box.append(foot);
+ if(objects.length){box.append(directoryNode('strong','directory-meta','Найдено оборудования: '+objects.length));const equipment=directoryNode('div','directory-equipment');for(const o of objects)equipment.append(equipmentResultButton(o));box.append(equipment)}
+}
+
 function searchSeat(raw){
  const code=normalizeCode(raw);
  if(!code||!validMappedSeat(code)){message('Рабочее место не найдено. Проверьте номер.');return false}
@@ -649,14 +704,14 @@ function focusEquipment(item){
 function equipmentResultButton(item){const b=document.createElement('button');b.type='button';b.className='quick-person equipment-search-result';const name=document.createElement('span'),detail=document.createElement('small');name.textContent=(item.kind==='printer'?'▣ ':'▤ ')+item.title;detail.textContent=item.floor+' этаж · '+item.detail;b.append(name,detail);b.onclick=()=>focusEquipment(item);return b}
 function employeeMatchesQuery(p,query){
  const q=searchText(query),terms=q.split(/\s+/),phone=String(p.phone??''),short=shortOfficePhone(phone),formatted=displayOfficePhone(phone),digits=v=>String(v).replace(/\D/g,'');
- const text=searchText([p.full_name,p.email,p.department,p.directorate,phone,short,formatted,digits(phone),digits(short),digits(formatted),employeeHostname(p)].join(' '));
- if(terms.every(t=>text.includes(t)))return true;
+ const text=searchText([p.full_name,p.email,...orgPath(p).map(x=>x.value),visibleLevel(p)==='full'?p.seat_code:'',phone,short,formatted,digits(phone),digits(short),digits(formatted),employeeHostname(p)].join(' '));
+ if(terms.every(t=>text.includes(t)||(departmentKey(t)&&departmentKey(text).includes(departmentKey(t)))))return true;
  if(/^\+?[\d()\s-]+$/.test(q)&&digits(q).length>=4)return [phone,short,formatted].some(v=>digits(v).includes(digits(q)));
  return false;
 }
 function searchPeople(){
  const query=searchText($('employeeSearch').value);clearResults();message('');
- if(!query){message('Введите ФИО, номер места, телефон, подразделение, email, IP / ID принтера или название холодильника.'+(hostnameAdminAllowed()?' Также доступен поиск по hostname.':''));return}
+ if(!query){message('Введите ФИО, номер места, телефон, юридическое лицо, подразделение, email, IP / ID принтера или название холодильника.'+(hostnameAdminAllowed()?' Также доступен поиск по hostname.':''));return}
  if(!$('ed-bar').hidden||assigningSeat){message('Завершите редактирование перед поиском.');return}
  const matches=publicPeople().filter(p=>employeeMatchesQuery(p,query)),objects=equipmentMatches(query,localModels.values());
  const exact=objects.filter(o=>o.terms.some(v=>searchText(v)===query));const exactPeople=matches.filter(p=>searchText(employeeHostname(p))===query||searchText(p.email)===query);
@@ -665,7 +720,7 @@ function searchPeople(){
  if(matches.length===1&&!objects.length){selectEmployee(matches[0]);return}
  if(objects.length===1&&!matches.length){focusEquipment(objects[0]);return}
  if(!matches.length&&!objects.length){message('Ничего не найдено. Проверьте запрос.');return}
- const box=$('searchResults');box.hidden=false;for(const p of matches)box.append(personButton(p));for(const o of objects)box.append(equipmentResultButton(o));message('Найдено: '+(matches.length+objects.length)+'. Выберите результат.');
+ directoryState={query,scope:null,objects,page:1,previous:null};renderDirectory();
 }
 function readableSeatTurn(angle,chair,flipped){let turn=Number(chair)<0?180:0;const a=((Number(angle||0)+turn+(flipped?180:0)+180)%360+360)%360-180;return (turn+(Math.abs(a)>90?180:0))%360}
 function applyOrientation(){
@@ -896,7 +951,7 @@ svg.addEventListener('keydown',e=>{const object=e.target.closest('[data-equipmen
    No network, formulas, external links, or third-party runtime. */
 const EMPLOYEE_COLUMNS=[
  ['ФИО','full_name',35],['Email','email',32],['Код рабочего места','seat_code',22],
- ['Должность','position',32],['Департамент','department',36],['Управление','directorate',36],
+ ['Должность','position',32],['Юр. лицо','legal_entity',36],['Департамент','department',36],['Управление','directorate',36],['Отдел','unit',36],['Группа','group',36],
  ['Телефон','phone',24],['День рождения','birthday',18],['Видимость','visibility',30],['Hostname','hostname',26]
 ];
 const XML_HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
@@ -1005,10 +1060,10 @@ async function readEmployeeWorkbook(buffer){
   }return out;
  };
  const header=readRow(rows[0]),norm=s=>String(s).trim().toLowerCase().replace(/ё/g,'е');
- const alias={'электронная почта':'email','эл. почта':'email','e-mail':'email','номер телефона':'phone'};
+ const alias={'электронная почта':'email','эл. почта':'email','e-mail':'email','номер телефона':'phone','юрлицо':'legal_entity','юр.лицо':'legal_entity','юридическое лицо':'legal_entity','организация':'legal_entity','отдел/группа':'unit','отдел / группа':'unit'};
  const mapping=new Map();
  for(const [i,c] of header){const name=norm(c.value),key=EMPLOYEE_COLUMNS.find(x=>norm(x[0])===name||x[1]===name)?.[1]||alias[name];if(key){if([...mapping.values()].includes(key))throw Error('Повторная колонка: '+c.value);mapping.set(i,key)}}
- const missing=EMPLOYEE_COLUMNS.filter(c=>!['visibility','hostname'].includes(c[1])&&![...mapping.values()].includes(c[1]));
+ const missing=EMPLOYEE_COLUMNS.filter(c=>!['visibility','hostname','legal_entity','unit','group'].includes(c[1])&&![...mapping.values()].includes(c[1]));
  if(missing.length)throw Error('Не хватает колонок: '+missing.map(c=>c[0]).join(', ')+'. Используйте шаблон выгрузки.');
  const result=[],errors=[];
  if(rows.length>10001)throw Error('Поддерживается до 10 000 строк сотрудников.');
@@ -1034,13 +1089,13 @@ function normalizeRecord(p){
  if(code&&!validMappedSeat(code))throw Error('Место '+raw+' не нанесено на доступную схему.');
  const birthday=String(p.birthday??'').trim();
  if(birthday){const m=birthday.match(/^(\d{2})\.(\d{2})$/),day=m?Number(m[1]):0,month=m?Number(m[2]):0;const max=[31,29,31,30,31,30,31,31,30,31,30,31][month-1]||0;if(day<1||day>max)throw Error('День рождения должен быть в формате ДД.ММ.')}
- const obj={email,seat_code:code,seat_code_source:code,visibility:visibilityValue(p.visibility)};for(const k of ['full_name','position','department','directorate','phone','birthday'])obj[k]=String(p[k]??'').trim();obj.hostname=cleanHostname(p.hostname);return obj;
+ const obj={email,seat_code:code,seat_code_source:code,visibility:visibilityValue(p.visibility)};for(const k of ['full_name','position','department','directorate','phone','birthday'])obj[k]=String(p[k]??'').trim();for(const key of ['legal_entity','unit','group'])obj[key]=orgValue(p,key);obj.hostname=cleanHostname(p.hostname);return obj;
 }
 function checkImport(data,base=employees){
  const errors=data.errors.slice(),seen=new Set(),existing=new Map(base.map(p=>[p.email,p])),next=new Map(existing),lineByEmail=new Map();
  let added=0,updated=0,unchanged=0;
  for(const {line,p} of data.rows){
-  try{const previous=existing.get(normalizeEmail(p.email));const obj=normalizeRecord({...p,hostname:p.hostname??previous?.hostname??'',visibility:String(p.visibility??'').trim()||previous?.visibility||'full'});if(seen.has(obj.email))throw Error('Повторный email '+obj.email);seen.add(obj.email);lineByEmail.set(obj.email,line);
+  try{const previous=existing.get(normalizeEmail(p.email));const obj=normalizeRecord({...p,legal_entity:p.legal_entity??previous?.legal_entity??'',unit:p.unit??previous?.unit??'',group:p.group??previous?.group??'',hostname:p.hostname??previous?.hostname??'',visibility:String(p.visibility??'').trim()||previous?.visibility||'full'});if(seen.has(obj.email))throw Error('Повторный email '+obj.email);seen.add(obj.email);lineByEmail.set(obj.email,line);
    const old=existing.get(obj.email);
    if(!old)added++;else if(EMPLOYEE_COLUMNS.every(([,key])=>String(old[key]??(key==='visibility'?'full':''))===String(obj[key]??''))&&String(old.seat_code_source??old.seat_code??'')===obj.seat_code_source)unchanged++;else updated++;
    next.set(obj.email,obj);
@@ -1090,7 +1145,7 @@ function refreshAdmin(){
  $('statTotal').textContent=total;$('statOccupied').textContent=occupied;$('statFree').textContent=total-occupied;$('statRate').textContent=rate.toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';$('statBar').style.width=rate+'%';
  $('adminExtra').textContent='Всего сотрудников: '+employees.length+' · Без места: '+employees.filter(p=>!p.seat_code).length+' · Место вне схемы: '+employees.filter(p=>p.seat_code&&!validMappedSeat(p.seat_code)).length;
  const body=$('adminRows');body.replaceChildren();if($('employeeEditorPanel').hidden)return;const q=normalizeEmail($('adminSearch').value);
- const filtered=employees.filter(p=>(f==='all'||(p.seat_code&&seatFloor(p.seat_code)===Number(f)))&&(!q||normalizeEmail([p.full_name,p.email,p.seat_code,p.seat_code_source,p.hostname].join(' ')).includes(q))).sort((a,b)=>compareAdminEmployees(a,b,$('adminSort').value));
+ const filtered=employees.filter(p=>(f==='all'||(p.seat_code&&seatFloor(p.seat_code)===Number(f)))&&(!q||normalizeEmail([p.full_name,p.email,p.seat_code,p.seat_code_source,p.hostname,...orgPath(p).map(x=>x.value)].join(' ')).includes(q))).sort((a,b)=>compareAdminEmployees(a,b,$('adminSort').value));
  for(const p of filtered.slice(0,200)){
   const tr=document.createElement('tr'),name=document.createElement('td'),seat=document.createElement('td'),actions=document.createElement('td'),small=document.createElement('small');
   name.textContent=p.full_name||'Без имени';small.textContent=p.email;name.append(small);seat.textContent=(p.seat_code_source??p.seat_code)||'—';if((p.visibility||'full')!=='full'){const tag=document.createElement('small');tag.className='visibility-tag';tag.textContent=VISIBILITY[p.visibility];seat.append(tag)}
@@ -2576,7 +2631,7 @@ function rgNormalize(payload){
   if(visibility==='floor'&&p.location_floor!==null&&p.location_floor!==undefined){const f=Number(p.location_floor);if(Number.isInteger(f)&&allFloors.includes(f))location_floor=f}
   if(visibility==='full'&&raw&&(!seat_code||!validMappedSeat(seat_code))){seat_code='';errors++}else if(visibility==='full'&&!raw)unassigned++;
   if(seat_code)counts.set(seat_code,(counts.get(seat_code)||0)+1);
-  rows.push({employee_id,email,full_name,seat_code,location_floor,visibility,position:String(p.position??''),department:String(p.department??''),directorate:String(p.directorate??''),phone:String(p.phone??''),birthday:String(p.birthday??''),hostname:rgState.isAdmin&&visibility==='full'?cleanHostname(p.hostname):''});
+  rows.push({employee_id,email,full_name,seat_code,location_floor,visibility,position:String(p.position??''),legal_entity:orgValue(p,'legal_entity'),department:String(p.department??''),directorate:String(p.directorate??''),unit:orgValue(p,'unit'),group:orgValue(p,'group'),phone:String(p.phone??''),birthday:String(p.birthday??''),hostname:rgState.isAdmin&&visibility==='full'?cleanHostname(p.hostname):''});
  }
  for(const p of rows)if(p.seat_code&&counts.get(p.seat_code)>1){p.seat_code='';errors++}
  return {rows,stats:{received:rows.length,mapped:rows.filter(p=>p.seat_code).length,unassigned,errors},updated_at:payload.updated_at}
