@@ -1,0 +1,40 @@
+/* Scoped styles; load in the portal's head. */
+html.rg-seat-dialog-active { overflow: hidden; }
+dialog.rg-seat-dialog:not([open]) { display: none; }
+dialog.rg-seat-dialog[open] {
+  position: fixed; inset: 0; margin: auto; padding: 0;
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  width: min(94vw, 1440px); height: 90vh; height: 90dvh;
+  max-width: none; max-height: none; box-sizing: border-box;
+  background: #fff; color: #173357; border: 1px solid #d5e0ed;
+  border-radius: 12px; box-shadow: 0 16px 70px #11243e40;
+  overflow: hidden; font-family: system-ui, sans-serif;
+}
+dialog.rg-seat-dialog::backdrop { background: rgba(15, 32, 54, .52); }
+dialog.rg-seat-dialog.rg-seat-dialog-expanded[open] {
+  width: 100vw; height: 100vh; height: 100dvh;
+  border-radius: 0; border: 0;
+}
+.rg-seat-dialog .rg-seat-dialog-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 16px; border-bottom: 1px solid #e1e7ef;
+  background: #fff; min-width: 0;
+}
+.rg-seat-dialog .rg-seat-dialog-info { display: grid; gap: 3px; min-width: 0; }
+.rg-seat-dialog .rg-seat-dialog-title { font-size: 15px; line-height: 1.25; }
+.rg-seat-dialog .rg-seat-dialog-subtitle { font-size: 12px; color: #60768a; }
+.rg-seat-dialog .rg-seat-dialog-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.rg-seat-dialog .rg-seat-dialog-button {
+  appearance: none; display: grid; place-items: center; width: 40px; height: 40px;
+  padding: 0; border: 1px solid #dce5ef; border-radius: 8px; background: #f5f8fc;
+  color: #173357; font: 24px/1 system-ui, sans-serif; cursor: pointer;
+}
+.rg-seat-dialog .rg-seat-dialog-button:hover { background: #e8f0fa; }
+.rg-seat-dialog .rg-seat-dialog-button:focus-visible { outline: 2px solid #3676ba; outline-offset: 2px; }
+.rg-seat-dialog .rg-seat-dialog-frame { display: block; width: 100%; height: 100%; min-height: 0; border: 0; background: #fff; }
+@media (max-width: 650px) {
+  dialog.rg-seat-dialog[open] { width: calc(100vw - 12px); height: 94vh; height: 94dvh; border-radius: 9px; }
+  dialog.rg-seat-dialog.rg-seat-dialog-expanded[open] { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
+  .rg-seat-dialog .rg-seat-dialog-header { padding: 8px 10px; }
+  .rg-seat-dialog .rg-seat-dialog-title { font-size: 13px; }
+}

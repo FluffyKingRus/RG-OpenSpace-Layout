@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.4.1 · сборка №67</title>
+<title>Расположение рабочего места — 0.4.2 · сборка №68</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -322,7 +322,7 @@ body.map-expanded{overflow:hidden}
 <div id="safetyLegend" class="safety-legend" hidden></div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.4.1 · Сборка №67 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.4.2 · Сборка №68 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -3073,6 +3073,19 @@ if(RG_MAGNET_CONFIG.enabled){
 }
 rgUI();
 // Portal deep link: resolve only after embedded geometry and saved drafts are loaded.
+// Optional embedded-map Escape bridge; standalone behavior remains unchanged.
+if(window.parent!==window&&new URLSearchParams(location.search).get('rgEmbed')==='1'){
+ let portalOrigin='';
+ try{portalOrigin=new URL(document.referrer).origin}catch{}
+ if(!portalOrigin){try{portalOrigin=window.parent.location.origin}catch{}}
+ if(/^https?:\/\//.test(portalOrigin)){
+  document.addEventListener('keydown',e=>{
+   if(e.key!=='Escape'||e.defaultPrevented||e.repeat||document.querySelector('dialog[open]')||$('mapPanel').classList.contains('expanded-panel')||equipmentCurrent)return;
+   e.preventDefault();
+   window.parent.postMessage({type:'rg-office-map:close'},portalOrigin);
+  },true);
+ }
+}
 const initialSeat=new URLSearchParams(location.search).get('seat');
 if(initialSeat!==null){
  profile=null;targetCode=null;selectedCode=null;cardOpen=false;clearResults();showCard();

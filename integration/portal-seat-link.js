@@ -1,23 +1,112 @@
-/* Approved portal integration: load this file in the employee directory.
-   Set data-map-url on the script tag to the internal map URL. */
+/* RG Office map — employee-directory modal integration.
+   Load together with portal-seat-link.css; configure data-map-url. */
 (function () {
   'use strict';
   const src = document.currentScript;
   const mapUrl = src && src.getAttribute('data-map-url');
-  if (!mapUrl) return;
-  const url = new URL(mapUrl, location.href);
-  if (!/^https?:$/.test(url.protocol)) return;
-  if (window.__rgSeatLinkInstalled) return;
+  if (!mapUrl || window.__rgSeatLinkInstalled) return;
+  let url;
+  try { url = new URL(mapUrl, location.href); } catch { return; }
+  if (!/^https?:$/.test(url.protocol) || (location.protocol === 'https:' && url.protocol !== 'https:')) return;
+  if (typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
   window.__rgSeatLinkInstalled = true;
+  let modal = null;
+  let frame = null;
+  function element(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function button(cls, text, label) {
+    const node = element('button', cls, text);
+    node.type = 'button';
+    node.setAttribute('aria-label', label);
+    return node;
+  }
+  function closeMap() {
+    if (modal && modal.open) modal.close();
+  }
+  function openMap(code) {
+    if (modal) return false;
+    const target = new URL(url.href);
+    target.searchParams.set('seat', code);
+    target.searchParams.set('rgEmbed', '1');
+    const previousFocus = document.activeElement;
+    const dialog = element('dialog', 'rg-seat-dialog');
+    dialog.setAttribute('aria-label', 'Расположение рабочего места');
+    const header = element('header', 'rg-seat-dialog-header');
+    const info = element('div', 'rg-seat-dialog-info');
+    info.append(element('strong', 'rg-seat-dialog-title', 'Расположение рабочего места'),
+      element('span', 'rg-seat-dialog-subtitle', 'Место ' + code));
+    const actions = element('div', 'rg-seat-dialog-actions');
+    const expand = button('rg-seat-dialog-button', '⛶', 'На весь экран');
+    expand.title = 'На весь экран';
+    expand.setAttribute('aria-pressed', 'false');
+    const close = button('rg-seat-dialog-button rg-seat-dialog-close', '×', 'Закрыть карту');
+    close.title = 'Закрыть карту';
+    close.autofocus = true;
+    actions.append(expand, close);
+    header.append(info, actions);
+    const iframe = element('iframe', 'rg-seat-dialog-frame');
+    iframe.title = 'Интерактивная карта рабочего места ' + code;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    // The iframe is intentionally not created until this click.
+    iframe.src = target.href;
+    dialog.append(header, iframe);
+    let backdropDown = false;
+    dialog.addEventListener('pointerdown', e => { backdropDown = e.target === dialog; });
+    dialog.addEventListener('click', e => {
+      if (backdropDown && e.target === dialog) closeMap();
+      backdropDown = false;
+    });
+    close.addEventListener('click', closeMap);
+    expand.addEventListener('click', () => {
+      const expanded = dialog.classList.toggle('rg-seat-dialog-expanded');
+      const label = expanded ? 'Уменьшить окно' : 'На весь экран';
+      expand.setAttribute('aria-pressed', String(expanded));
+      expand.setAttribute('aria-label', label);
+      expand.title = label;
+    });
+    dialog.addEventListener('cancel', e => { e.preventDefault(); closeMap(); });
+    dialog.addEventListener('close', () => {
+      if (modal !== dialog) return;
+      iframe.remove();
+      dialog.remove();
+      modal = null;
+      frame = null;
+      document.documentElement.classList.remove('rg-seat-dialog-active');
+      if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === 'function') {
+        previousFocus.focus({preventScroll:true});
+      }
+    });
+    document.body.append(dialog);
+    modal = dialog;
+    frame = iframe;
+    try {
+      dialog.showModal();
+      document.documentElement.classList.add('rg-seat-dialog-active');
+      close.focus({preventScroll:true});
+      return true;
+    } catch {
+      dialog.remove();
+      modal = null;
+      frame = null;
+      return false;
+    }
+  }
+  window.addEventListener('message', e => {
+    if (!frame || e.source !== frame.contentWindow || e.origin !== url.origin) return;
+    if (e.data && e.data.type === 'rg-office-map:close') closeMap();
+  });
   window.addEventListener('click', function (e) {
     const seat = e.target && e.target.closest && e.target.closest('.employee .sub-text span.link');
     if (!seat || !seat.parentElement || !seat.parentElement.textContent.includes('Размещение:')) return;
     const match = seat.textContent.trim().match(/^(?:\p{L}+\.?\s*)?(-?\d+\.\d{1,3}(?:\.\d{1,2})?)$/u);
     if (!match) return;
-    const target = new URL(url.href);
-    target.searchParams.set('seat', match[1]);
-    e.preventDefault();
-    e.stopPropagation();
-    window.open(target.href, '_blank', 'noopener,noreferrer');
+    if (openMap(match[1])) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
   }, true);
 })();
