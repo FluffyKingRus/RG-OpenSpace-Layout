@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.3.21 · сборка №65</title>
+<title>Расположение рабочего места — 0.4.1 · сборка №67</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -203,15 +203,16 @@ body.map-expanded{overflow:hidden}
 .safety-legend{margin:12px 0 0}.safety-legend .legend-symbol{max-width:none;min-width:19px;max-height:none;min-height:19px;pointer-events:none}.safety-legend .legend-note{font-size:11px}
 .stair-tread{stroke:#425264;stroke-width:.7;fill:none}.stair-flight{fill:#f4f6f7;stroke:#536577;stroke-width:.8}
 .safety-route{stroke:#168143;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 1.5}
+#quickPeople,#rgRecentHead,#legacyIntegrationControls,#rgIntegrationPanel{display:none!important}
 </style>
 </head>
 <body>
 <main class="page">
 <section class="profile-preview" aria-label="Демонстрационный выбор сотрудника">
-<form id="searchForm" class="search-form" role="search"><div class="search-input-wrap"><input type="search" id="employeeSearch" placeholder="ФИО, место, телефон, юр. лицо, подразделение" autocomplete="off" aria-label="Поиск по ФИО, месту, телефону, юридическому лицу, подразделению, электронной почте и оборудованию"><button type="button" id="clearEmployeeSearch" aria-label="Очистить поиск" title="Очистить поиск">×</button></div><button type="submit">Найти</button></form>
-<div id="rgDataNotice" class="rg-integration-banner" role="status">Демонстрационный режим. На схеме отображаются тестовые сотрудники. Для отображения актуальных данных необходимо заполнить сведения о рабочих местах в 1С Магнит и подключить интеграцию.</div>
+<form id="searchForm" class="search-form" role="search"><div class="search-input-wrap"><input type="search" id="employeeSearch" placeholder="Номер рабочего места" autocomplete="off" aria-label="Поиск рабочего места"><button type="button" id="clearEmployeeSearch" aria-label="Очистить поиск" title="Очистить поиск">×</button></div><button type="submit">Найти</button></form>
+<div id="rgDataNotice" class="rg-integration-banner" role="status">Демонстрационный режим. На схеме отображаются тестовые сотрудники.</div>
 <div id="rgRecentHead" class="rg-recent-head" hidden><strong>Недавний поиск</strong><button class="control" id="rgClearRecent" type="button">Очистить</button></div>
-<div class="quick-people" id="quickPeople" aria-label="Тестовые сотрудники"></div>
+<div class="quick-people" id="quickPeople" hidden aria-label="Недавний поиск"></div>
 <div class="export-row"><button class="control export-button" id="exportEmployees" type="button" hidden>↓ XLSX</button><button class="control" id="loadFloorModel" type="button">Загрузить планировку</button><input id="floorModelFile" type="file" accept=".json,application/json" hidden><button class="control" id="unloadFloorModel" type="button" hidden>Вернуть демо</button><button class="control" id="saveLocalHtml" type="button" hidden>Скачать локальный HTML</button></div>
 <form id="adminLogin" class="login-panel" hidden><strong>Вход в панель администратора</strong><input id="adminPassword" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль администратора" required><div class="admin-actions"><button class="control admin-primary" id="loginSubmit" type="submit">Войти</button><button class="control" id="loginCancel" type="button">Отмена</button></div><div class="login-error" id="loginError" role="status"></div><p class="admin-note">Временный вход для демонстрации. Не является защитой персональных данных.</p></form>
 <section class="search-results employee-directory" id="searchResults" aria-label="Результаты поиска сотрудников" hidden></section>
@@ -226,7 +227,7 @@ body.map-expanded{overflow:hidden}
 <section class="admin-panel" id="adminPanel" aria-label="Панель администратора" hidden>
 <div class="admin-top"><h2 class="admin-title">Управление рассадкой</h2><button class="control" id="closeAdmin">Выйти</button></div>
 <p class="admin-note">Демонстрационный режим. На публичном сайте используйте только вымышленные данные. Изменения хранятся в памяти вкладки; для сохранения выгрузите XLSX. Права доступа будут проверяться корпоративным сервером.</p>
-<div class="admin-actions"><button class="control" id="rgIntegrationOpen" type="button" aria-expanded="false" aria-controls="rgIntegrationPanel">Интеграции</button></div>
+<div class="admin-actions" id="legacyIntegrationControls" hidden><button class="control" id="rgIntegrationOpen" type="button" aria-expanded="false" aria-controls="rgIntegrationPanel">Интеграции</button></div>
 <section class="rg-integration-box" id="rgIntegrationPanel" hidden aria-label="Интеграции">
 <div class="admin-list-head"><strong>1С Магнит</strong><strong id="rgConnectionState" role="status">Не подключено</strong></div>
 <p class="admin-note">Серверная переменная: <code>API_RG_MAGNET</code> (ключ не передаётся в браузер). Адрес API: <code id="rgEndpoint"></code></p>
@@ -321,7 +322,7 @@ body.map-expanded{overflow:hidden}
 <div id="safetyLegend" class="safety-legend" hidden></div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.3.21 · Сборка №65 (тест)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.4.1 · Сборка №67 (тест)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -704,7 +705,7 @@ const visibleLevel=p=>adminOpen?'full':(p?.visibility||'full');
 const publicPeople=()=>employees.filter(p=>visibleLevel(p)!=='hidden');
 const locationText=p=>visibleLevel(p)==='full'?(p.seat_code_source||p.seat_code||'Без места'):visibleLevel(p)==='floor'&&(p.location_floor!==null&&p.location_floor!==undefined||p.seat_code)?(p.location_floor??seatFloor(p.seat_code))+' этаж':'Расположение скрыто';
 const normalizeEmail=v=>String(v??'').trim().toLowerCase();
-function normalizeCode(v){const raw=String(v??'').trim().toUpperCase().replace(/^[LR]\.?(?=\d)/,'');const r=raw.match(/^(-?\d+)\.(\d{1,2})\.(\d{1,2})([ПP])?$/);if(r)return Number(r[1])+'.'+r[2].padStart(2,'0')+'.'+r[3].padStart(2,'0')+(r[4]?'П':'');const m=raw.match(/^(-?\d+)\.(\d{1,3})$/);return m?Number(m[1])+'.'+Number(m[2]):''}
+function normalizeCode(v){const raw=String(v??'').trim().toUpperCase().replace(/^\p{L}+\.?\s*(?=-?\d)/u,'');const r=raw.match(/^(-?\d+)\.(\d{1,2})\.(\d{1,2})([ПP])?$/);if(r)return Number(r[1])+'.'+r[2].padStart(2,'0')+'.'+r[3].padStart(2,'0')+(r[4]?'П':'');const m=raw.match(/^(-?\d+)\.(\d{1,3})$/);return m?Number(m[1])+'.'+Number(m[2]):''}
 const seatFloor=code=>Number(normalizeCode(code).split('.')[0]);
 const findSeat=code=>seats.find(s=>s.code.textContent===code);
 const findPerson=code=>code?employees.find(p=>p.seat_code===code):undefined;
@@ -850,7 +851,7 @@ function personButton(p){
  const name=document.createElement('span'),code=document.createElement('small');name.textContent=p.full_name||p.email||'Сотрудник';const phone=shortOfficePhone(p.phone);code.textContent=[locationText(p),phone].filter(Boolean).join(' · ');b.append(name,code);b.onclick=()=>selectEmployee(p);return b;
 }
 function rgQuickRecords(){const people=publicPeople();return rgState.mode==='demo'?people.filter(p=>demoEmployees.some(d=>d.email===p.email)).slice(0,10):rgState.history.map(id=>people.find(p=>p.employee_id===id)).filter(Boolean)}
-function renderQuickPeople(){const box=$('quickPeople');box.replaceChildren();const records=rgQuickRecords(),real=rgState.mode==='live'||rgState.mode==='stale';$('rgRecentHead').hidden=!real||!records.length;box.setAttribute('aria-label',real?'Недавний поиск':'Тестовые сотрудники');for(const p of records)box.append(personButton(p))}
+function renderQuickPeople(){const box=$('quickPeople');box.replaceChildren();const records=rgQuickRecords(),real=rgState.mode==='live'||rgState.mode==='stale';$('rgRecentHead').hidden=true;box.hidden=true;box.setAttribute('aria-label',real?'Недавний поиск':'Тестовые сотрудники');for(const p of records)box.append(personButton(p))}
 function updateQuickSelection(){const people=rgQuickRecords();Array.from($('quickPeople').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(people[i]===profile)))}
 function rgHistoryKey(){return 'rg-recent-v1:'+encodeURIComponent(rgState.userId)}
 function rgSaveHistory(){if(!rgState.userId)return;try{sessionStorage.setItem(rgHistoryKey(),JSON.stringify(rgState.history))}catch{}}
@@ -932,7 +933,7 @@ function employeeMatchesQuery(p,query){
 }
 function searchPeople(){
  const query=searchText($('employeeSearch').value);clearResults();message('');
- if(!query){message('Введите ФИО, номер места, телефон, юридическое лицо, подразделение, email, IP / ID принтера или название холодильника.'+(hostnameAdminAllowed()?' Также доступен поиск по hostname.':''));return}
+ if(!query){message('Введите номер рабочего места.');return}
  if(!$('ed-bar').hidden||assigningSeat){message('Завершите редактирование перед поиском.');return}
  const matches=publicPeople().filter(p=>employeeMatchesQuery(p,query)),objects=equipmentMatches(query,localModels.values());
  const exact=objects.filter(o=>o.terms.some(v=>searchText(v)===query));const exactPeople=matches.filter(p=>searchText(employeeHostname(p))===query||searchText(p.email)===query);
@@ -2980,7 +2981,7 @@ function rgDemoRecords(){return demoEmployees.filter(p=>validMappedSeat(p.seat_c
 function rgUI(){
  const active=rgState.mode==='live',stale=rgState.mode==='stale',demo=rgState.mode==='demo';
  const notice=$('rgDataNotice');notice.hidden=active;
- notice.textContent=demo?'Демонстрационный режим. На схеме отображаются тестовые сотрудники. Для отображения актуальных данных необходимо заполнить сведения о рабочих местах в 1С Магнит и подключить интеграцию.':stale?'Данные временно не обновляются. Отображается последняя успешно полученная информация.':rgState.mode==='loading'?'Загрузка кадровых данных…':'Кадровые данные недоступны. Рабочие места отображаются без сотрудников.';
+ notice.textContent=demo?'Демонстрационный режим. На схеме отображаются тестовые сотрудники.':stale?'Данные временно не обновляются. Отображается последняя успешно полученная информация.':rgState.mode==='loading'?'Загрузка кадровых данных…':'Кадровые данные недоступны. Рабочие места отображаются без сотрудников.';
  $('rgConnectionState').textContent=rgState.busy?'Обновление…':active?'Подключено':stale?'Нет связи (данные сохранены в текущей вкладке)':!RG_MAGNET_CONFIG.enabled?'Не подключено':'Нет связи';
  $('rgEndpoint').textContent=RG_MAGNET_CONFIG.base+'/employees';
  for(const [id,key] of [['rgReceived','received'],['rgMapped','mapped'],['rgUnassigned','unassigned'],['rgErrors','errors']])$(id).textContent=rgState.stats?.[key]??'—';
@@ -3071,6 +3072,13 @@ if(RG_MAGNET_CONFIG.enabled){
  rgRefresh(false);setInterval(()=>rgRefresh(false),RG_MAGNET_CONFIG.intervalMs);
 }
 rgUI();
+// Portal deep link: resolve only after embedded geometry and saved drafts are loaded.
+const initialSeat=new URLSearchParams(location.search).get('seat');
+if(initialSeat!==null){
+ profile=null;targetCode=null;selectedCode=null;cardOpen=false;clearResults();showCard();
+ $('employeeSearch').value=normalizeCode(initialSeat)||initialSeat;
+ requestAnimationFrame(()=>searchSeat(initialSeat));
+}
 </script>
 </body>
 </html>
