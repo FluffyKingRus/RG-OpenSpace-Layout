@@ -1,0 +1,73 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http');
+const {createService,VALIDATE_URL}=require('./server.cjs');
+const mapOrigin='https://widget.example.invalid',portalOrigin='https://portal.example.invalid';
+const now=Date.now();
+const base={widgetId:'test-widget',clientId:'test-client',idType:'email',id:'user@example.invalid',exp:Math.floor(now/1000)+3600};
+function jwt(claims){return Buffer.from('{"alg":"RS256","typ":"JWT"}').toString('base64url')+'.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.testsignature'}
+test('VK widget API with mocked UIService and real HTTP/filesystem',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rg-vk-test-'));
+ const allowed=new Set();
+ const user=jwt(base),admin=jwt({...base,id:'ADMIN@example.invalid'}),wrongWidget=jwt({...base,widgetId:'other'}),wrongClient=jwt({...base,clientId:'other'}),wrongType=jwt({...base,idType:'person_guid'}),expired=jwt({...base,exp:Math.floor(now/1000)-1}),other=jwt({...base,id:'other@example.invalid'});
+ for(const token of [user,admin,wrongWidget,wrongClient,wrongType,expired,other])allowed.add(token);
+ let validationUnavailable=false,validationCalls=0;
+ const handler=createService({dir,mapOrigin,portalOrigin,clientId:'test-client',widgetId:'test-widget',idType:'email',adminIds:['admin@example.invalid'],clock:()=>now,fetchImpl:async(url,options)=>{
+  validationCalls++;assert.equal(url,VALIDATE_URL);assert.equal(options.method,'POST');assert.equal(options.redirect,'error');
+  if(validationUnavailable)throw Error('offline');
+  return {status:allowed.has(JSON.parse(options.body).access_token)?200:401};
+ }});
+ const server=http.createServer(handler);
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
+ t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true})});
+ const url='http://127.0.0.1:'+server.address().port+'/RGemployeeMapVK/';
+ async function call(endpoint,{method='GET',token,body,origin=mapOrigin}={}){
+  const res=await fetch(url+endpoint,{method,headers:{'X-RG-Map':'1',...(token?{Authorization:'Bearer '+token}:{}),...(method!=='GET'?{Origin:origin,'Content-Type':'application/json'}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})});
+  const data=res.status===204?null:res.headers.get('content-type')?.includes('application/json')?await res.json():await res.text();
+  return {status:res.status,data,headers:res.headers};
+ }
+ assert.equal((await call('config')).data.portalOrigin,portalOrigin);
+ const shell=await call('RGmap.html');assert.equal(shell.status,200);assert.ok(shell.headers.get('content-security-policy').includes(portalOrigin));assert.ok(!shell.data.includes('EMBEDDED_EDITOR_STATE'));
+ for(const endpoint of ['layout.json','reports.json','private/map-app.html','private/offline-template.html','backups/layout-v1.json','server.cjs'])assert.equal((await call(endpoint)).status,404,endpoint);
+ for(const endpoint of ['api/session','api/map','api/layout','api/layout/version','api/reports','api/export/layout','api/export/html'])assert.equal((await call(endpoint)).status,401,endpoint);
+ assert.equal((await call('api/session',{token:jwt({...base,id:'forged'})})).status,401);
+ for(const token of [wrongWidget,wrongClient,wrongType])assert.equal((await call('api/session',{token})).status,403);
+ assert.equal((await call('api/session',{token:expired})).status,401);
+ validationUnavailable=true;assert.equal((await call('api/layout',{token:user})).status,503);validationUnavailable=false;
+ fs.writeFileSync(path.join(dir,'workplaces.json'),JSON.stringify([{idType:'email',id:'USER@example.invalid',seatCode:'6.82'}]));
+ const session=await call('api/session',{token:user});assert.deepEqual(session.data,{id:'user@example.invalid',idType:'email',isAdmin:false,seatCode:'6.82'});
+ assert.equal((await call('api/session',{token:admin})).data.isAdmin,true);
+ assert.ok((await call('api/map',{token:user})).data.html.includes('VK_BOOT'));
+ const initial=(await call('api/layout',{token:user})).data;assert.equal(initial.version,1);assert.equal(initial.updated_by,undefined);
+ assert.equal((await call('api/layout/history',{token:user})).status,403);
+ assert.equal((await call('api/export/layout',{token:user})).status,403);
+ assert.equal((await call('api/export/html',{token:user})).status,403);
+ const next={...initial.layout,stamp:initial.layout.stamp+1};
+ assert.equal((await call('api/layout',{method:'PUT',token:user,body:{base_version:1,layout:next}})).status,403);
+ assert.equal((await call('api/layout',{method:'PUT',token:admin,origin:portalOrigin,body:{base_version:1,layout:next}})).status,403);
+ assert.equal((await call('api/layout',{method:'PUT',token:admin,body:{base_version:1,layout:{...next,floors:[]}}})).status,400);
+ assert.deepEqual((await call('api/layout',{method:'PUT',token:admin,body:{base_version:1,layout:next}})).data,{version:2});
+ assert.ok(fs.existsSync(path.join(dir,'backups','layout-v1.json')));
+ assert.equal((await call('api/layout',{method:'PUT',token:admin,body:{base_version:1,layout:next}})).status,409);
+ const h=(await call('api/layout/history',{token:admin})).data;assert.equal(h[0].updated_by,'email:admin@example.invalid');
+ assert.equal((await call('api/export/layout',{token:admin})).data.layout.stamp,next.stamp);
+ const html=(await call('api/export/html',{token:admin})).data.html;assert.ok(html.includes('const EMBEDDED_EDITOR_STATE = {'));
+ assert.deepEqual((await call('api/layout/restore',{method:'POST',token:admin,body:{version:1,base_version:2}})).data,{version:3});
+ assert.equal((await call('api/layout',{token:user})).data.layout.stamp,initial.layout.stamp);
+ const report={id:'report-test',type:'seat',comment:'Test only',wrongCode:'6.82',submittedBy:'forged'};
+ assert.equal((await call('api/reports',{method:'POST',token:user,body:report})).status,204);
+ assert.equal((await call('api/reports',{method:'POST',token:user,body:report})).status,204);
+ assert.equal((await call('api/reports',{method:'POST',token:other,body:report})).status,409);
+ assert.equal((await call('api/reports',{token:user})).status,403);
+ assert.equal((await call('api/reports/report-test',{method:'PATCH',token:user,body:{status:'closed'}})).status,403);
+ const list=(await call('api/reports',{token:admin})).data;assert.equal(list.length,1);assert.equal(list[0].submittedBy,'email:user@example.invalid');assert.equal(list[0].contact,'user@example.invalid');
+ assert.equal((await call('api/reports/report-test',{method:'PATCH',token:admin,body:{status:'closed'}})).status,204);
+ const closed=(await call('api/reports',{token:admin})).data[0];assert.equal(closed.status,'closed');assert.equal(closed.closedBy,'email:admin@example.invalid');
+ allowed.delete(user);assert.equal((await call('api/map',{token:user})).status,401);
+ assert.ok(validationCalls>25);
+ // Restart from the same directory: existing data must survive.
+ createService({dir,mapOrigin,portalOrigin,clientId:'test-client',widgetId:'test-widget',idType:'email',adminIds:[]});
+ assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'layout.json'),'utf8')).version,3);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'reports.json'),'utf8'))[0].status,'closed');
+});

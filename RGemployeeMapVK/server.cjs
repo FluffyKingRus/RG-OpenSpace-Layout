@@ -72,6 +72,7 @@ function createService({dir,mapOrigin,portalOrigin,clientId,widgetId,idType,admi
   const token=match[1];let response;
   try{response=await fetchImpl(VALIDATE_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_token:token}),redirect:'error',signal:AbortSignal.timeout(10000)})}
   catch{fail(503,'Сервис проверки VK HR Tek недоступен.','VK_VALIDATION_UNAVAILABLE')}
+  if(response.body){try{await response.body.cancel()}catch{}}
   if(response.status===401||response.status===403)fail(401,'VK HR Tek отклонил токен.','VK_TOKEN_INVALID');
   if(response.status!==200)fail(503,'Сервис проверки VK HR Tek недоступен.','VK_VALIDATION_UNAVAILABLE');
   // Claims are read only AFTER UIService has validated the exact token.
@@ -122,6 +123,7 @@ function createService({dir,mapOrigin,portalOrigin,clientId,widgetId,idType,admi
    }
    if(m==='GET'&&endpoint==='map')return send(res,200,{html:fs.readFileSync(path.join(__dirname,'private','map-app.html'),'utf8')});
    if(m==='GET'&&endpoint==='layout'){const {version,layout}=state();return send(res,200,{version,layout})}
+   if(m==='GET'&&endpoint==='export/layout'){admin(identity);const {version,layout}=state();return send(res,200,{version,layout})}
    if(m==='GET'&&endpoint==='export/html'){
     admin(identity);const d=state().layout,source=fs.readFileSync(path.join(__dirname,'private','offline-template.html'),'utf8');
     const json=JSON.stringify(d).replace(/</g,'\\u003c');
