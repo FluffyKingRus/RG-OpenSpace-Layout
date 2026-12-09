@@ -43,7 +43,12 @@
     const expand = button('rg-seat-dialog-button', '⛶', 'На весь экран');
     expand.title = 'На весь экран';
     expand.setAttribute('aria-pressed', 'false');
-    const close = button('rg-seat-dialog-button rg-seat-dialog-close', '×', 'Закрыть карту');
+    const close = button('rg-seat-dialog-button rg-seat-dialog-close', '', 'Закрыть карту');
+    const cross = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    cross.setAttribute('viewBox','0 0 24 24');cross.setAttribute('aria-hidden','true');
+    const crossPath = document.createElementNS('http://www.w3.org/2000/svg','path');
+    crossPath.setAttribute('d','M6 6 L18 18 M18 6 L6 18');crossPath.setAttribute('fill','none');crossPath.setAttribute('stroke','currentColor');crossPath.setAttribute('stroke-width','2');crossPath.setAttribute('stroke-linecap','round');
+    cross.append(crossPath);close.append(cross);
     close.title = 'Закрыть карту';
     close.autofocus = true;
     actions.append(expand, close);

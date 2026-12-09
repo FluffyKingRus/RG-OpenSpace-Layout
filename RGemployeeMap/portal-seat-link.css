@@ -29,6 +29,7 @@ dialog.rg-seat-dialog.rg-seat-dialog-expanded[open] {
   padding: 0; border: 1px solid #dce5ef; border-radius: 8px; background: #f5f8fc;
   color: #173357; font: 24px/1 system-ui, sans-serif; cursor: pointer;
 }
+.rg-seat-dialog .rg-seat-dialog-close svg { display:block; width:20px; height:20px; margin:0; pointer-events:none; }
 .rg-seat-dialog .rg-seat-dialog-button:hover { background: #e8f0fa; }
 .rg-seat-dialog .rg-seat-dialog-button:focus-visible { outline: 2px solid #3676ba; outline-offset: 2px; }
 .rg-seat-dialog .rg-seat-dialog-frame { display: block; width: 100%; height: 100%; min-height: 0; border: 0; background: #fff; }
