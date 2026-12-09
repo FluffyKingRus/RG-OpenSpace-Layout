@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.4.2 · сборка №68</title>
+<title>Расположение рабочего места — 0.4.3 · сборка №69</title>
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #6aa8ef;outline-offset:2px}
@@ -204,6 +204,7 @@ body.map-expanded{overflow:hidden}
 .stair-tread{stroke:#425264;stroke-width:.7;fill:none}.stair-flight{fill:#f4f6f7;stroke:#536577;stroke-width:.8}
 .safety-route{stroke:#168143;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 1.5}
 #quickPeople,#rgRecentHead,#legacyIntegrationControls,#rgIntegrationPanel{display:none!important}
+#full[hidden],#seatNote[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -322,7 +323,7 @@ body.map-expanded{overflow:hidden}
 <div id="safetyLegend" class="safety-legend" hidden></div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.4.2 · Сборка №68 (интеграция)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.4.3 · Сборка №69 (интеграция)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -350,6 +351,8 @@ const EMBEDDED_HOLIDAY_MODE = true;
 const SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const svg=$('map'),drawing=$('drawing');
 const BASE={x:0,y:0,w:1080,h:500};
+const RG_PORTAL_EMBED=window.parent!==window&&new URLSearchParams(location.search).get('rgEmbed')==='1';
+const SHOW_SEAT_NOTES=false; // Re-enable when workplace-to-employee integration is available.
 const allFloors=[13,12,11,10,9,8,7,6,5,4,3,2,1,-1];
 const LAST_FLOOR_KEY='rg-layout-last-floor-v1';
 function readLastFloor(){try{const raw=localStorage.getItem(LAST_FLOOR_KEY);if(raw!==null&&raw.trim()!==''){const f=Number(raw);if(allFloors.includes(f))return f}}catch{}return 6}
@@ -773,7 +776,7 @@ function noteScreenBounds(s){
  const a=noteBounds(s);return flipped?{x:1080-a.x-a.w,y:500-a.y-a.h,w:a.w,h:a.h}:a;
 }
 function updateSeatNote(){
- const s=selectedCode&&findSeat(selectedCode),p=s?findPerson(selectedCode):null,show=!!s&&selectedCode!==targetCode;
+ const s=selectedCode&&findSeat(selectedCode),p=s?findPerson(selectedCode):null,show=SHOW_SEAT_NOTES&&!!s&&selectedCode!==targetCode;
  const note=$('seatNote'),stage=$('mapStage'),wasOpen=!note.hidden;
  note.hidden=!show;stage.classList.toggle('note-open',show);
  if(!show){for(const id of ['noteCode','noteName','notePosition','noteDepartment','notePhone','noteHostname'])$(id).textContent='';for(const id of ['notePosition','noteDepartmentRow','notePhoneRow','noteHostnameRow'])$(id).hidden=true;bindHostnameValue($('noteHostname'),'');if(wasOpen)screenDirty=true;return}
@@ -900,15 +903,16 @@ function searchSeat(raw){
  if(assigningSeat){message('Завершите выбор места в админке перед поиском.');return false}
  const f=seatFloor(code);
  if(floor!==f){floor=f;selectedCode=null;render()}
- if(!findSeat(code)){message('Рабочее место не найдено.');return false}
+ const s=findSeat(code);
+ if(!s){message('Рабочее место не найдено.');return false}
  $('mapPanel').hidden=false;
- if(code===targetCode){focusTarget();message('Найдено рабочее место '+code+'.');return true}
- pick(code);
- // Fit around the selected zone, with sufficient detail, rather than only showing the full floor.
- const s=findSeat(code),a=noteScreenBounds(s),r=measureViewport(),aspect=r.width>0&&r.height>0?r.width/r.height:view.w/view.h;
- const vw=Math.max(150,a.w+28,(a.h+28)*aspect),vh=vw/aspect;
- view={x:a.x+a.w/2-vw/2,y:a.y+a.h/2-vh/2,w:vw,h:vh};apply();keepNoteZoneVisible();
- message('Найдено рабочее место '+code+'.');return true;
+ selectedCode=code===targetCode?null:code;
+ message('');paintSelection();showCard();
+ // Use the same logical camera width as the displayed zoom percentage.
+ const r=measureViewport(),aspect=r.width>0&&r.height>0?r.width/r.height:BASE.w/BASE.h;
+ const vw=BASE.w/2,vh=vw/aspect,cx=flipped?1080-s.x:s.x,cy=flipped?500-s.y:s.y;
+ view={x:cx-vw/2,y:cy-vh/2,w:vw,h:vh};apply();
+ return true;
 }
 function searchText(v){return String(v??'').trim().toLowerCase().replace(/ё/g,'е').replace(/[‐‑–—]/g,'-')}
 function fridgeDisplayName(o){return o.equipmentDemo&&RG_MAGNET_CONFIG.enabled?'':String(o.equipmentName||'').trim()}
@@ -2294,7 +2298,8 @@ function toggleExpanded(force){
  $('full').textContent=next?'Закрыть полный экран':'Открыть во весь экран';$('full').setAttribute('aria-pressed',String(next));invalidateViewport();
  requestAnimationFrame(()=>{measureViewport();if(selectedCode)keepNoteZoneVisible();else apply()});
 }
-$('full').onclick=()=>toggleExpanded();
+$('full').hidden=RG_PORTAL_EMBED;
+$('full').onclick=()=>{if(!RG_PORTAL_EMBED)toggleExpanded()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reportDialog').open)toggleExpanded(false)});
 renderQuickPeople();
 const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED_LOCAL_MODEL){try{loadLocalFloor(EMBEDDED_LOCAL_MODEL);$('unloadFloorModel').hidden=true;$('loadFloorModel').hidden=true;$('saveLocalHtml').hidden=true;setEmployees(RG_MAGNET_CONFIG.enabled?[]:demoEmployees.filter(p=>validMappedSeat(p.seat_code)));if(initialEmail)showEmployee(initialEmail);else{profile=null;targetCode=null;selectedCode=null;cardOpen=false;$('employeeSearch').value='';render();updateQuickSelection()}}catch(err){render();message(err.message)}}else if(initialEmail){render();showEmployee(initialEmail)}else{$('employeeSearch').value='';render();updateQuickSelection()}
@@ -2754,7 +2759,7 @@ const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED
   {female:true,coffee:false,shirt:'#947da8',pants:'#574962',hair:'#664335',skin:'#d9a586'}
  ];
  let layer=null,people=[],frame=0,pending=0,last=0,clock=0,failedModel=null,failedFloor=null;
- try{const v=localStorage.getItem(pref);toggle.checked=v==='1'}catch{toggle.checked=false}
+ try{const v=localStorage.getItem(pref);toggle.checked=v===null?!reduced.matches:v==='1'}catch{toggle.checked=!reduced.matches}
  function editing(){return svg.classList.contains('editor-active')||svg.classList.contains('wall-edit-active')||!$('ed-bar').hidden}
  function allowed(){return toggle.checked&&!document.hidden&&!panel.hidden&&!editing()&&active(floor)&&svg.style.visibility!=='hidden'&&!!modelForFloor(floor)}
  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(layer)layer.setAttribute('visibility','hidden')}
@@ -3100,7 +3105,7 @@ if(RG_MAGNET_CONFIG.enabled){
 rgUI();
 // Portal deep link: resolve only after embedded geometry and saved drafts are loaded.
 // Optional embedded-map Escape bridge; standalone behavior remains unchanged.
-if(window.parent!==window&&new URLSearchParams(location.search).get('rgEmbed')==='1'){
+if(RG_PORTAL_EMBED){
  let portalOrigin='';
  try{portalOrigin=new URL(document.referrer).origin}catch{}
  if(!portalOrigin){try{portalOrigin=window.parent.location.origin}catch{}}

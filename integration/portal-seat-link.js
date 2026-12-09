@@ -38,7 +38,7 @@
     const header = element('header', 'rg-seat-dialog-header');
     const info = element('div', 'rg-seat-dialog-info');
     info.append(element('strong', 'rg-seat-dialog-title', 'Расположение рабочего места'),
-      element('span', 'rg-seat-dialog-subtitle', 'Место ' + code));
+      element('span', 'rg-seat-dialog-seat', code));
     const actions = element('div', 'rg-seat-dialog-actions');
     const expand = button('rg-seat-dialog-button', '⛶', 'На весь экран');
     expand.title = 'На весь экран';
