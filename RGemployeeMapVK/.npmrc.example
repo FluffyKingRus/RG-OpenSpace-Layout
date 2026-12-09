@@ -1,0 +1,2 @@
+@vk-hr-tek:registry=https://nexus-01.people-hub.ru/repository/frontend-sdk
+//nexus-01.people-hub.ru/repository/frontend-sdk/:_auth=${VK_NPM_AUTH}

@@ -1,0 +1,19 @@
+{
+  "name": "rg-employee-map-vk",
+  "version": "0.5.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild vk-auth.js --bundle --platform=browser --format=esm --outfile=dist/vk-auth.js",
+    "start": "node server.cjs",
+    "test": "node --test server.test.cjs"
+  },
+  "dependencies": {
+    "@vk-hr-tek/external-sdk": "0.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
