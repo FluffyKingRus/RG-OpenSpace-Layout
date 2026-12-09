@@ -205,6 +205,9 @@ body.map-expanded{overflow:hidden}
 .safety-route{stroke:#168143;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 1.5}
 #quickPeople,#rgRecentHead,#legacyIntegrationControls,#rgIntegrationPanel{display:none!important}
 #full[hidden],#seatNote[hidden],#employeeEditorOpen[hidden],#ed-server-history[hidden],#toggleAdmin[hidden],.admin-metric[hidden],.admin-progress[hidden],#adminExtra[hidden],#adminLogin[hidden]{display:none!important}
+.skip-map{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip-map:focus{position:relative;clip-path:none;width:auto;height:auto;display:inline-block;padding:8px;background:white;color:#0757bd}
+#rgDataNotice[hidden],#ed-history-more[hidden],#ed-server-restore[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -266,7 +269,7 @@ body.map-expanded{overflow:hidden}
 <div class="admin-message" id="adminMessage" role="status"></div>
 
 <div class="admin-actions"><button class="control admin-primary" id="ed-open" type="button">Редактировать объекты</button><button class="control admin-primary" id="ed-walls-open" type="button">Редактировать стены</button><button class="control admin-primary" id="ed-label-open" type="button">Редактировать наименования</button><button class="control" id="ed-download" type="button">↓ Скачать обновлённый HTML</button><button class="control" id="ed-backup" type="button" aria-expanded="false" aria-controls="ed-backup-panel">Резервные копии</button></div>
-<div class="backup-panel" id="ed-backup-panel" hidden><strong>Перенос планировки</strong><p class="admin-note">Все этажи, мебель, стены, двери, номера и надписи. Реестр сотрудников сохраняется отдельно через XLSX.</p><div class="admin-actions"><button class="control admin-primary" id="ed-json-export" type="button">↓ Скачать актуальный JSON</button><button class="control" id="ed-backup-html" type="button">↓ Скачать автономный HTML</button><button class="control" id="ed-backup-import" type="button">↑ Загрузить JSON / HTML</button><input id="ed-backup-file" type="file" accept=".json,.html,.htm,application/json,text/html" hidden></div><div class="admin-actions"><button class="control" id="ed-server-history" type="button">История на сервере</button><select id="ed-server-version" aria-label="Версия для восстановления" hidden></select><button class="control" id="ed-server-restore" type="button" hidden>Восстановить версию</button></div><div class="admin-note" id="ed-backup-status" role="status"></div></div>
+<div class="backup-panel" id="ed-backup-panel" hidden><strong>Перенос планировки</strong><p class="admin-note">Все этажи, мебель, стены, двери, номера и надписи. Реестр сотрудников сохраняется отдельно через XLSX.</p><div class="admin-actions"><button class="control admin-primary" id="ed-json-export" type="button">↓ Скачать актуальный JSON</button><button class="control" id="ed-backup-html" type="button">↓ Скачать автономный HTML</button><button class="control" id="ed-backup-import" type="button">↑ Загрузить JSON / HTML</button><input id="ed-backup-file" type="file" accept=".json,.html,.htm,application/json,text/html" hidden></div><div class="admin-actions"><button class="control" id="ed-server-history" type="button">История на сервере</button><button class="control" id="ed-history-more" type="button" hidden>Показать ещё</button><select id="ed-server-version" aria-label="Версия для восстановления" hidden></select><button class="control" id="ed-server-restore" type="button" hidden>Восстановить версию</button></div><div class="admin-note" id="ed-backup-status" role="status"></div></div>
 </section>
 <section class="panel" id="mapPanel" aria-label="Схема этажа">
 <div class="map-heading"><h1 class="module-title">Схема размещения</h1><strong class="floor-title" id="floorTitle"></strong></div>
@@ -282,9 +285,10 @@ body.map-expanded{overflow:hidden}
 <div id="ed-label-tools" class="editor-tools" hidden><button class="control" id="ed-lselect">Выбор</button><button class="control" id="ed-ladd">＋ Надпись</button><button class="control" id="ed-lremove">Удалить надпись</button><button class="control" id="ed-lundo">↶ Отменить</button><button class="control" id="ed-lredo">↷ Повторить</button></div><div id="ed-label-props" class="editor-props" hidden><div id="ed-ltext-row"><label>Текст <textarea id="ed-ltext" maxlength="100" rows="2" placeholder="Enter — новая строка"></textarea></label><button class="control" id="ed-ltext-save">Применить текст</button></div><div><button class="control" id="ed-lminus">A−</button><label>Размер <input id="ed-lsize" type="number" min=".4" max="40" step=".1"></label><button class="control" id="ed-lplus">A＋</button><label><input id="ed-lbold" type="checkbox"> Полужирный</label><label>Угол <input id="ed-langle" type="number" step="1"></label><button class="control" id="ed-lapply">Применить оформление</button></div></div>
 <div id="ed-props" class="editor-props" hidden><div id="ed-numberRow"><label>Номер <input id="ed-number" maxlength="24"></label><button class="control" id="ed-numberSave">Применить</button></div><div id="ed-printRow" hidden><label>IP / ID <input id="ed-printId" maxlength="64" placeholder="Инвентарный ID"></label><label>Тип <select id="ed-printType"><option value="a4">Принтер А4</option><option value="a3">МФУ А3</option></select></label><button class="control" id="ed-printSave" type="button">Применить</button></div><div id="ed-fridgeRow" hidden><label>Название <input id="ed-fridgeName" maxlength="100" placeholder="Flyfood, Bellini, Калина-Малина"></label><label>Описание <textarea id="ed-fridgeDescription" maxlength="500" rows="2" placeholder="Скидки с …"></textarea></label><button class="control" id="ed-fridgeSave" type="button">Применить</button></div><div id="ed-nameRow"><label>Название <input id="ed-name" maxlength="100"></label><button class="control" id="ed-nameSave">Применить</button></div><span id="ed-employee"></span><div id="ed-geo"><label>X <input id="ed-x" type="number" step="0.1"></label><label>Y <input id="ed-y" type="number" step="0.1"></label><label>Угол <input id="ed-angle" type="number" step="0.1"></label><label>Ширина <input id="ed-w" type="number" step="0.1"></label><label>Глубина <input id="ed-h" type="number" step="0.1"></label><button class="control" id="ed-geoSave">Применить</button></div></div>
 <div id="ed-status" role="status" class="admin-note"></div></div>
+<a class="skip-map" href="#minus">Пропустить карту и перейти к масштабу</a>
 <div class="map-stage" id="mapStage" data-side="right">
 <div class="frame" id="frame">
-<svg id="map" class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" role="img" aria-label="Схема офиса">
+<svg id="map" class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" role="group" aria-label="Схема офиса">
 <defs>
 <pattern id="floorMaterial" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f6f2ed"/><path d="M16 0H0V16" stroke="#eae4dc" stroke-width=".35" fill="none"/></pattern>
 <linearGradient id="roomMaterial" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fcfdff"/><stop offset="1" stop-color="#e2e9f0"/></linearGradient>
@@ -2313,7 +2317,8 @@ $('full').hidden=RG_PORTAL_EMBED;
 $('full').onclick=()=>{if(!RG_PORTAL_EMBED)toggleExpanded()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reportDialog').open)toggleExpanded(false)});
 renderQuickPeople();
-const initialEmail=null; // No unverified user identity from URL.if(EMBEDDED_LOCAL_MODEL){try{loadLocalFloor(EMBEDDED_LOCAL_MODEL);$('unloadFloorModel').hidden=true;$('loadFloorModel').hidden=true;$('saveLocalHtml').hidden=true;setEmployees((RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)?[]:demoEmployees.filter(p=>validMappedSeat(p.seat_code)));if(initialEmail)showEmployee(initialEmail);else{profile=null;targetCode=null;selectedCode=null;cardOpen=false;$('employeeSearch').value='';render();updateQuickSelection()}}catch(err){render();message(err.message)}}else if(initialEmail){render();showEmployee(initialEmail)}else{$('employeeSearch').value='';render();updateQuickSelection()}
+const initialEmail=null; // No unverified user identity from URL.
+if(EMBEDDED_LOCAL_MODEL){try{loadLocalFloor(EMBEDDED_LOCAL_MODEL);$('unloadFloorModel').hidden=true;$('loadFloorModel').hidden=true;$('saveLocalHtml').hidden=true;setEmployees((RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)?[]:demoEmployees.filter(p=>validMappedSeat(p.seat_code)));if(initialEmail)showEmployee(initialEmail);else{profile=null;targetCode=null;selectedCode=null;cardOpen=false;$('employeeSearch').value='';render();updateQuickSelection()}}catch(err){render();message(err.message)}}else if(initialEmail){render();showEmployee(initialEmail)}else{$('employeeSearch').value='';render();updateQuickSelection()}
 
 (function editorBoot(){
  const clone=o=>JSON.parse(JSON.stringify(o)), $e=id=>document.getElementById('ed-'+id);
@@ -2521,7 +2526,30 @@ const initialEmail=null; // No unverified user identity from URL.if(EMBEDDED_LOC
   }catch(err){backupStatus('Копия не загружена: '+err.message)}
  }
  $e('backup').onclick=()=>{if(!adminOpen||open)return;const p=$e('backup-panel');p.hidden=!p.hidden;$e('backup').setAttribute('aria-expanded',String(!p.hidden));backupStatus('')};
- $e('server-history').onclick=async()=>{if(!adminOpen||open||rgLayout.saving)return;try{const h=await rgHttp((RG_FILE_SERVER?rgFile.base+'layout':RG_MAGNET_CONFIG.layoutBase)+'/history');if(!Array.isArray(h))throw Error('Некорректная история');const select=$e('server-version');select.replaceChildren();for(const r of h){const version=layoutVersion(r.version);if(version===rgLayout.version)continue;const o=document.createElement('option');o.value=String(version);o.textContent='Версия '+version+' · '+String(r.updated_at||'')+' · '+String(r.updated_by||'');select.append(o)}select.hidden=!select.options.length;$e('server-restore').hidden=select.hidden;backupStatus(select.hidden?'Других версий нет.':'Выберите версию для восстановления.')}catch(e){backupStatus(layoutError(e))}};
+ let nextHistoryPage=null;
+ async function loadHistory(more){
+  if(!adminOpen||open||rgLayout.saving)return;
+  const first=$e('server-history'),next=$e('history-more'),select=$e('server-version');
+  first.disabled=true;next.disabled=true;
+  try{
+   const query='?limit=25'+(more?'&before='+nextHistoryPage:'');
+   const page=await fileHttp('layout/history'+query);
+   if(!more)select.replaceChildren();
+   for(const row of page.items){
+    const version=layoutVersion(row.version);
+    if(version===rgLayout.version)continue;
+    select.add(new Option('Версия '+version+' · '+row.updated_at+' · '+row.updated_by,String(version)));
+   }
+   nextHistoryPage=page.nextBefore;
+   next.hidden=nextHistoryPage===null;
+   select.hidden=!select.options.length;
+   $e('server-restore').hidden=select.hidden;
+   backupStatus(select.hidden?'Других версий нет.':'Выберите версию для восстановления.');
+  }catch(e){backupStatus(layoutError(e))}
+  finally{first.disabled=false;next.disabled=false}
+ }
+ $e('server-history').onclick=()=>loadHistory(false);
+ $e('history-more').onclick=()=>loadHistory(true);
  $e('server-restore').onclick=async()=>{if(!adminOpen||!rgState.isAdmin||open||!rgLayout.ready||rgState.busy||rgLayout.saving)return;const version=Number($e('server-version').value);if(!Number.isSafeInteger(version)||!confirm('Восстановить версию '+version+' как новую актуальную версию?'))return;rgLayout.saving=true;const inert=document.body.inert;document.body.inert=true;try{const base=rgLayout.version,r=await rgHttp((RG_FILE_SERVER?rgFile.base+'layout':RG_MAGNET_CONFIG.layoutBase)+'/restore','POST',{version,base_version:base});if(layoutVersion(r.version)<=base)throw Error('Сервер не подтвердил восстановление.');rgLayout.ready=false;backupStatus('Версия восстановлена. Загружаем схему.')}catch(e){backupStatus(layoutError(e))}finally{document.body.inert=inert;rgLayout.saving=false;rgRefresh(false)}};
  $e('server-history').hidden=!(RG_FILE_SERVER||RG_MAGNET_CONFIG.enabled);
  $e('working-json').onclick=downloadJsonBackup;$e('json-export').onclick=downloadJsonBackup;$e('backup-html').onclick=downloadDraft;
@@ -3031,7 +3059,7 @@ function lockVkSession(detail){
  const retry=document.createElement('button');retry.type='button';retry.textContent='Повторить подключение';retry.onclick=()=>location.reload();
  for(const child of [...document.body.children])child.inert=true;
  for(const d of document.querySelectorAll('dialog[open]'))d.close();
- document.body.append(lock);lock.inert=false;retry.focus();
+ lock.append(title,msg,retry);document.body.append(lock);lock.inert=false;retry.focus();
 }
 async function fileHttp(endpoint,method='GET',body,token=rgFile.token){
  if(!token)throw Error('Сессия VK HR Tek недоступна. Обновите виджет.');
@@ -3063,11 +3091,15 @@ function layoutVersion(v){if(!Number.isSafeInteger(v)||v<1)throw Error('Неко
 function layoutNotice(text){const e=$('rgLayoutNotice');e.textContent=text||'';e.hidden=!text}
 function layoutError(e){return e.status===409?'Конфликт версий: другой администратор уже сохранил изменения. Скачайте JSON для резервной копии либо отмените правку и откройте актуальную версию.':e.status===403||e.status===401?'Сервер отклонил права доступа.':e.message||'Ошибка сервера'}
 async function syncCorporateLayout(){
- try{const base=RG_FILE_SERVER?rgFile.base+'layout':RG_MAGNET_CONFIG.layoutBase,v=layoutVersion((await rgHttp(base+'/version')).version);
- if(rgLayout.ready&&rgLayout.version===v)return false;
- const payload=await rgHttp(base),version=layoutVersion(payload.version);if(version<v)throw Error('Сервер вернул устаревшую планировку.');
- rgLayout.apply(payload.layout);rgLayout.version=version;rgLayout.ready=true;rgState.hasSnapshot=false;layoutNotice('');return true;
- }catch(e){rgLayout.ready=false;layoutNotice('Серверная планировка недоступна. Редактирование отключено. '+layoutError(e));throw e}
+ try{const base=RG_FILE_SERVER?rgFile.base+'layout':RG_MAGNET_CONFIG.layoutBase;
+ const payload=await rgHttp(base);
+ let version;
+ try{
+  version=layoutVersion(payload?.version);
+  rgLayout.apply(payload.layout);
+ }catch(cause){throw Error('Некорректная планировка: '+cause.message,{cause})}
+ rgLayout.version=version;rgLayout.ready=true;rgState.hasSnapshot=false;layoutNotice('');return true;
+ }catch(e){rgLayout.ready=false;if(!RG_FILE_SERVER)layoutNotice(layoutError(e));throw e}
 }
 async function putCorporateLayout(layout){
  if(!adminOpen||!rgState.isAdmin||!rgLayout.ready||rgState.busy||rgLayout.saving)throw Error('Нет подтверждённого доступа к актуальной планировке.');
@@ -3110,7 +3142,18 @@ async function refreshFileLayout(){
    const changed=await syncCorporateLayout();
    if(changed&&selected)searchSeat(selected);
    $('rgDataNotice').hidden=true;return true;
-  }catch(e){$('rgDataNotice').hidden=false;$('rgDataNotice').textContent='Серверное хранилище недоступно. Показана резервная схема; сохранение изменений отключено.';return false}
+  }catch(e){
+   if(!rgFile.token)return false;
+   const notice=$('rgDataNotice');
+   const reason=e.cause?e.message:e.status?'Сервер не выдал планировку (HTTP '+e.status+').':
+    e instanceof SyntaxError?'Сервер вернул некорректный JSON.':'Не удалось получить планировку. Проверьте соединение.';
+   const fallback=rgLayout.version?'Показана последняя загруженная схема.':'Показана резервная схема.';
+   notice.textContent=reason+' '+fallback+' Сохранение отключено. ';
+   const retry=document.createElement('button');
+   retry.type='button';retry.className='control';retry.textContent='Повторить загрузку';
+   retry.onclick=()=>location.reload();
+   notice.append(retry);notice.hidden=false;return false;
+  }
   finally{rgState.busy=false;rgFile.refreshPromise=null}
  })();rgFile.refreshPromise=task;return task;
 }
@@ -3199,8 +3242,6 @@ if(RG_FILE_SERVER){
   focusInitialSeat();
   if(new URLSearchParams(location.search).get('admin')==='1'&&rgState.isAdmin)setAdmin(true);
  });
- // Re-check authentication and layout version during long-lived widgets; never overwrite active edits.
- setInterval(()=>{if(rgFile.token&&!rgState.busy&&!rgLayout.saving&&!adminOpen&&$('ed-bar').hidden)refreshFileLayout()},60000);
 }else focusInitialSeat();
 </script>
 </body>

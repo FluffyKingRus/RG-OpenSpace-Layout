@@ -52,7 +52,24 @@ function createService({dir,mapOrigin,portalOrigin,clientId,widgetId,idType,admi
  }
  function state(){const v=read(layoutFile);if(!isObj(v)||!Number.isSafeInteger(v.version)||v.version<1)throw Error('Invalid stored layout version');validateLayout(v.layout);return v}
  if(!fs.existsSync(layoutFile))atomic(layoutFile,{version:1,updated_at:new Date().toISOString(),updated_by:'initial',layout:validateLayout(read(path.join(__dirname,'layout.json')))});
- else{const current=read(layoutFile);if(current.schema===2)atomic(layoutFile,{version:1,updated_at:new Date().toISOString(),updated_by:'initial',layout:validateLayout(current)});else state()}
+ else{const current=read(layoutFile);if(current.schema===2)atomic(layoutFile,{version:1,updated_at:new Date().toISOString(),updated_by:'initial',layout:validateLayout(current)});}
+ // This service owns the layout directory and runs with a single writer.
+ const metadata=({version,updated_at,updated_by})=>({version,updated_at,updated_by});
+ let current=metadata(state());
+ const archiveDir=path.join(backups,'metadata');
+ fs.mkdirSync(archiveDir,{recursive:true,mode:0o700});
+ const archived=new Map();
+ for(const name of fs.readdirSync(backups)){
+  const match=/^layout-v(\d+)\.json$/.exec(name);
+  if(!match||Number(match[1])>=current.version)continue;
+  const metaFile=path.join(archiveDir,name);
+  // Upgrade old backups once. An interrupted upgrade resumes on restart.
+  if(!fs.existsSync(metaFile))atomic(metaFile,metadata(read(path.join(backups,name))));
+  const row=read(metaFile);
+  if(row.version!==Number(match[1]))throw Error('Invalid history metadata: '+name);
+  archived.set(row.version,row);
+ }
+ const versions=[...archived.keys()].sort((a,b)=>a-b);
  if(!fs.existsSync(reportsFile))atomic(reportsFile,[]);
  if(!Array.isArray(read(reportsFile)))throw Error('Invalid reports storage');
  if(!fs.existsSync(workplacesFile))atomic(workplacesFile,[]);
@@ -85,14 +102,30 @@ function createService({dir,mapOrigin,portalOrigin,clientId,widgetId,idType,admi
  }
  function admin(identity){if(!identity.isAdmin)fail(403,'Нет прав администратора карты.','ADMIN_REQUIRED')}
  function save(baseVersion,layout,identity){
-  const old=state();if(baseVersion!==old.version)fail(409,'Конфликт версий планировки');
+  if(baseVersion!==current.version)fail(409,'Конфликт версий планировки');
   validateLayout(layout);
-  atomic(path.join(backups,'layout-v'+old.version+'.json'),old);
-  const next={version:old.version+1,updated_at:new Date().toISOString(),updated_by:identity.actor,layout};atomic(layoutFile,next);return {version:next.version};
+  const old=state(),name='layout-v'+old.version+'.json';
+  atomic(path.join(backups,name),old);
+  atomic(path.join(archiveDir,name),current);
+  const next={version:old.version+1,updated_at:new Date().toISOString(),updated_by:identity.actor,layout};atomic(layoutFile,next);
+  archived.set(current.version,current);
+  versions.push(current.version);
+  current=metadata(next);
+  return {version:current.version};
  }
- function history(){
-  const rows=[state(),...fs.readdirSync(backups).filter(n=>/^layout-v\d+\.json$/.test(n)).map(n=>read(path.join(backups,n)))];
-  return rows.sort((a,b)=>b.version-a.version).map(({version,updated_at,updated_by})=>({version,updated_at,updated_by}));
+ function history(params){
+  if(!params.has('limit')&&!params.has('before'))return [current,...versions.slice().reverse().map(v=>archived.get(v))];
+  const limit=Number(params.get('limit')??25),before=Number(params.get('before')??Infinity);
+  if(!Number.isInteger(limit)||limit<1||limit>100||(params.has('before')&&(!Number.isSafeInteger(before)||before<1)))fail(400,'Некорректная страница истории');
+  const items=current.version<before?[current]:[];
+  let low=0,high=versions.length;
+  while(low<high){
+   const mid=Math.floor((low+high)/2);
+   if(versions[mid]<before)low=mid+1;else high=mid;
+  }
+  let i=low-1;
+  while(i>=0&&items.length<limit)items.push(archived.get(versions[i--]));
+  return {items,nextBefore:i>=0?items.at(-1).version:null};
  }
  async function body(req){
   if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'Требуется JSON');
@@ -130,8 +163,8 @@ function createService({dir,mapOrigin,portalOrigin,clientId,widgetId,idType,admi
     const html=source.replace(/^const EMBEDDED_EDITOR_STATE = .*;$/m,()=> 'const EMBEDDED_EDITOR_STATE = '+json+';');
     if(html===source)throw Error('Missing export anchor');return send(res,200,{html});
    }
-   if(m==='GET'&&endpoint==='layout/version')return send(res,200,{version:state().version});
-   if(m==='GET'&&endpoint==='layout/history'){admin(identity);return send(res,200,history())}
+   if(m==='GET'&&endpoint==='layout/version')return send(res,200,{version:current.version});
+   if(m==='GET'&&endpoint==='layout/history'){admin(identity);return send(res,200,history(url.searchParams))}
    if(m==='PUT'&&endpoint==='layout'){admin(identity);const b=await body(req);admin(identity);return send(res,200,save(b?.base_version,b?.layout,identity))}
    if(m==='POST'&&endpoint==='layout/restore'){
     admin(identity);const b=await body(req);admin(identity);if(!Number.isSafeInteger(b?.version)||b.version<1)fail(400,'Неверная версия');

@@ -55,6 +55,14 @@ test('VK widget API with mocked UIService and real HTTP/filesystem',async t=>{
  const html=(await call('api/export/html',{token:admin})).data.html;assert.ok(html.includes('const EMBEDDED_EDITOR_STATE = {'));
  assert.deepEqual((await call('api/layout/restore',{method:'POST',token:admin,body:{version:1,base_version:2}})).data,{version:3});
  assert.equal((await call('api/layout',{token:user})).data.layout.stamp,initial.layout.stamp);
+ assert.deepEqual((await call('api/layout/version',{token:user})).data,{version:3});
+ const first=(await call('api/layout/history?limit=2',{token:admin})).data;
+ assert.deepEqual(first.items.map(r=>r.version),[3,2]);
+ assert.equal(first.nextBefore,2);
+ const last=(await call('api/layout/history?limit=2&before=2',{token:admin})).data;
+ assert.deepEqual(last.items.map(r=>r.version),[1]);
+ assert.equal(last.nextBefore,null);
+ assert.equal((await call('api/layout/history?limit=0',{token:admin})).status,400);
  const report={id:'report-test',type:'seat',comment:'Test only',wrongCode:'6.82',submittedBy:'forged'};
  assert.equal((await call('api/reports',{method:'POST',token:user,body:report})).status,204);
  assert.equal((await call('api/reports',{method:'POST',token:user,body:report})).status,204);
@@ -66,8 +74,10 @@ test('VK widget API with mocked UIService and real HTTP/filesystem',async t=>{
  const closed=(await call('api/reports',{token:admin})).data[0];assert.equal(closed.status,'closed');assert.equal(closed.closedBy,'email:admin@example.invalid');
  allowed.delete(user);assert.equal((await call('api/map',{token:user})).status,401);
  assert.ok(validationCalls>25);
+ fs.unlinkSync(path.join(dir,'backups/metadata/layout-v1.json')); // Pre-index backup.
  // Restart from the same directory: existing data must survive.
  createService({dir,mapOrigin,portalOrigin,clientId:'test-client',widgetId:'test-widget',idType:'email',adminIds:[]});
+ assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'backups/metadata/layout-v1.json'),'utf8')).version,1);
  assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'layout.json'),'utf8')).version,3);
  assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'reports.json'),'utf8'))[0].status,'closed');
 });
