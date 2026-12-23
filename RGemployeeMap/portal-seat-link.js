@@ -3,12 +3,21 @@
 (function () {
   'use strict';
   const src = document.currentScript;
-  const mapUrl = src && src.getAttribute('data-map-url');
+  if (!src || !src.src) return;
+  const mapUrl = src.getAttribute('data-map-url') || new URL('RGmap.html', src.src).href;
   if (!mapUrl || window.__rgSeatLinkInstalled) return;
   let url;
   try { url = new URL(mapUrl, location.href); } catch { return; }
   if (!/^https?:$/.test(url.protocol) || (location.protocol === 'https:' && url.protocol !== 'https:')) return;
   if (typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+  const stylesheet = new URL('portal-seat-link.css', src.src);
+  stylesheet.search = new URL(src.src).search;
+  if (!Array.from(document.querySelectorAll('link[rel~="stylesheet"]')).some(link => link.href === stylesheet.href)) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = stylesheet.href;
+    document.head.append(link);
+  }
   window.__rgSeatLinkInstalled = true;
   let modal = null;
   let frame = null;
@@ -33,16 +42,16 @@
     target.searchParams.set('seat', code);
     target.searchParams.set('rgEmbed', '1');
     const previousFocus = document.activeElement;
-    const dialog = element('dialog', 'rg-seat-dialog');
+    const dialog = element('dialog', 'rg-seat-dialog rg-seat-dialog-expanded');
     dialog.setAttribute('aria-label', 'Расположение рабочего места');
     const header = element('header', 'rg-seat-dialog-header');
     const info = element('div', 'rg-seat-dialog-info');
     info.append(element('strong', 'rg-seat-dialog-title', 'Расположение рабочего места'),
       element('span', 'rg-seat-dialog-seat', code));
     const actions = element('div', 'rg-seat-dialog-actions');
-    const expand = button('rg-seat-dialog-button', '⛶', 'На весь экран');
-    expand.title = 'На весь экран';
-    expand.setAttribute('aria-pressed', 'false');
+    const expand = button('rg-seat-dialog-button', '⛶', 'Уменьшить окно');
+    expand.title = 'Уменьшить окно';
+    expand.setAttribute('aria-pressed', 'true');
     const close = button('rg-seat-dialog-button rg-seat-dialog-close', '', 'Закрыть карту');
     const cross = document.createElementNS('http://www.w3.org/2000/svg','svg');
     cross.setAttribute('viewBox','0 0 24 24');cross.setAttribute('aria-hidden','true');
