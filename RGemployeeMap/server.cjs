@@ -79,7 +79,7 @@ function createService({dir,password,origin,clock=Date.now}){
   res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
   res.end(status===204?'':JSON.stringify(value));
  }
- const publicFiles=new Map([['RGmap.html','text/html; charset=utf-8'],['portal-seat-link.js','text/javascript; charset=utf-8'],['portal-seat-link.css','text/css; charset=utf-8'],['portal-demo.html','text/html; charset=utf-8']]);
+ const publicFiles=new Map([['RGmap.html','text/html; charset=utf-8'],['portal-seat-link.js','text/javascript; charset=utf-8'],['portal-demo.html','text/html; charset=utf-8']]);
  return async function handler(req,res){
   try{
    const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method;

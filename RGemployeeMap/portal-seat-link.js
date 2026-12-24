@@ -1,109 +1,147 @@
-/* RG Office map — employee-directory modal integration.
-   Load together with portal-seat-link.css; configure data-map-url. */
+/* RG Office map · 72 */
 (function () {
   'use strict';
   const src = document.currentScript;
-  const mapUrl = src && src.getAttribute('data-map-url');
+  if (!src || !src.src) return;
+  const mapUrl = src.getAttribute('data-map-url') || new URL('RGmap.html', src.src).href;
   if (!mapUrl || window.__rgSeatLinkInstalled) return;
   let url;
   try { url = new URL(mapUrl, location.href); } catch { return; }
   if (!/^https?:$/.test(url.protocol) || (location.protocol === 'https:' && url.protocol !== 'https:')) return;
   if (typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
   window.__rgSeatLinkInstalled = true;
+  const storageKey = 'rg-map-window-size';
+  const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
   let modal = null;
-  let frame = null;
-  function element(tag, cls, text) {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text) node.textContent = text;
-    return node;
-  }
-  function button(cls, text, label) {
-    const node = element('button', cls, text);
-    node.type = 'button';
-    node.setAttribute('aria-label', label);
-    return node;
-  }
-  function closeMap() {
-    if (modal && modal.open) modal.close();
-  }
+
   function openMap(code) {
     if (modal) return false;
     const target = new URL(url.href);
     target.searchParams.set('seat', code);
     target.searchParams.set('rgEmbed', '1');
+    target.searchParams.set('build', '72');
+    target.searchParams.set('parentOrigin', location.origin);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'rg-seat-dialog';
+    dialog.setAttribute('aria-label', 'Расположение рабочего места ' + code);
+    dialog.style.cssText = 'position:fixed;inset:auto;margin:0;padding:0;border:0;max-width:none;max-height:none;min-width:0;min-height:0;overflow:hidden;background:white;box-shadow:0 12px 64px #162b4870';
+    const frame = document.createElement('iframe');
+    frame.title = 'Карта рабочего места ' + code;
+    frame.allow = 'fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.style.cssText = 'display:block;border:0;width:100%!important;height:100%!important;max-width:none;max-height:none';
+    frame.src = target.href;
+    dialog.append(frame);
     const previousFocus = document.activeElement;
-    const dialog = element('dialog', 'rg-seat-dialog');
-    dialog.setAttribute('aria-label', 'Расположение рабочего места');
-    const header = element('header', 'rg-seat-dialog-header');
-    const info = element('div', 'rg-seat-dialog-info');
-    info.append(element('strong', 'rg-seat-dialog-title', 'Расположение рабочего места'),
-      element('span', 'rg-seat-dialog-seat', code));
-    const actions = element('div', 'rg-seat-dialog-actions');
-    const expand = button('rg-seat-dialog-button', '⛶', 'На весь экран');
-    expand.title = 'На весь экран';
-    expand.setAttribute('aria-pressed', 'false');
-    const close = button('rg-seat-dialog-button rg-seat-dialog-close', '', 'Закрыть карту');
-    const cross = document.createElementNS('http://www.w3.org/2000/svg','svg');
-    cross.setAttribute('viewBox','0 0 24 24');cross.setAttribute('aria-hidden','true');
-    const crossPath = document.createElementNS('http://www.w3.org/2000/svg','path');
-    crossPath.setAttribute('d','M6 6 L18 18 M18 6 L6 18');crossPath.setAttribute('fill','none');crossPath.setAttribute('stroke','currentColor');crossPath.setAttribute('stroke-width','2');crossPath.setAttribute('stroke-linecap','round');
-    cross.append(crossPath);close.append(cross);
-    close.title = 'Закрыть карту';
-    close.autofocus = true;
-    actions.append(expand, close);
-    header.append(info, actions);
-    const iframe = element('iframe', 'rg-seat-dialog-frame');
-    iframe.title = 'Интерактивная карта рабочего места ' + code;
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    // The iframe is intentionally not created until this click.
-    iframe.src = target.href;
-    dialog.append(header, iframe);
-    let backdropDown = false;
-    dialog.addEventListener('pointerdown', e => { backdropDown = e.target === dialog; });
-    dialog.addEventListener('click', e => {
-      if (backdropDown && e.target === dialog) closeMap();
-      backdropDown = false;
-    });
-    close.addEventListener('click', closeMap);
-    expand.addEventListener('click', () => {
-      const expanded = dialog.classList.toggle('rg-seat-dialog-expanded');
-      const label = expanded ? 'Уменьшить окно' : 'На весь экран';
-      expand.setAttribute('aria-pressed', String(expanded));
-      expand.setAttribute('aria-label', label);
-      expand.title = label;
-    });
-    dialog.addEventListener('cancel', e => { e.preventDefault(); closeMap(); });
-    dialog.addEventListener('close', () => {
-      if (modal !== dialog) return;
-      iframe.remove();
+    const events = new AbortController();
+    const options = {signal:events.signal};
+    let width = 1600, height = 1100;
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved && Number.isFinite(saved.width) && Number.isFinite(saved.height)) {
+        width = saved.width;
+        height = saved.height;
+      }
+    } catch {}
+    let left, top, start, maximized = false;
+    function draw() {
+      const margin = maximized ? 0 : 12;
+      const availableW = Math.max(1, innerWidth - 2 * margin);
+      const availableH = Math.max(1, innerHeight - 2 * margin);
+      const w = maximized ? availableW : Math.min(availableW, Math.max(600, width));
+      const h = maximized ? availableH : Math.min(availableH, Math.max(400, height));
+      const x = clamp(left ?? (innerWidth-w)/2, margin, innerWidth-w-margin);
+      const y = clamp(top ?? (innerHeight-h)/2, margin, innerHeight-h-margin);
+      for (const [key,value] of Object.entries({left:x,top:y,width:w,height:h})) {
+        dialog.style.setProperty(key, value+'px', 'important');
+      }
+      dialog.style.borderRadius = maximized ? '0' : '6px';
+      for (const handle of handles) handle.hidden = maximized;
+    }
+    function maximize(value) {
+      maximized = value;
+      start = null;
+      draw();
+      frame.contentWindow.postMessage({type:'rg-map-size', maximized}, url.origin);
+    }
+    const handles = [];
+    for (const edge of ['n','s','e','w','ne','nw','se','sw']) {
+      const handle = document.createElement('div');
+      const corner = edge.length === 2;
+      const thickness = corner ? '14px' : '6px';
+      handle.style.cssText = 'position:absolute;touch-action:none;user-select:none;z-index:2';
+      handle.style.cursor = edge+'-resize';
+      handle.style.width = /[ew]/.test(edge) ? thickness : '100%';
+      handle.style.height = /[ns]/.test(edge) ? thickness : '100%';
+      handle.style[edge.includes('e') ? 'right' : 'left'] = '0';
+      handle.style[edge.includes('s') ? 'bottom' : 'top'] = '0';
+      handle.onpointerdown = e => {
+        if (e.button !== 0 || !e.isPrimary || maximized) return;
+        handle.setPointerCapture(e.pointerId);
+        start = dialog.getBoundingClientRect();
+      };
+      handle.onpointermove = e => {
+        if (!start || !handle.hasPointerCapture(e.pointerId)) return;
+        const minW = Math.min(600, innerWidth-24), minH = Math.min(400, innerHeight-24);
+        left = start.left;
+        top = start.top;
+        if (edge.includes('w')) {
+          left = clamp(e.clientX, 12, start.right-minW);
+          width = start.right-left;
+        }
+        if (edge.includes('n')) {
+          top = clamp(e.clientY, 12, start.bottom-minH);
+          height = start.bottom-top;
+        }
+        if (edge.includes('e')) width = clamp(e.clientX-left, minW, innerWidth-left-12);
+        if (edge.includes('s')) height = clamp(e.clientY-top, minH, innerHeight-top-12);
+        draw();
+      };
+      handle.onlostpointercapture = () => {
+        start = null;
+        try { localStorage.setItem(storageKey, JSON.stringify({width,height})); } catch {}
+      };
+      handles.push(handle);
+      dialog.append(handle);
+    }
+    function escape() {
+      if (maximized) maximize(false);
+      else dialog.close();
+    }
+    window.addEventListener('message', e => {
+      if (e.source !== frame.contentWindow || e.origin !== url.origin || !e.data) return;
+      const {type,dx,dy} = e.data;
+      if (type === 'rg-office-map:close') dialog.close();
+      if (type === 'rg-map-escape') escape();
+      if (type === 'rg-map-maximize') maximize(!maximized);
+      if (type === 'rg-map-start' && !maximized) start = dialog.getBoundingClientRect();
+      if (type === 'rg-map-move' && start && Number.isFinite(dx) && Number.isFinite(dy)) {
+        left = start.left + dx;
+        top = start.top + dy;
+        draw();
+      }
+      if (type === 'rg-map-end') start = null;
+    }, options);
+    window.addEventListener('resize', draw, options);
+    dialog.oncancel = e => { e.preventDefault(); escape(); };
+    dialog.onclose = () => {
+      events.abort();
       dialog.remove();
       modal = null;
-      frame = null;
-      document.documentElement.classList.remove('rg-seat-dialog-active');
-      if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === 'function') {
-        previousFocus.focus({preventScroll:true});
-      }
-    });
+      previousFocus?.focus?.({preventScroll:true});
+    };
     document.body.append(dialog);
-    modal = dialog;
-    frame = iframe;
+    draw();
     try {
       dialog.showModal();
-      document.documentElement.classList.add('rg-seat-dialog-active');
-      close.focus({preventScroll:true});
+      modal = dialog;
       return true;
     } catch {
+      events.abort();
       dialog.remove();
-      modal = null;
-      frame = null;
       return false;
     }
   }
-  window.addEventListener('message', e => {
-    if (!frame || e.source !== frame.contentWindow || e.origin !== url.origin) return;
-    if (e.data && e.data.type === 'rg-office-map:close') closeMap();
-  });
   window.addEventListener('click', function (e) {
     const seat = e.target && e.target.closest && e.target.closest('.employee .sub-text span.link');
     if (!seat || !seat.parentElement || !seat.parentElement.textContent.includes('Размещение:')) return;
