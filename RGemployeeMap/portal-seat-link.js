@@ -42,16 +42,16 @@
     target.searchParams.set('seat', code);
     target.searchParams.set('rgEmbed', '1');
     const previousFocus = document.activeElement;
-    const dialog = element('dialog', 'rg-seat-dialog rg-seat-dialog-expanded');
+    const dialog = element('dialog', 'rg-seat-dialog');
     dialog.setAttribute('aria-label', 'Расположение рабочего места');
     const header = element('header', 'rg-seat-dialog-header');
     const info = element('div', 'rg-seat-dialog-info');
     info.append(element('strong', 'rg-seat-dialog-title', 'Расположение рабочего места'),
       element('span', 'rg-seat-dialog-seat', code));
     const actions = element('div', 'rg-seat-dialog-actions');
-    const expand = button('rg-seat-dialog-button', '⛶', 'Уменьшить окно');
-    expand.title = 'Уменьшить окно';
-    expand.setAttribute('aria-pressed', 'true');
+    const expand = button('rg-seat-dialog-button', '⛶', 'На весь экран');
+    expand.title = 'На весь экран';
+    expand.setAttribute('aria-pressed', 'false');
     const close = button('rg-seat-dialog-button rg-seat-dialog-close', '', 'Закрыть карту');
     const cross = document.createElementNS('http://www.w3.org/2000/svg','svg');
     cross.setAttribute('viewBox','0 0 24 24');cross.setAttribute('aria-hidden','true');
@@ -67,6 +67,22 @@
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     // The iframe is intentionally not created until this click.
     iframe.src = target.href;
+    // The host may block external CSS or enforce large minimum sizes on buttons.
+    function sizeDialog(expanded) {
+      const height = CSS.supports('height', '100dvh') ? '100dvh' : '100vh';
+      dialog.style.width = expanded ? '100vw' : 'min(1200px, 100vw)';
+      dialog.style.height = expanded ? height : 'min(1152px, ' + height + ')';
+    }
+    dialog.style.cssText = 'position:fixed;inset:0;margin:auto;padding:0;border:0;max-width:none;max-height:none;overflow:hidden;grid-template-rows:auto minmax(0,1fr)';
+    sizeDialog(false);
+    header.style.cssText = 'width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:6px 12px';
+    info.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+    actions.style.cssText = 'display:flex;gap:6px;flex:none';
+    for (const control of [expand, close]) {
+      control.style.cssText = 'display:grid;place-items:center;box-sizing:border-box;width:36px!important;min-width:0!important;max-width:36px!important;height:36px!important;min-height:0!important;max-height:36px!important;margin:0!important;padding:0!important;font:20px/1 system-ui;cursor:pointer';
+    }
+    cross.style.cssText = 'display:block;width:20px!important;height:20px!important;pointer-events:none';
+    iframe.style.cssText = 'display:block;width:100%;height:100%;min-height:0;border:0';
     dialog.append(header, iframe);
     let backdropDown = false;
     dialog.addEventListener('pointerdown', e => { backdropDown = e.target === dialog; });
@@ -77,6 +93,7 @@
     close.addEventListener('click', closeMap);
     expand.addEventListener('click', () => {
       const expanded = dialog.classList.toggle('rg-seat-dialog-expanded');
+      sizeDialog(expanded);
       const label = expanded ? 'Уменьшить окно' : 'На весь экран';
       expand.setAttribute('aria-pressed', String(expanded));
       expand.setAttribute('aria-label', label);
@@ -99,6 +116,7 @@
     frame = iframe;
     try {
       dialog.showModal();
+      dialog.style.display = 'grid';
       document.documentElement.classList.add('rg-seat-dialog-active');
       close.focus({preventScroll:true});
       return true;

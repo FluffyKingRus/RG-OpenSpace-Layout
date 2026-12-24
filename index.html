@@ -211,7 +211,7 @@ body.map-expanded{overflow:hidden}
 <main class="page">
 <section class="profile-preview" aria-label="Демонстрационный выбор сотрудника">
 <form id="searchForm" class="search-form" role="search"><div class="search-input-wrap"><input type="search" id="employeeSearch" placeholder="Номер рабочего места" autocomplete="off" aria-label="Поиск рабочего места"><button type="button" id="clearEmployeeSearch" aria-label="Очистить поиск" title="Очистить поиск">×</button></div><button type="submit">Найти</button></form>
-<div id="rgDataNotice" class="rg-integration-banner" role="status">Демонстрационный режим. На схеме отображаются тестовые сотрудники.</div>
+<div id="rgDataNotice" class="rg-integration-banner" role="status" hidden></div>
 <div id="rgRecentHead" class="rg-recent-head" hidden><strong>Недавний поиск</strong><button class="control" id="rgClearRecent" type="button">Очистить</button></div>
 <div class="quick-people" id="quickPeople" hidden aria-label="Недавний поиск"></div>
 <div class="export-row"><button class="control export-button" id="exportEmployees" type="button" hidden>↓ XLSX</button><button class="control" id="loadFloorModel" type="button">Загрузить планировку</button><input id="floorModelFile" type="file" accept=".json,application/json" hidden><button class="control" id="unloadFloorModel" type="button" hidden>Вернуть демо</button><button class="control" id="saveLocalHtml" type="button" hidden>Скачать локальный HTML</button></div>
@@ -359,7 +359,7 @@ function readLastFloor(){try{const raw=localStorage.getItem(LAST_FLOOR_KEY);if(r
 function rememberFloor(f){if(!allFloors.includes(f))return;try{if(localStorage.getItem(LAST_FLOOR_KEY)!==String(f))localStorage.setItem(LAST_FLOOR_KEY,String(f))}catch{}}
 let view={...BASE},floor=readLastFloor(),renderedFloor=null;
 let seats=[],zoneRefs=new Map(),flipped=false,selectedCode=null,targetCode=null,cardOpen=false,profile=null;
-const demoEmployees=[
+const demoEmployees=RG_PORTAL_EMBED ? [] : [
  {
   "email": "employee1@example.com",
   "full_name": "Иванова Анна Сергеевна (демо)",
@@ -2989,7 +2989,7 @@ const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED
 function rgDemoRecords(){return demoEmployees.filter(p=>validMappedSeat(p.seat_code)).map(p=>({...p,employee_id:p.email}))}
 function rgUI(){
  const active=rgState.mode==='live',stale=rgState.mode==='stale',demo=rgState.mode==='demo';
- const notice=$('rgDataNotice');notice.hidden=active;
+ const notice=$('rgDataNotice');notice.hidden=active||(RG_PORTAL_EMBED&&demo);
  notice.textContent=demo?'Демонстрационный режим. На схеме отображаются тестовые сотрудники.':stale?'Данные временно не обновляются. Отображается последняя успешно полученная информация.':rgState.mode==='loading'?'Загрузка кадровых данных…':'Кадровые данные недоступны. Рабочие места отображаются без сотрудников.';
  $('rgConnectionState').textContent=rgState.busy?'Обновление…':active?'Подключено':stale?'Нет связи (данные сохранены в текущей вкладке)':!RG_MAGNET_CONFIG.enabled?'Не подключено':'Нет связи';
  $('rgEndpoint').textContent=RG_MAGNET_CONFIG.base+'/employees';
