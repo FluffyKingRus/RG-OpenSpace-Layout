@@ -70,7 +70,7 @@
     // The host may block external CSS or enforce large minimum sizes on buttons.
     function sizeDialog(expanded) {
       const height = CSS.supports('height', '100dvh') ? '100dvh' : '100vh';
-      dialog.style.width = expanded ? '100vw' : 'min(1200px, 100vw)';
+      dialog.style.width = expanded ? '100vw' : 'min(1400px, 100vw)';
       dialog.style.height = expanded ? height : 'min(1152px, ' + height + ')';
     }
     dialog.style.cssText = 'position:fixed;inset:0;margin:auto;padding:0;border:0;max-width:none;max-height:none;overflow:hidden;grid-template-rows:auto minmax(0,1fr)';
@@ -83,7 +83,13 @@
     }
     cross.style.cssText = 'display:block;width:20px!important;height:20px!important;pointer-events:none';
     iframe.style.cssText = 'display:block;width:100%;height:100%;min-height:0;border:0';
-    dialog.append(header, iframe);
+    // The Fullscreen API accepts a regular element, but excludes dialog itself.
+    const panel = element('div', 'rg-seat-dialog-panel');
+    panel.style.cssText = 'display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);width:100%;height:100%;min-height:0;background:white';
+    panel.append(header, iframe);
+    dialog.style.gridTemplateRows = 'minmax(0,1fr)';
+    dialog.style.gridTemplateColumns = 'minmax(0,1fr)';
+    dialog.append(panel);
     let backdropDown = false;
     dialog.addEventListener('pointerdown', e => { backdropDown = e.target === dialog; });
     dialog.addEventListener('click', e => {
@@ -91,17 +97,47 @@
       backdropDown = false;
     });
     close.addEventListener('click', closeMap);
-    expand.addEventListener('click', () => {
-      const expanded = dialog.classList.toggle('rg-seat-dialog-expanded');
+    function setExpanded(expanded) {
+      dialog.classList.toggle('rg-seat-dialog-expanded', expanded);
       sizeDialog(expanded);
       const label = expanded ? 'Уменьшить окно' : 'На весь экран';
       expand.setAttribute('aria-pressed', String(expanded));
       expand.setAttribute('aria-label', label);
       expand.title = label;
+    }
+    function restoreWindow() {
+      if (document.fullscreenElement === panel) {
+        document.exitFullscreen().catch(() => {});
+      } else {
+        setExpanded(false);
+      }
+    }
+    panel.addEventListener('fullscreenchange', () => {
+      setExpanded(document.fullscreenElement === panel);
     });
-    dialog.addEventListener('cancel', e => { e.preventDefault(); closeMap(); });
+    expand.addEventListener('click', async () => {
+      if (dialog.classList.contains('rg-seat-dialog-expanded')) {
+        restoreWindow();
+        return;
+      }
+      if (!document.fullscreenEnabled || !panel.requestFullscreen) {
+        setExpanded(true);
+        return;
+      }
+      try {
+        await panel.requestFullscreen();
+      } catch {
+        if (dialog.open) setExpanded(true);
+      }
+    });
+    dialog.addEventListener('cancel', e => {
+      e.preventDefault();
+      if (dialog.classList.contains('rg-seat-dialog-expanded')) restoreWindow();
+      else closeMap();
+    });
     dialog.addEventListener('close', () => {
       if (modal !== dialog) return;
+      if (document.fullscreenElement === panel) restoreWindow();
       iframe.remove();
       dialog.remove();
       modal = null;
@@ -129,7 +165,9 @@
   }
   window.addEventListener('message', e => {
     if (!frame || e.source !== frame.contentWindow || e.origin !== url.origin) return;
-    if (e.data && e.data.type === 'rg-office-map:close') closeMap();
+    if (e.data && e.data.type === 'rg-office-map:close') {
+      modal.dispatchEvent(new Event('cancel', {cancelable:true}));
+    }
   });
   window.addEventListener('click', function (e) {
     const seat = e.target && e.target.closest && e.target.closest('.employee .sub-text span.link');
