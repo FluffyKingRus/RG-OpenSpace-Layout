@@ -1,7 +1,7 @@
 # RG OpenSpace Layout
 
 ## Рабочие ветки
-- **main** — сборка 72 для справочника в [RGemployeeMap](RGemployeeMap/README.md). Пакет VK HR Tek расположен отдельно.
+- **main** — сборка 73 для справочника в [RGemployeeMap](RGemployeeMap/README.md). Пакет VK HR Tek расположен отдельно.
 - [legacy-portal](https://github.com/FluffyKingRus/RG-OpenSpace-Layout/tree/legacy-portal) — поддержка старого портала, сборка 70.
 - [archive/legacy-portal-build70](https://github.com/FluffyKingRus/RG-OpenSpace-Layout/tree/archive/legacy-portal-build70) — неизменяемая полная копия сборки 70 с резервными HTML.
 - backup/integration-1c-2026-12-08 — исторический пакет 1С.
