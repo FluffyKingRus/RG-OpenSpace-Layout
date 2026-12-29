@@ -44,8 +44,6 @@ function createStorage({dir}){
  function state(){const v=read(layoutFile);if(!isObj(v)||!Number.isSafeInteger(v.version)||v.version<1)throw Error('Invalid stored layout version');validateLayout(v.layout);return v}
  if(!fs.existsSync(layoutFile))atomic(layoutFile,{version:1,updated_at:new Date().toISOString(),updated_by:'initial',layout:validateLayout(read(path.join(__dirname,'layout.json')))});
  else{const current=read(layoutFile);if(current.schema===2)atomic(layoutFile,{version:1,updated_at:new Date().toISOString(),updated_by:'initial',layout:validateLayout(current)});else state()}
- if(!fs.existsSync(reportsFile))atomic(reportsFile,[]);
- if(!Array.isArray(read(reportsFile)))throw Error('Invalid reports storage');
  function save(baseVersion,layout,actor){
   const old=state();if(baseVersion!==old.version)fail(409,'Конфликт версий планировки');
   validateLayout(layout);
@@ -62,24 +60,8 @@ function createStorage({dir}){
   if(!fs.existsSync(f))fail(404,'Версия не найдена');
   return save(baseVersion,read(f).layout,actor);
  }
- function reports(){return read(reportsFile)}
- function submitReport(input,{actor='',contact=''}={}){
-  const r=makeReport(input),rows=reports();
-  if(actor)r.submittedBy=actor;
-  if(contact&&!r.contact)r.contact=contact;
-  const existing=rows.find(x=>x.id===r.id);
-  if(existing&&(existing.submittedBy||'')!==actor)fail(409,'Идентификатор обращения уже используется');
-  if(existing)return;
-  if(rows.length>=100000)fail(507,'Хранилище заполнено');
-  rows.unshift(r);atomic(reportsFile,rows);
- }
- function reportStatus(id,status,actor){
-  if(!['open','closed'].includes(status))fail(400,'Неверный статус');
-  const rows=reports(),r=rows.find(x=>x.id===id);if(!r)fail(404,'Обращение не найдено');
-  r.status=status;r.closedAt=status==='closed'?new Date().toISOString():'';
-  r.closedBy=status==='closed'?actor:'';atomic(reportsFile,rows);
- }
- return {dir,state,save,history,restore,reports,submitReport,reportStatus,read,atomic};
+ function reports(){if(!fs.existsSync(reportsFile))return [];const rows=read(reportsFile);if(!Array.isArray(rows))throw Error('Invalid archived reports storage');return rows}
+ return {dir,state,save,history,restore,reports,read,atomic};
 }
  async function body(req){
   if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'Требуется JSON');

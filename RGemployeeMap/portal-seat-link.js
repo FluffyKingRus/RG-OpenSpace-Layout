@@ -1,4 +1,4 @@
-/* RG Office map · 75 */
+/* RG Office map · 76 */
 (function () {
   'use strict';
   const src = document.currentScript;
@@ -19,7 +19,7 @@
     const target = new URL(url.href);
     target.searchParams.set('seat', code);
     target.searchParams.set('rgEmbed', '1');
-    target.searchParams.set('build', '75');
+    target.searchParams.set('build', '76');
     target.searchParams.set('parentOrigin', location.origin);
     const dialog = document.createElement('dialog');
     dialog.className = 'rg-seat-dialog';

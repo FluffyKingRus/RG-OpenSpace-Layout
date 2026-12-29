@@ -35,16 +35,15 @@ test('both routes use one versioned store, separate credentials, aliases and per
   const newPassword=(await s.call(L,'login','POST',null,{password:'test-build75-password'})).data.token;
   assert.equal((await s.call(L,'layout','PUT',newPassword,{base_version:2,layout:one})).status,409);
   assert.equal((await s.call(L,'layout/history','GET',newPassword)).data[0].updated_by,'email:admin@example.invalid');
-  const legacyReport={id:'legacy',type:'seat',comment:'Synthetic legacy report'},vkReport={id:'vk',type:'seat',comment:'Synthetic VK report',submittedBy:'forged'};
-  assert.equal((await s.call(L,'reports','POST',null,legacyReport)).status,204);
-  assert.equal((await s.call(V,'reports','POST',user,vkReport)).status,204);
-  assert.equal((await s.call(L,'reports','POST',null,vkReport)).status,409);
-  assert.equal((await s.call(V,'reports','POST',other,vkReport)).status,409);
-  assert.equal((await s.call(N,'reports','GET',admin)).data.length,2);
-  assert.equal((await s.call(L,'reports/vk','PATCH',newPassword,{status:'closed'})).status,204);
-  assert.equal((await s.call(V,'reports','GET',admin)).data.find(x=>x.id==='vk').closedBy,'administrator');
-  assert.equal((await s.call(N,'reports/legacy','PATCH',admin,{status:'closed'})).status,204);
-  assert.equal((await s.call(L,'reports','GET',newPassword)).data.find(x=>x.id==='legacy').closedBy,'email:admin@example.invalid');
+  const archived={id:'legacy',type:'seat',comment:'Synthetic archived test',status:'open'};
+  assert.equal((await s.call(L,'reports','POST',null,archived)).status,410);
+  assert.equal((await s.call(V,'reports','POST',user,archived)).status,410);
+  assert.equal(fs.existsSync(path.join(dir,'reports.json')),false);
+  fs.writeFileSync(path.join(dir,'reports.json'),JSON.stringify([archived]));
+  assert.deepEqual((await s.call(N,'reports','GET',admin)).data,[archived]);
+  assert.equal((await s.call(L,'reports/legacy','PATCH',newPassword,{status:'closed'})).status,410);
+  assert.equal((await s.call(N,'reports/legacy','PATCH',admin,{status:'closed'})).status,410);
+  assert.deepEqual((await s.call(L,'reports','GET',newPassword)).data,[archived]);
   assert.equal((await s.call(N,'map','GET',user)).data.html.includes("const RG_RUNTIME = 'vk';"),true);
   assert.equal((await s.call('/RGemployeeMap/vk/','RGmap.html')).data.includes('EMBEDDED_EDITOR_STATE'),false);
   assert.equal((await s.call('/RGemployeeMapVK/','RGmap.html')).data.includes('EMBEDDED_EDITOR_STATE'),false);
@@ -57,7 +56,7 @@ test('both routes use one versioned store, separate credentials, aliases and per
   assert.equal((await s.call('/RGemployeeMap/','RGmap.html')).status,404);
   assert.equal((await s.call(V,'layout','GET',user)).data.version,3);
   assert.deepEqual((await s.call(N,'layout','GET',user)).data.layout,two);
-  assert.equal((await s.call(V,'reports','GET',admin)).data.length,2);
+  assert.equal((await s.call(V,'reports','GET',admin)).data.length,1);
   assert.equal((await s.call(V,'layout/restore','POST',admin,{base_version:3,version:1})).data.version,4);
   assert.deepEqual((await s.call(V,'layout','GET',user)).data.layout,initial);
  }finally{if(s)await s.close();fs.rmSync(dir,{recursive:true,force:true})}

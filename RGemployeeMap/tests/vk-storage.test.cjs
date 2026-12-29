@@ -55,19 +55,18 @@ test('VK widget API with mocked UIService and real HTTP/filesystem',async t=>{
  const html=(await call('api/export/html',{token:admin})).data.html;assert.ok(html.includes('const EMBEDDED_EDITOR_STATE = {'));
  assert.deepEqual((await call('api/layout/restore',{method:'POST',token:admin,body:{version:1,base_version:2}})).data,{version:3});
  assert.equal((await call('api/layout',{token:user})).data.layout.stamp,initial.layout.stamp);
- const report={id:'report-test',type:'seat',comment:'Test only',wrongCode:'6.82',submittedBy:'forged'};
- assert.equal((await call('api/reports',{method:'POST',token:user,body:report})).status,204);
- assert.equal((await call('api/reports',{method:'POST',token:user,body:report})).status,204);
- assert.equal((await call('api/reports',{method:'POST',token:other,body:report})).status,409);
+ const report={id:'report-test',type:'seat',comment:'Synthetic archived test',status:'open'};
+ assert.equal((await call('api/reports',{method:'POST',token:user,body:report})).status,410);
+ assert.equal(fs.existsSync(path.join(dir,'reports.json')),false);
+ fs.writeFileSync(path.join(dir,'reports.json'),JSON.stringify([report]));
  assert.equal((await call('api/reports',{token:user})).status,403);
- assert.equal((await call('api/reports/report-test',{method:'PATCH',token:user,body:{status:'closed'}})).status,403);
- const list=(await call('api/reports',{token:admin})).data;assert.equal(list.length,1);assert.equal(list[0].submittedBy,'email:user@example.invalid');assert.equal(list[0].contact,'user@example.invalid');
- assert.equal((await call('api/reports/report-test',{method:'PATCH',token:admin,body:{status:'closed'}})).status,204);
- const closed=(await call('api/reports',{token:admin})).data[0];assert.equal(closed.status,'closed');assert.equal(closed.closedBy,'email:admin@example.invalid');
+ assert.deepEqual((await call('api/reports',{token:admin})).data,[report]);
+ assert.equal((await call('api/reports/report-test',{method:'PATCH',token:admin,body:{status:'closed'}})).status,410);
+ assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'reports.json'),'utf8')),[report]);
  allowed.delete(user);assert.equal((await call('api/map',{token:user})).status,401);
  assert.ok(validationCalls>25);
  // Restart from the same directory: existing data must survive.
  createService({dir,mapOrigin,portalOrigin,clientId:'test-client',widgetId:'test-widget',idType:'email',adminIds:[]});
  assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'layout.json'),'utf8')).version,3);
- assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'reports.json'),'utf8'))[0].status,'closed');
+ assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'reports.json'),'utf8'))[0].status,'open');
 });

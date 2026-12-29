@@ -1,6 +1,7 @@
 """Browser integration for both host modes, using fake SDK and validator only."""
 from pathlib import Path
 import atexit,json,os,subprocess
+from urllib.parse import urlparse,parse_qs
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[2]
 server=subprocess.Popen(['node',str(Path(__file__).with_name('universal-server.cjs'))],stdout=subprocess.PIPE,text=True,cwd=ROOT)
@@ -12,6 +13,7 @@ origin,portal=config['widgetOrigin'],config['portalOrigin']
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
     ctx=browser.new_context(viewport={'width':1400,'height':1000})
+    ctx.route('https://e.mail.ru/compose**',lambda route:route.fulfill(status=200,content_type='text/html',body='<title>Mock compose</title>'))
     errors=[]
     ctx.on('page',lambda pg:pg.on('pageerror',lambda e:errors.append(str(e))))
     def open_frame(mode,role='user',admin=False):
@@ -66,19 +68,16 @@ with sync_playwright() as p:
     plarge=measure(popup);popup.set_viewport_size({'width':480,'height':440});popup.wait_for_timeout(600);psmall=measure(popup)
     assert plarge['height']>psmall['height'] and psmall['selected']=='6.167' and not psmall['horizontal'],(plarge,psmall)
     print('VK new tab:',plarge,psmall,flush=True)
-    # Shared storage: send from legacy, see it from VK along with VK report.
-    old.frame_locator('#mapframe').locator('#reportOpen').click()
-    old.frame_locator('#mapframe').locator('#reportSeatComment').fill('Synthetic legacy shared report')
-    old.frame_locator('#mapframe').locator('#reportSend').click()
-    expect(old.frame_locator('#mapframe').locator('#reportStatus')).to_contain_text('Обращение отправлено')
-    # Ordinary user sends a report; admin uses the compact 73-derived panel.
-    vf.locator('#reportOpen').click();vf.locator('#reportSeatComment').fill('Synthetic VK73 UI check');vf.locator('#reportSend').click();expect(vf.locator('#reportStatus')).to_contain_text('Обращение отправлено')
+    # Both embedded modes open real new browser tabs with synthetic compose URLs.
+    for frame,comment in [(old.frame_locator('#mapframe'),'Synthetic legacy'),(vf,'Проверка VK')]:
+        frame.locator('#reportOpen').click();frame.locator('#reportTabStaff').click();frame.locator('#reportStaffCode').fill('6.167');frame.locator('#reportStaffComment').fill(comment)
+        with ctx.expect_page() as opened:frame.locator('#reportSend').click()
+        mail=opened.value;mail.wait_for_load_state();q=parse_qs(urlparse(mail.url).query);assert q['To']==['nsd@rushydro.ru'] and comment in q['Body'][0] and '6.167' in q['Body'][0] and 'Новый сотрудник' in q['Subject'][0];assert mail.evaluate('window.opener === null');assert 'testsignature' not in mail.url;mail.close();expect(frame.locator('#reportCopy')).to_be_visible();frame.locator('#reportCancel').click()
     ad,af=open_frame('vk','admin',True);expect(af.locator('#adminPanel')).to_be_visible();expect(af.locator('#adminStatsPanel')).to_be_hidden()
-    af.locator('#adminStatsOpen').click();expect(af.locator('#adminStatsPanel')).to_be_visible();expect(af.locator('#statOccupied')).to_have_text('—')
-    af.locator('#reportsOpen').click();expect(af.locator('#adminStatsPanel')).to_be_hidden();expect(af.locator('#reportsList')).to_contain_text('Synthetic VK73 UI check');expect(af.locator('#reportsList')).to_contain_text('email:user@example.invalid');expect(af.locator('#reportsList')).to_contain_text('Synthetic legacy shared report')
+    af.locator('#adminStatsOpen').click();expect(af.locator('#adminStatsPanel')).to_be_visible();expect(af.locator('#statOccupied')).to_have_text('—');assert af.locator('#reportsOpen').count()==0;af.locator('#adminStatsOpen').click()
     # Perform an actual VK author-authorized editor save; the open legacy
     # iframe must receive the new version without reloading the document.
-    af.locator('#reportsClose').click();resize_frame(ad,1180,820)
+    resize_frame(ad,1180,820)
     af.locator('#ed-label-open').click();expect(af.locator('#ed-bar')).to_be_visible();af.locator('#ed-ladd').click()
     coord=ad.frames[1].evaluate('''() => {const s=document.getElementById('map');const r=s.getBoundingClientRect();const el=[...s.querySelectorAll('[data-seat-code]')].map(e=>e.getBoundingClientRect()).find(x=>x.width>0&&x.height>0&&x.left>r.left+10&&x.right<r.right-10&&x.top>r.top+10&&x.bottom<r.bottom-10);return el?{x:(el.left+el.right)/2-r.left,y:(el.top+el.bottom)/2-r.top}:null}''')
     assert coord,'No visible desk in edit viewport'
@@ -91,4 +90,4 @@ with sync_playwright() as p:
     # Revocation fails closed. Revalidate on explicit focus/refresh.
     ctx.request.get(origin+'/test/revoke');ad.frames[1].evaluate('refreshFileLayout()');expect(af.locator('#vk-session-lock')).to_be_visible(timeout=15000);assert ad.frames[1].evaluate("!rgFile.token && !rgState.isAdmin")
     assert not errors,errors
-    browser.close();print('PASS: responsive legacy and VK frames/tabs; authenticated popup; direct launch fails closed; ordinary/admin reports and token revocation.',flush=True)
+    browser.close();print('PASS: responsive legacy and VK frames/tabs; authenticated popup; direct launch fails closed; support compose in both frames, no inbox, and token revocation.',flush=True)

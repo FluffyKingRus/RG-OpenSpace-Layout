@@ -82,9 +82,9 @@ function createService({dir,mapOrigin,portalOrigin,clientId,widgetId,idType,admi
    if(m==='GET'&&endpoint==='layout/history'){admin(identity);return send(res,200,data.history())}
    if(m==='PUT'&&endpoint==='layout'){admin(identity);const b=await body(req);admin(identity);return send(res,200,data.save(b?.base_version,b?.layout,identity.actor))}
    if(m==='POST'&&endpoint==='layout/restore'){admin(identity);const b=await body(req);admin(identity);return send(res,200,data.restore(b?.base_version,b?.version,identity.actor))}
-   if(endpoint==='reports'&&m==='POST'){data.submitReport(await body(req),{actor:identity.actor,contact:idType==='email'?identity.id:''});return send(res,204,null)}
+   if(endpoint==='reports'&&m==='POST')fail(410,'Обращения направляются в корпоративную почту. Обновите карту.');
    if(endpoint==='reports'&&m==='GET'){admin(identity);return send(res,200,data.reports())}
-   if(m==='PATCH'&&/^reports\/[A-Za-z0-9_-]{1,120}$/.test(endpoint)){admin(identity);const b=await body(req);admin(identity);data.reportStatus(endpoint.slice(8),b?.status,identity.actor);return send(res,204,null)}
+   if(m==='PATCH'&&/^reports\/[A-Za-z0-9_-]{1,120}$/.test(endpoint))fail(410,'Очередь обращений закрыта.');
    fail(404,'Не найдено');
   }catch(e){if(!res.headersSent)send(res,e.status||500,{error:e.status?e.message:'Ошибка серверного хранилища',...(e.code?{code:e.code}:{})});else res.end();if(!e.status)console.error('RG map storage error:',e.message)}
  };

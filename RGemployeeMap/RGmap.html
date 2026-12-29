@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.5.4 · сборка №75</title>
+<title>Расположение рабочего места — 0.5.5 · сборка №76</title>
 <meta name="rg-map-api-base" content="/RGemployeeMap/api/">
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
@@ -153,10 +153,9 @@ body.map-expanded{overflow:hidden}
 .report-dialog{width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #dce4ee;border-radius:14px;padding:18px;color:#173357;background:#fff;box-shadow:0 12px 50px #17335735}
 .report-dialog::backdrop{background:#17335766}.report-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.report-head h2{font-size:18px;margin:0}.report-head .control{font-size:20px;line-height:1}
 .report-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}.report-tabs .control{min-height:48px;line-height:1.35;white-space:normal}.report-tabs .control[aria-pressed=true]{border-color:#8bb7ec;background:#eaf3ff;color:#0757bd}
-.report-fields{display:grid;gap:12px}.report-fields[hidden],.report-inbox[hidden]{display:none}.report-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.report-fields label{min-width:0;display:grid;gap:5px;font-size:12px;font-weight:600}.report-fields small{font-weight:400;color:#718399}
+.report-fields{display:grid;gap:12px}.report-fields[hidden]{display:none}.report-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.report-fields label{min-width:0;display:grid;gap:5px;font-size:12px;font-weight:600}.report-fields small{font-weight:400;color:#718399}
 .report-fields input,.report-fields textarea{min-width:0;width:100%;border:1px solid #dce4ee;border-radius:8px;background:#f8fafc;padding:9px;color:#173357;font:400 16px Arial,sans-serif}.report-fields textarea{resize:vertical;min-height:84px}
-.report-status{font-size:12px;color:#486781;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0}.report-status:not(:empty){margin:7px 0}.report-count{display:inline-flex;min-width:21px;padding:2px 6px;justify-content:center;align-items:center;border-radius:10px;background:#e9eff6;color:#536b84;font-size:11px;font-weight:700}.report-count.has-new{background:#d83043;color:#fff}
-.report-inbox{display:grid;gap:8px;padding:12px;border:1px solid #dce4ee;border-radius:10px;background:#f9fbfd}.report-inbox-tools label{font-size:12px;color:#52677f}.reports-list{display:grid;gap:8px}.report-item{display:grid;gap:7px;padding:10px;border:1px solid #e1e7ef;border-radius:8px;background:#fff;font-size:12px;overflow-wrap:anywhere}.report-item-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#173357}.report-item p{margin:0;white-space:pre-wrap;line-height:1.45}.report-item .admin-note{margin:0}.report-item .admin-actions{justify-content:flex-end}
+.report-status{font-size:12px;color:#486781;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0}.report-status:not(:empty){margin:7px 0}
 @media(max-width:480px){.report-dialog{padding:12px}.report-tabs .control{font-size:11px}.report-field-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.report-field-grid input{padding:9px 6px;font-size:16px}.report-field-grid label{font-size:11px}}
 .report-contact{margin-top:12px}.profile-preview{min-width:0}.quick-people .quick-person{flex-shrink:0}
 .editor-bar{border:1px solid #d5e0eb;border-radius:12px;padding:10px;margin-bottom:8px;background:#f6f9fc;display:grid;gap:8px}.editor-bar[hidden],.editor-bar [hidden]{display:none!important}.editor-head,.editor-tools,.editor-props,.editor-props>div{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.editor-head{font-size:14px}.editor-head span{font-size:12px;color:#52677d}.editor-spacer{flex:1}.editor-tools .control[aria-pressed=true]{background:#e2efff;border-color:#2073d4;color:#0757bd}.editor-props{border-top:1px solid #d5e0eb;padding-top:7px;font-size:12px}.editor-props input{border:1px solid #b8c8d9;border-radius:5px;padding:5px;max-width:125px}.editor-props input[type=number]{width:65px}.editor-active{cursor:crosshair;touch-action:none}.editor-active [data-editor-id]{pointer-events:all!important;cursor:move}.editor-active .editor-picked{filter:drop-shadow(0 0 1.6px #006bff) drop-shadow(0 0 1px #006bff)}.editor-active .editor-picked .desk,.editor-active .editor-picked .room-table,.editor-active .editor-picked .room-chair{stroke:#0670f4!important;stroke-width:1.2!important}.editor-active .editor-room-picked>.local-room-floor{stroke:#0670f4;stroke-width:2}.editor-active .zone-highlight{pointer-events:none}.editor-tools label{font-size:12px;white-space:nowrap} 
@@ -295,7 +294,6 @@ body.rg-fluid.rg-window{padding-top:var(--rg-head)}
 </section>
 <section class="admin-panel" id="adminPanel" aria-label="Панель администратора" hidden>
 <div class="admin-command-row"><div class="admin-title-wrap"><h2 class="admin-title">Управление рассадкой</h2><span id="adminConnection" class="admin-connection" data-state="offline">Демо</span></div><div class="admin-command-tools" role="group" aria-label="Разделы администратора">
-<button class="control" id="reportsOpen" type="button" aria-expanded="false" aria-controls="reportsPanel">Обращения <span class="report-count" id="reportsCount" aria-label="Новые обращения">0</span></button>
 <button class="control" id="adminStatsOpen" type="button" aria-expanded="false" aria-controls="adminStatsPanel">Статистика</button>
 <button class="control admin-primary" id="ed-open" type="button">Объекты</button><button class="control admin-primary" id="ed-walls-open" type="button">Стены</button><button class="control admin-primary" id="ed-label-open" type="button">Названия</button>
 <button class="control" id="employeeEditorOpen" type="button" aria-expanded="false" aria-controls="employeeEditorPanel">Сотрудники</button><button class="control" id="ed-backup" type="button" aria-expanded="false" aria-controls="ed-backup-panel">Резервные копии</button><button class="control" id="ed-download" type="button" hidden>↓ HTML</button>
@@ -314,11 +312,6 @@ body.rg-fluid.rg-window{padding-top:var(--rg-head)}
 <p class="admin-note" id="rgLastSync">Последняя синхронизация: не выполнялась</p>
 <div class="admin-actions"><button class="control" id="rgCheck" type="button">Проверить подключение</button><button class="control admin-primary" id="rgRefresh" type="button">Обновить данные сейчас</button></div>
 <p class="admin-note" id="rgIntegrationMessage" role="status"></p></section>
-<section class="report-inbox" id="reportsPanel" hidden aria-label="Обращения сотрудников">
-<div class="admin-list-head"><strong>Обращения сотрудников</strong><button class="control" id="reportsRefresh" type="button">Обновить</button><button class="control" id="reportsClose" type="button">Закрыть</button></div>
-<div class="report-inbox-tools"><label>Статус <select id="reportsFilter" class="admin-select"><option value="open">Новые</option><option value="closed">Обработанные</option><option value="all">Все</option></select></label></div>
-<p class="admin-note" id="reportsMode"></p><div id="reportsStatus" role="status" class="report-status"></div><div id="reportsList" class="reports-list"></div>
-</section>
 <section class="admin-statistics admin-detail" id="adminStatsPanel" aria-label="Статистика" hidden><div class="admin-list-head"><strong>Статистика</strong><select id="adminFloor" class="admin-select" aria-label="Этаж для статистики"><option value="all">Все доступные этажи</option></select></div>
 <div class="admin-metrics">
 <div class="admin-metric"><small>Рабочие места</small><strong id="statTotal">0</strong></div>
@@ -409,7 +402,8 @@ body.rg-fluid.rg-window{padding-top:var(--rg-head)}
 <label>Комментарий <textarea id="reportStaffComment" maxlength="2000" rows="4" placeholder="Опишите, что изменилось"></textarea></label>
 </div>
 <div class="report-fields report-contact"><label>Контакт для уточнений <small>необязательно</small><input type="text" id="reportContact" maxlength="160" placeholder="Телефон, email или ФИО" autocomplete="off"></label></div>
-<p class="admin-note" id="reportMode"></p><div id="reportStatus" role="status" class="report-status"></div><div class="admin-actions"><button class="control admin-primary" type="submit" id="reportSend">Отправить обращение</button></div>
+<p class="admin-note" id="reportMode"></p><div id="reportStatus" role="status" class="report-status"></div><div class="admin-actions"><button class="control admin-primary" type="submit" id="reportSend">Отправить</button><button class="control" type="button" id="reportCopy" hidden>Скопировать письмо</button><a class="control" id="reportMailLink" target="_blank" rel="noopener noreferrer" hidden>Открыть почту повторно</a></div>
+<div class="report-fields" id="reportDraftFallback" hidden><label>Готовый текст письма<textarea id="reportDraftText" readonly rows="5"></textarea></label></div>
 </form>
 </dialog>
 <aside id="equipmentTooltip" class="equipment-tooltip" role="status" hidden><strong id="equipmentTitle"></strong><div id="equipmentDescription"></div></aside>
@@ -777,7 +771,7 @@ function orgMatchesScope(p,scope){return scope.every(x=>departmentKey(orgValue(p
 for(const [i,p] of demoEmployees.entries()){p.hostname='DEMO-PC-'+String(i+1).padStart(3,'0');if(!p.legal_entity){p.legal_entity=['Организация А (демо)','Организация Б (демо)','Организация В (демо)'][i%3];if(i%3===0)p.unit='Отдел (демо)';if(i%6===0)p.group='Группа (демо)'}}
 let directoryState=null,directoryPageSize=10;
 // Portal deployment: change enabled to true, keep secrets on the server.
-const RG_MAGNET_CONFIG=Object.freeze({enabled:false,base:'/api/rg-magnet',intervalMs:900000,demoFallback:false,reportsEnabled:false,reportsBase:'/api/reports',layoutBase:'/api/layout',layoutIntervalMs:60000});
+const RG_MAGNET_CONFIG=Object.freeze({enabled:false,base:'/api/rg-magnet',intervalMs:900000,demoFallback:false,layoutBase:'/api/layout',layoutIntervalMs:60000});
 // Independent file-backed service; explicitly opt into local demo with ?demo=1.
 const RG_LOCAL_DEMO=!RG_VK&&(location.protocol==='file:'||(/^https?:$/.test(location.protocol)&&!RG_FRAMED&&new URLSearchParams(location.search).get('demo')==='1'));
 // All portal/HTTP deployments are server mode irrespective of filename or URL rewrite.
@@ -1433,7 +1427,7 @@ function checkImport(data,base=employees){
 let adminReady=false,adminOpen=false,loginToken=0,editingEmail=null,assigningSeat=false,pendingImport=null,importToken=0,adminInputs={};
 function adminMessage(text){$('adminMessage').textContent=text||''}
 function showAdminStats(open){$('adminStatsPanel').hidden=!open;$('adminStatsOpen').setAttribute('aria-expanded',String(open));if(open)refreshAdmin()}
-function closeAdminSections(except=''){if(except!=='stats')showAdminStats(false);if(except!=='reports')closeReports();if(except!=='employees')setEmployeeEditor(false);if(except!=='backup'){$('ed-backup-panel').hidden=true;$('ed-backup').setAttribute('aria-expanded','false')}}
+function closeAdminSections(except=''){if(except!=='stats')showAdminStats(false);if(except!=='employees')setEmployeeEditor(false);if(except!=='backup'){$('ed-backup-panel').hidden=true;$('ed-backup').setAttribute('aria-expanded','false')}}
 function adminConnection(state){const badge=$('adminConnection');badge.dataset.state=state;badge.textContent=state==='online'?'Сервер · v'+rgLayout.version:state==='loading'?'Подключение…':state==='offline'?'Нет связи':'Демо';}
 
 // A client-only demonstration lock; not a security boundary.
@@ -1444,9 +1438,9 @@ function setAdmin(open){
  adminOpen=open;$('adminPanel').hidden=!open;$('exportEmployees').hidden=true;$('localTools').hidden=!(open&&location.protocol==='file');$('toggleAdmin').setAttribute('aria-expanded',String(open));
  $('toggleAdmin').textContent=open?'Выйти из админки':'⚙ Администратор';
  clearResults();renderQuickPeople();renderFloorDepartments();
- if(open){closeAdminSections();refreshAdmin();refreshReports();paintSelection();showCard();$('adminPanel').scrollIntoView({block:'start'})}
+ if(open){closeAdminSections();refreshAdmin();paintSelection();showCard();$('adminPanel').scrollIntoView({block:'start'})}
  else{
-  closeAdminSections();clearReportAdmin();cancelEdit();cancelImport();$('adminRows').replaceChildren();$('adminSearch').value='';$('adminMessage').textContent='';$('importSummary').textContent='';$('importErrors').replaceChildren();for(const input of Object.values(adminInputs))input.value='';
+  closeAdminSections();cancelEdit();cancelImport();$('adminRows').replaceChildren();$('adminSearch').value='';$('adminMessage').textContent='';$('importSummary').textContent='';$('importErrors').replaceChildren();for(const input of Object.values(adminInputs))input.value='';
   for(const id of ['statTotal','statOccupied','statFree','statRate','adminExtra'])$(id).textContent='';$('statBar').style.width='0';
   const p=profile;targetCode=null;selectedCode=null;cardOpen=false;profile=null;message('');$('employeeSearch').value='';$('mapPanel').hidden=false;render();
   if(p&&visibleLevel(p)!=='hidden'&&(!p.seat_code||seatFloor(p.seat_code)===floor)&&(p.location_floor==null||p.location_floor===floor))selectEmployee(p);else{showCard();updateQuickSelection()}
@@ -2272,38 +2266,19 @@ initAdmin();
 
 $('exportEmployees').onclick=exportEmployees;
 
-/* Reports: standalone demo persists only on this browser. The portal may inject a
-   server-backed adapter; the server must enforce authentication and authorization. */
-const REPORT_KEY='rg-office-map-reports-v1';
+/* Support requests are prepared in the user's browser, not stored by the map.
+   No mail is sent by this application. The user reviews and sends it in VK Mail. */
 const REPORT_TYPES={seat:'Неправильный номер рабочего места',staff:'Новый сотрудник/уволенный сотрудник'};
-let reportType='seat',reportAdapter=null,reportRows=[],reportReadToken=0,reportBusy=false,reportPendingId=null;
+const SUPPORT_TO='nsd@rushydro.ru';
+const SUPPORT_COMPOSE='https://e.mail.ru/compose';
+let reportType='seat';
 function reportText(v,max){return String(v??'').trim().slice(0,max)}
-function normalizeReport(r){
- if(!r||!Object.hasOwn(REPORT_TYPES,r.type)||typeof r.id!=='string'||!r.id||r.id.length>120||!['open','closed'].includes(r.status)||!Number.isFinite(Date.parse(r.createdAt)))throw Error('Некорректное обращение.');
- const comment=reportText(r.comment,2000);if(!comment)throw Error('Комментарий не заполнен.');
- return {id:r.id,type:r.type,status:r.status,createdAt:r.createdAt,comment,contact:reportText(r.contact,160),wrongCode:r.type==='seat'?reportText(r.wrongCode,64):'',rightCode:r.type==='seat'?reportText(r.rightCode,64):'',seatCode:r.type==='staff'?reportText(r.seatCode,64):'',closedAt:r.closedAt&&Number.isFinite(Date.parse(r.closedAt))?r.closedAt:'',submittedBy:reportText(r.submittedBy,320),closedBy:reportText(r.closedBy,320)};
-}
-function checkedReports(rows){
- if(!Array.isArray(rows))throw Error('Хранилище вернуло неверный список обращений.');
- const seen=new Set();return rows.map(normalizeReport).filter(r=>{if(seen.has(r.id))return false;seen.add(r.id);return true});
-}
-function localReports(){
- const raw=window.localStorage.getItem(REPORT_KEY);
- return checkedReports(raw?JSON.parse(raw):[]);
-}
-function saveLocalReports(rows){window.localStorage.setItem(REPORT_KEY,JSON.stringify(rows))}
-const localReportAdapter={
- async submit(payload){const rows=localReports();if(rows.some(r=>r.id===payload.id))return;rows.unshift(normalizeReport({...payload,status:'open',createdAt:new Date().toISOString()}));saveLocalReports(rows)},
- async list(){return localReports()},
- async setStatus(id,status){const rows=localReports(),r=rows.find(x=>x.id===id);if(!r)throw Error('Обращение не найдено.');r.status=status;r.closedAt=status==='closed'?new Date().toISOString():'';saveLocalReports(rows)}
-};
-const reportStore=()=>reportAdapter||localReportAdapter;
-function reportModeText(){return reportAdapter?'Обращение поступит в корпоративную очередь администраторов.':'Демо: обращение сохранится только в этом браузере. Не вводите реальные персональные данные.'}
+function resetReportDraft(){ $('reportCopy').hidden=true;$('reportMailLink').hidden=true;$('reportMailLink').removeAttribute('href');$('reportDraftFallback').hidden=true;$('reportDraftText').value='';$('reportStatus').textContent='' }
 function setReportType(type){
- if(!Object.hasOwn(REPORT_TYPES,type)||reportBusy)return;
- reportType=type;reportPendingId=null;
+ if(!Object.hasOwn(REPORT_TYPES,type))return;
+ reportType=type;
  $('reportTabSeat').setAttribute('aria-pressed',String(type==='seat'));$('reportTabStaff').setAttribute('aria-pressed',String(type==='staff'));
- $('reportSeatFields').hidden=type!=='seat';$('reportStaffFields').hidden=type!=='staff';$('reportStatus').textContent='';
+ $('reportSeatFields').hidden=type!=='seat';$('reportStaffFields').hidden=type!=='staff';resetReportDraft();
 }
 function rgOwnEmployee(){return RG_MAGNET_CONFIG.enabled&&rgState.userId&&rgState.employeeId&&['live','stale'].includes(rgState.mode)?employees.find(p=>p.employee_id===rgState.employeeId&&p.visibility!=='hidden')||null:null}
 function rgShowOwnWorkplace(){
@@ -2312,82 +2287,48 @@ function rgShowOwnWorkplace(){
  const p=rgOwnEmployee();if(!p){message(!rgState.hasSnapshot?'Кадровые данные недоступны. Повторите попытку после обновления.':!rgState.employeeId?'Учётная запись портала не связана с сотрудником 1С Магнит.':'Ваши данные не найдены в доступном кадровом реестре.');return false}
  return selectEmployee(p)
 }
-function rgOwnContact(){if(RG_VK)return VK_IDENTITY.idType==='email'?reportText(VK_IDENTITY.id,160):'';const p=rgOwnEmployee();return p?reportText(p.email||p.phone||p.full_name,160):''}
 function openReport(){
- if(RG_MAGNET_CONFIG.enabled&&!reportAdapter){message('Корпоративная очередь обращений пока не подключена.');return;}
- if(RG_MAGNET_CONFIG.enabled&&!rgState.userId){message('Не удалось подтвердить корпоративную сессию.');return;}
- if(!$('reportContact').value&&reportAdapter)$('reportContact').value=rgOwnContact();
- $('reportMode').textContent=reportModeText();$('reportStatus').textContent='';if(!$('reportDialog').open)$('reportDialog').showModal();setReportType(reportType);
+ $('reportMode').textContent='Откроется черновик в VK Почте для '+SUPPORT_TO+'. Проверьте корпоративную учётную запись и отправьте письмо самостоятельно. Не указывайте пароли или другие секреты.';
+ if(!$('reportDialog').open)$('reportDialog').showModal();setReportType(reportType);
 }
-function closeReport(){if(!reportBusy&&$('reportDialog').open)$('reportDialog').close()}
-function makeReportId(){return globalThis.crypto?.randomUUID?.()||('report-'+Date.now()+'-'+Math.random().toString(36).slice(2))}
-async function submitReport(){
- if(reportBusy||RG_MAGNET_CONFIG.enabled&&(!reportAdapter||!rgState.userId))return false;
- const comment=reportText($(reportType==='seat'?'reportSeatComment':'reportStaffComment').value,2000);
- if(!comment){$('reportStatus').textContent='Добавьте комментарий.';$(reportType==='seat'?'reportSeatComment':'reportStaffComment').focus();return false}
- const payload={id:reportPendingId||makeReportId(),type:reportType,comment,contact:reportText($('reportContact').value,160),wrongCode:reportType==='seat'?reportText($('reportWrong').value,64):'',rightCode:reportType==='seat'?reportText($('reportRight').value,64):'',seatCode:reportType==='staff'?reportText($('reportStaffCode').value,64):''};
- reportPendingId=payload.id;reportBusy=true;$('reportSend').disabled=true;$('reportStatus').textContent='Отправляем…';
- const store=reportStore();
- try{
-  await store.submit(payload);
-  for(const id of ['reportWrong','reportRight','reportStaffCode','reportSeatComment','reportStaffComment','reportContact'])$(id).value='';
-  reportPendingId=null;$('reportStatus').textContent=reportAdapter?'Обращение отправлено. Спасибо!':'Обращение сохранено в этом браузере. Спасибо!';
-  if(adminOpen)await refreshReports();
-  return true;
- }catch(err){$('reportStatus').textContent='Не удалось отправить обращение. Проверьте подключение или доступность хранилища и повторите попытку.';return false}
- finally{reportBusy=false;$('reportSend').disabled=false}
+function closeReport(){if($('reportDialog').open)$('reportDialog').close()}
+function supportDraft(){
+ const value=(id,max)=>reportText($(id).value,max);
+ const comment=value(reportType==='seat'?'reportSeatComment':'reportStaffComment',2000);
+ if(!comment)return null;
+ const subject='Интерактивная карта: '+REPORT_TYPES[reportType];
+ const fields=reportType==='seat'?[['Неправильный номер',value('reportWrong',64)],['Правильный номер',value('reportRight',64)]]:[['Рабочее место',value('reportStaffCode',64)]];
+ const contact=value('reportContact',160);
+ const body=['Добрый день!','', 'Обращение по интерактивной карте сотрудников.', 'Тип: '+REPORT_TYPES[reportType],...fields.filter(([,v])=>v).map(([k,v])=>k+': '+v),'','Комментарий:',comment,...(contact?['','Контакт для уточнений: '+contact]:[])].join('\n');
+ const compose=new URL(SUPPORT_COMPOSE);compose.searchParams.set('To',SUPPORT_TO);compose.searchParams.set('Subject',subject);compose.searchParams.set('Body',body);
+ // Long Unicode URLs can exceed proxy/browser limits; keep the full text available.
+ const long=compose.href.length>7500;if(long)compose.searchParams.delete('Body');
+ return {subject,body,href:compose.href,long};
 }
-function setReportsCount(value){
- const b=$('reportsCount');b.textContent=value===null?'—':String(value);b.classList.toggle('has-new',value>0);b.setAttribute('aria-label',value===null?'Количество обращений недоступно':'Новые обращения: '+value);
+function submitReport(){
+ resetReportDraft();const draft=supportDraft();
+ if(!draft){$('reportStatus').textContent='Добавьте комментарий.';$(reportType==='seat'?'reportSeatComment':'reportStaffComment').focus();return false}
+ $('reportDraftText').value='Кому: '+SUPPORT_TO+'\nТема: '+draft.subject+'\n\n'+draft.body;
+ const link=$('reportMailLink');link.href=draft.href;link.hidden=false;$('reportCopy').hidden=false;
+ // A synchronous, user-initiated new tab works for a normal page or an iframe
+ // with popup permission. No opener, no map referrer, no access token in the URL.
+ link.click();
+ $('reportStatus').textContent=draft.long?'Текст длинный: скопируйте письмо целиком, вставьте его в корпоративную почту и отправьте.':'Почта открывается в новой вкладке. Проверьте получателя, тему и текст. Если поля не заполнились, скопируйте письмо ниже.';
+ if(draft.long)$('reportDraftFallback').hidden=false;
+ return true;
 }
-function renderReports(){
- if(!adminOpen)return;
- const list=$('reportsList');list.replaceChildren();const filter=$('reportsFilter').value||'open';
- setReportsCount(reportRows.filter(r=>r.status==='open').length);
- const rows=reportRows.filter(r=>filter==='all'||r.status===filter).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
- if(!rows.length){const p=document.createElement('p');p.className='admin-note';p.textContent='Обращений нет.';list.append(p);return}
- for(const r of rows){
-  const item=document.createElement('article');item.className='report-item';const head=document.createElement('div');head.className='report-item-head';const title=document.createElement('strong');title.textContent=REPORT_TYPES[r.type];const when=document.createElement('small');when.textContent=new Date(r.createdAt).toLocaleString('ru-RU');head.append(title,when);item.append(head);
-  const fields=r.type==='seat'?[['Неправильный номер',r.wrongCode],['Правильный номер',r.rightCode]]:[['Рабочее место',r.seatCode]];
-  for(const [name,value] of fields)if(value){const p=document.createElement('p');p.textContent=name+': '+value;item.append(p)}
-  const p=document.createElement('p');p.textContent=r.comment;item.append(p);if(r.contact){const contact=document.createElement('p');contact.textContent='Контакт для уточнений: '+r.contact;item.append(contact)}
-  if(r.submittedBy){const author=document.createElement('p');author.textContent='Подтверждённый автор: '+r.submittedBy;item.append(author)}
-  const meta=document.createElement('small');meta.className='admin-note';meta.textContent=r.status==='open'?'Новое':'Обработано'+(r.closedAt?' · '+new Date(r.closedAt).toLocaleString('ru-RU'):'')+(r.closedBy?' · '+r.closedBy:'');item.append(meta);
-  const actions=document.createElement('div');actions.className='admin-actions';const b=document.createElement('button');b.type='button';b.className='control';b.textContent=r.status==='open'?'Отметить обработанным':'Вернуть в новые';b.onclick=async()=>{b.disabled=true;await changeReportStatus(r.id,r.status==='open'?'closed':'open');b.disabled=false};actions.append(b);item.append(actions);list.append(item);
- }
-}
-async function refreshReports(){
- if(!adminOpen)return false;
- const token=++reportReadToken,store=reportStore();$('reportsMode').textContent=reportAdapter?'Корпоративная очередь.':'Локальная демонстрационная очередь — обращения из других браузеров здесь не появятся.';
- $('reportsStatus').textContent='Загрузка…';
- try{
-  const rows=checkedReports(await store.list());
-  if(!adminOpen||token!==reportReadToken)return false;
-  reportRows=rows;$('reportsStatus').textContent='';renderReports();return true;
- }catch(err){if(adminOpen&&token===reportReadToken){reportRows=[];$('reportsList').replaceChildren();setReportsCount(null);$('reportsStatus').textContent='Не удалось загрузить обращения. Нажмите «Обновить».'}return false}
-}
-async function changeReportStatus(id,status){
- if(!adminOpen||!['open','closed'].includes(status))return false;
- try{await reportStore().setStatus(id,status);if(adminOpen)await refreshReports();return true}
- catch(err){if(adminOpen)$('reportsStatus').textContent='Не удалось изменить статус. Повторите попытку.';return false}
-}
-function closeReports(){ $('reportsPanel').hidden=true;$('reportsOpen').setAttribute('aria-expanded','false') }
-function clearReportAdmin(){reportReadToken++;reportRows=[];closeReports();$('reportsList').replaceChildren();$('reportsStatus').textContent='';$('reportsMode').textContent='';setReportsCount(0)}
-function configureReports(adapter){
- if(reportBusy)throw Error('Дождитесь отправки обращения.');
- if(adapter!==null&&(!adapter||!['submit','list','setStatus'].every(k=>typeof adapter[k]==='function')))throw Error('Нужны методы submit, list, setStatus.');
- reportAdapter=adapter;clearReportAdmin();$('reportMode').textContent=reportModeText();if(adminOpen)refreshReports();
+async function copySupportDraft(){
+ const box=$('reportDraftText');if(!box.value)return;
+ try{await navigator.clipboard.writeText(box.value);$('reportStatus').textContent='Письмо скопировано. Вставьте нужные поля в VK Почте и отправьте.'}
+ catch{ $('reportDraftFallback').hidden=false;box.focus();box.select();$('reportStatus').textContent='Нажмите Ctrl+C (или копируйте выделенный текст) и вставьте письмо в почте.'; }
 }
 $('reportOpen').onclick=openReport;$('reportCancel').onclick=closeReport;
 $('reportTabSeat').onclick=()=>setReportType('seat');$('reportTabStaff').onclick=()=>setReportType('staff');
 $('reportForm').addEventListener('submit',e=>{e.preventDefault();submitReport()});
-$('reportDialog').addEventListener('cancel',e=>{if(reportBusy)e.preventDefault()});
-for(const id of ['reportWrong','reportRight','reportStaffCode','reportSeatComment','reportStaffComment','reportContact'])$(id).addEventListener('input',()=>{if(!reportBusy)reportPendingId=null});
-$('reportsOpen').onclick=()=>{if(!adminOpen)return;if(!$('reportsPanel').hidden){closeReports();return}closeAdminSections('reports');$('reportsPanel').hidden=false;$('reportsOpen').setAttribute('aria-expanded','true');refreshReports()};
-$('reportsClose').onclick=closeReports;$('reportsRefresh').onclick=refreshReports;$('reportsFilter').onchange=renderReports;
-window.addEventListener('storage',e=>{if(adminOpen&&!reportAdapter&&e.key===REPORT_KEY)refreshReports()});
+$('reportCopy').onclick=copySupportDraft;
+for(const id of ['reportWrong','reportRight','reportStaffCode','reportSeatComment','reportStaffComment','reportContact'])$(id).addEventListener('input',resetReportDraft);
 
-window.OfficeMap={setEmployees,showEmployee,focusEmployee:focusTarget,findWorkplace:searchSeat,exportEmployees,loadLocalFloor,unloadLocalFloor,configureReports,refreshReports};
+window.OfficeMap={setEmployees,showEmployee,focusEmployee:focusTarget,findWorkplace:searchSeat,exportEmployees,loadLocalFloor,unloadLocalFloor};
 if(location.protocol==='file:'){
  $('localTools').hidden=true;
  $('employeeFile').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file||!adminOpen)return;const count=setEmployees(JSON.parse(await file.text()));message('Загружено сотрудников: '+count)}catch(err){message(err.message)}});
@@ -3110,7 +3051,7 @@ function rgUI(){
 function rgClearIdentity(){
  if(adminOpen)setAdmin(false);rgLayout.version=null;rgLayout.ready=false;rgState.isAdmin=false;rgState.csrf='';rgState.userId='';rgState.employeeId='';rgState.history=[];rgState.hasSnapshot=false;rgState.last=null;rgState.stats=null;rgState.mode='unavailable';setEmployees([]);
  for(const id of ['reportWrong','reportRight','reportStaffCode','reportSeatComment','reportStaffComment','reportContact'])$(id).value='';
- reportPendingId=null;if($('reportDialog').open)$('reportDialog').close();$('myWorkplace').hidden=true;
+ resetReportDraft();if($('reportDialog').open)$('reportDialog').close();$('myWorkplace').hidden=true;
 }
 function lockVkSession(detail){
  if(!rgFile.token)return;
@@ -3172,11 +3113,6 @@ async function putCorporateLayout(layout){
 }
 
 function rgRequest(path,method='GET'){return rgHttp(RG_MAGNET_CONFIG.base+path,method)}
-const rgCorporateReports={
- async submit(payload){return rgHttp(RG_MAGNET_CONFIG.reportsBase,'POST',payload,true)},
- async list(){return rgHttp(RG_MAGNET_CONFIG.reportsBase)},
- async setStatus(id,status){return rgHttp(RG_MAGNET_CONFIG.reportsBase+'/'+encodeURIComponent(id),'PATCH',{status},true)}
-};
 function rgNormalize(payload){
  if(!payload||!Array.isArray(payload.employees)||typeof payload.updated_at!=='string'||!Number.isFinite(Date.parse(payload.updated_at)))throw Error('Некорректный формат ответа API.');
  const ids=new Set(),emails=new Set(),counts=new Map(),rows=[];let errors=0,unassigned=0;
@@ -3250,7 +3186,6 @@ if(RG_MAGNET_CONFIG.enabled){
  $('adminModeNote').textContent='Рабочий режим: кадровые данные поступают из 1С Магнит. Изменения реестра выполняются на стороне кадровой системы. Планировка сохраняется на сервере. При конфликте версий отмените редактор и дождитесь обновления.';
  // Do not expose demo login or real data through the local file import.
  $('adminLogin').hidden=true;for(const id of ['ed-download','ed-backup-html'])$(id).hidden=true;
- if(RG_MAGNET_CONFIG.reportsEnabled){configureReports(rgCorporateReports);setInterval(()=>{if(adminOpen&&!reportBusy)refreshReports()},60000)}
  rgRefresh(false);setInterval(()=>rgRefresh(false),RG_MAGNET_CONFIG.intervalMs);setInterval(()=>rgRefresh(false,true),RG_MAGNET_CONFIG.layoutIntervalMs);
 }
 rgUI();
@@ -3355,16 +3290,11 @@ function focusInitialSeat(){
 }
 if(RG_FILE_SERVER){
  $('adminModeNote').hidden=!RG_VK;$('loginDemoNote').hidden=true;adminConnection('loading');
- if(RG_VK){$('adminLogin').hidden=true;$('adminLogin').inert=true;$('adminModeNote').textContent='VK HR Tek: доступ подтверждён сервером. Планировка и обращения сохраняются централизованно.';$('closeAdmin').textContent='Закрыть';document.querySelector('.profile-preview')?.setAttribute('aria-label','Поиск рабочего места');}
+ if(RG_VK){$('adminLogin').hidden=true;$('adminLogin').inert=true;$('adminModeNote').textContent='VK HR Tek: доступ подтверждён сервером. Планировка сохраняется централизованно.';$('closeAdmin').textContent='Закрыть';document.querySelector('.profile-preview')?.setAttribute('aria-label','Поиск рабочего места');}
  $('employeeEditorOpen').hidden=true;$('ed-download').hidden=true;
  for(const id of ['loadFloorModel','unloadFloorModel','saveLocalHtml','exportEmployees'])$(id).hidden=true;
  $('rgDataNotice').hidden=false;$('rgDataNotice').textContent='Загружаем актуальную планировку…';
- configureReports({
-  submit:payload=>fileHttp('reports','POST',payload),
-  list:()=>fileHttp('reports'),
-  setStatus:(id,status)=>fileHttp('reports/'+encodeURIComponent(id),'PATCH',{status})
- });
- const refreshPortal=()=>{if(!document.hidden&&(!RG_VK||rgFile.token)){refreshFileLayout();if(adminOpen&&!reportBusy)refreshReports()}};
+ const refreshPortal=()=>{if(!document.hidden&&(!RG_VK||rgFile.token)){refreshFileLayout()}};
  refreshFileLayout().then(ok=>{if(RG_VK&&!rgFile.token)return;focusInitialSeat();if(RG_VK&&ok&&rgState.isAdmin&&new URLSearchParams(location.search).get('admin')==='1')setAdmin(true)});
  setInterval(refreshPortal,RG_VK?60000:15000);document.addEventListener('visibilitychange',refreshPortal);window.addEventListener('focus',refreshPortal);
 }else{if(RG_LOCAL_DEMO){$('ed-download').hidden=false;$('adminConnection').dataset.state='offline';$('adminConnection').textContent='Демо · локально';$('adminModeNote').hidden=false}focusInitialSeat();}
