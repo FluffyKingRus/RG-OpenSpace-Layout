@@ -44,7 +44,7 @@ with sync_playwright() as p:
     direct=ctx.new_page();direct.goto(origin+'/RGemployeeMapVK/RGmap.html?seat=6.167&demo=1&admin=1')
     expect(direct.locator('#vk-status')).to_contain_text('Откройте виджет из корпоративного портала')
     assert direct.locator('#map').count()==0
-    vkpage,vf=open_frame('vk');vframe=vkpage.frames[1]
+    vkpage,vf=open_frame('vk-alias');vframe=vkpage.frames[1]
     assert vframe.evaluate("RG_VK && RG_FILE_SERVER && !RG_LOCAL_DEMO && !rgState.isAdmin")
     expect(vf.locator('#adminLogin')).to_be_hidden()
     vf.locator('#employeeSearch').fill('?admin=1');vf.locator('#searchForm button[type=submit]').click();expect(vf.locator('#status')).to_contain_text('Нет прав администратора')
@@ -66,12 +66,28 @@ with sync_playwright() as p:
     plarge=measure(popup);popup.set_viewport_size({'width':480,'height':440});popup.wait_for_timeout(600);psmall=measure(popup)
     assert plarge['height']>psmall['height'] and psmall['selected']=='6.167' and not psmall['horizontal'],(plarge,psmall)
     print('VK new tab:',plarge,psmall,flush=True)
+    # Shared storage: send from legacy, see it from VK along with VK report.
+    old.frame_locator('#mapframe').locator('#reportOpen').click()
+    old.frame_locator('#mapframe').locator('#reportSeatComment').fill('Synthetic legacy shared report')
+    old.frame_locator('#mapframe').locator('#reportSend').click()
+    expect(old.frame_locator('#mapframe').locator('#reportStatus')).to_contain_text('Обращение отправлено')
     # Ordinary user sends a report; admin uses the compact 73-derived panel.
     vf.locator('#reportOpen').click();vf.locator('#reportSeatComment').fill('Synthetic VK73 UI check');vf.locator('#reportSend').click();expect(vf.locator('#reportStatus')).to_contain_text('Обращение отправлено')
     ad,af=open_frame('vk','admin',True);expect(af.locator('#adminPanel')).to_be_visible();expect(af.locator('#adminStatsPanel')).to_be_hidden()
     af.locator('#adminStatsOpen').click();expect(af.locator('#adminStatsPanel')).to_be_visible();expect(af.locator('#statOccupied')).to_have_text('—')
-    af.locator('#reportsOpen').click();expect(af.locator('#adminStatsPanel')).to_be_hidden();expect(af.locator('#reportsList')).to_contain_text('Synthetic VK73 UI check');expect(af.locator('#reportsList')).to_contain_text('email:user@example.invalid')
-    af.locator('#reportsClose').click();af.locator('#closeAdmin').click();expect(af.locator('#adminPanel')).to_be_hidden();assert ad.frames[1].evaluate("rgState.isAdmin && !!rgFile.token")
+    af.locator('#reportsOpen').click();expect(af.locator('#adminStatsPanel')).to_be_hidden();expect(af.locator('#reportsList')).to_contain_text('Synthetic VK73 UI check');expect(af.locator('#reportsList')).to_contain_text('email:user@example.invalid');expect(af.locator('#reportsList')).to_contain_text('Synthetic legacy shared report')
+    # Perform an actual VK author-authorized editor save; the open legacy
+    # iframe must receive the new version without reloading the document.
+    af.locator('#reportsClose').click();resize_frame(ad,1180,820)
+    af.locator('#ed-label-open').click();expect(af.locator('#ed-bar')).to_be_visible();af.locator('#ed-ladd').click()
+    coord=ad.frames[1].evaluate('''() => {const s=document.getElementById('map');const r=s.getBoundingClientRect();const el=[...s.querySelectorAll('[data-seat-code]')].map(e=>e.getBoundingClientRect()).find(x=>x.width>0&&x.height>0&&x.left>r.left+10&&x.right<r.right-10&&x.top>r.top+10&&x.bottom<r.bottom-10);return el?{x:(el.left+el.right)/2-r.left,y:(el.top+el.bottom)/2-r.top}:null}''')
+    assert coord,'No visible desk in edit viewport'
+    af.locator('#map').click(position=coord);expect(af.locator('#ed-ltext')).to_be_visible()
+    af.locator('#ed-ltext').fill('RG75 cross-portal test');af.locator('#ed-ltext-save').click();af.locator('#ed-save').click()
+    expect(af.locator('#adminPanel')).to_be_visible(timeout=15000);expect(af.locator('#adminConnection')).to_contain_text('v2')
+    oldframe.wait_for_function('rgLayout.version===2',timeout=25000)
+    print('VK edit propagated to the already-open legacy iframe (version 2)',flush=True)
+    af.locator('#closeAdmin').click();expect(af.locator('#adminPanel')).to_be_hidden();assert ad.frames[1].evaluate("rgState.isAdmin && !!rgFile.token")
     # Revocation fails closed. Revalidate on explicit focus/refresh.
     ctx.request.get(origin+'/test/revoke');ad.frames[1].evaluate('refreshFileLayout()');expect(af.locator('#vk-session-lock')).to_be_visible(timeout=15000);assert ad.frames[1].evaluate("!rgFile.token && !rgState.isAdmin")
     assert not errors,errors

@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http');
-const {createService,VALIDATE_URL}=require('./server.cjs');
+const {createService,VALIDATE_URL}=require('../vk-server.cjs');
 const mapOrigin='https://widget.example.invalid',portalOrigin='https://portal.example.invalid';
 const now=Date.now();
 const base={widgetId:'test-widget',clientId:'test-client',idType:'email',id:'user@example.invalid',exp:Math.floor(now/1000)+3600};
