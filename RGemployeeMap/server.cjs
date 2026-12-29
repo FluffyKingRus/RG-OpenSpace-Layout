@@ -27,9 +27,13 @@ function makeReport(p){
  if(!isObj(p)||!['seat','staff'].includes(p.type)||typeof p.id!=='string'||!/^[A-Za-z0-9_-]{1,120}$/.test(p.id)||!text(p.comment,2000))fail(400,'Некорректное обращение');
  return {id:p.id,type:p.type,status:'open',createdAt:new Date().toISOString(),comment:text(p.comment,2000),contact:text(p.contact,160),wrongCode:p.type==='seat'?text(p.wrongCode,64):'',rightCode:p.type==='seat'?text(p.rightCode,64):'',seatCode:p.type==='staff'?text(p.seatCode,64):'',closedAt:''};
 }
-function createService({dir,password,origin,clock=Date.now}){
+function exactOrigin(value){
+ try{const u=new URL(value);if(u.origin!==value||!(u.protocol==='https:'||(u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname))))throw Error();return value}
+ catch{throw Error('Set exact corporate HTTPS origin (without path/trailing slash).')}
+}
+function createService({dir,password,origin,portalOrigin=origin,clock=Date.now}){
  if(typeof password!=='string'||password.length<12)throw Error('Set RG_MAP_ADMIN_PASSWORD (at least 12 characters).');
- if(!/^https:\/\/[^/]+$/.test(origin)&&!/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(origin))throw Error('Set RG_MAP_ORIGIN to exact corporate HTTPS origin (no trailing slash).');
+ origin=exactOrigin(origin);portalOrigin=exactOrigin(portalOrigin);
  fs.mkdirSync(dir,{recursive:true,mode:0o700});
  const backups=path.join(dir,'backups');fs.mkdirSync(backups,{recursive:true,mode:0o700});
  const layoutFile=path.join(dir,'layout.json'),reportsFile=path.join(dir,'reports.json');
@@ -86,7 +90,7 @@ function createService({dir,password,origin,clock=Date.now}){
    if(!p.startsWith(api)){
     const name=p.startsWith(prefix)?p.slice(prefix.length):'';
     if(m!=='GET'||!publicFiles.has(name))fail(404,'Не найдено');
-    res.writeHead(200,{'Content-Type':publicFiles.get(name),'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"frame-ancestors 'self'"});
+    res.writeHead(200,{'Content-Type':publicFiles.get(name),'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"frame-ancestors 'self'"+(portalOrigin===origin?'':' '+portalOrigin)});
     return res.end(fs.readFileSync(path.join(__dirname,name)));
    }
    const endpoint=p.slice(api.length);
@@ -117,7 +121,7 @@ function createService({dir,password,origin,clock=Date.now}){
 }
 if(require.main===module){
  const dir=process.env.RG_MAP_DATA_DIR;if(!dir||!path.isAbsolute(dir))throw Error('Set RG_MAP_DATA_DIR to an absolute, private persistent directory outside the web root.');
- const handler=createService({dir,password:process.env.RG_MAP_ADMIN_PASSWORD,origin:process.env.RG_MAP_ORIGIN||''});
+ const handler=createService({dir,password:process.env.RG_MAP_ADMIN_PASSWORD,origin:process.env.RG_MAP_ORIGIN||'',portalOrigin:process.env.RG_MAP_PORTAL_ORIGIN||process.env.RG_MAP_ORIGIN||''});
  const server=http.createServer(handler);server.requestTimeout=30000;server.headersTimeout=15000;
  server.listen(Number(process.env.RG_MAP_PORT||8080),'127.0.0.1',()=>console.log('RG map service listening on loopback'));
 }

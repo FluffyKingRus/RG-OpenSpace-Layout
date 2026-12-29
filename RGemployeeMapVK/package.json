@@ -1,6 +1,6 @@
 {
   "name": "rg-employee-map-vk",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "private": true,
   "engines": {
     "node": ">=20"

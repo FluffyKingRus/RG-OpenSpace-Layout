@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Расположение рабочего места — 0.5.2 · сборка №73</title>
+<title>Расположение рабочего места — 0.5.3 · сборка №74</title>
 <meta name="rg-map-api-base" content="/RGemployeeMap/api/">
 <style>
 :root{font-family:Arial,system-ui,sans-serif;color:#172f50;background:white;font-size:14px;--blue:#0757bd;--line:#e1e7ef}
@@ -239,6 +239,27 @@ body.rg-window{padding-top:54px}
 @media(max-width:650px){.admin-command-row{gap:6px}.admin-title-wrap{width:100%}.admin-command-tools{flex:1 0 100%}.admin-command-row #closeAdmin{margin-left:0}.admin-title{font-size:13px}.login-panel strong{font-size:11px}.login-panel input{font-size:16px;min-width:55px}.login-panel .control{font-size:11px;padding:4px 6px}.login-panel:not([hidden]){gap:4px}.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:410px){.login-panel strong span{display:none}.login-panel .admin-actions{gap:3px}}
 @media(max-width:480px){#windowGrip{font-size:12px;gap:5px}#windowBar:not([hidden]){padding-inline:8px}}
+/* Unified viewport: the host owns an iframe's dimensions; the map never resizes its parent. */
+body.rg-fluid{--rg-map-height:360px;--rg-head:54px}
+body.rg-fluid.rg-window{padding-top:var(--rg-head)}
+.rg-fluid .page{min-height:calc(100vh - var(--rg-head));min-height:calc(100dvh - var(--rg-head));display:flex;flex-direction:column}
+.rg-fluid .panel:not(.expanded-panel) .frame{width:100%;max-width:none;align-self:stretch}
+.rg-fluid .panel:not(.expanded-panel) .map{height:var(--rg-map-height);min-height:160px;max-height:none}
+.rg-fluid .layout{min-width:0}
+.rg-fluid .floors,.rg-fluid .side-controls{max-height:calc(var(--rg-map-height) + 60px);overflow-y:auto;scrollbar-width:thin}
+.rg-fluid .site-footer{margin-top:auto}
+#windowBar button[hidden]{display:none}
+#windowGrip.rg-no-drag{cursor:default;touch-action:manipulation}
+@media(max-width:650px),(max-height:470px){
+ .rg-fluid .layout{grid-template-columns:41px minmax(0,1fr);grid-template-rows:auto auto;gap:5px}
+ .rg-fluid .floors{grid-column:1;grid-row:1/3;max-height:calc(var(--rg-map-height) + 55px);overflow-y:auto}
+ .rg-fluid .side-controls{grid-column:2;grid-row:1;flex-direction:row;align-items:center;gap:5px;max-height:none;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;padding:0 0 3px}
+ .rg-fluid .side-controls>*{flex:0 0 auto;min-width:max-content;white-space:nowrap}
+ .rg-fluid .side-button,.rg-fluid .codes-toggle{flex-direction:row;min-height:35px;padding:4px 7px;font-size:10px;gap:5px}
+ .rg-fluid .side-button svg{width:19px;height:19px}.rg-fluid .codes-toggle br{display:none}
+ .rg-fluid .map-column{grid-column:2;grid-row:2;width:100%;min-width:0}
+}
+@media(max-height:360px){body.rg-fluid{--rg-head:42px}#windowBar:not([hidden]){height:42px;min-height:42px;padding-block:3px}#windowBar button{width:30px;height:30px}.rg-fluid .page{padding-top:3px}.rg-fluid .profile-preview{margin-bottom:5px;gap:4px}}
 </style>
 </head>
 <body>
@@ -249,6 +270,7 @@ body.rg-window{padding-top:54px}
  <button type="button" id="windowExpand" aria-label="На весь экран" title="На весь экран">
   <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
  </button>
+ <button type="button" id="windowNewTab" aria-label="Открыть в новой вкладке" title="Открыть в новой вкладке" hidden><svg viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-10 10M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></button>
  <button type="button" id="windowClose" aria-label="Закрыть карту" title="Закрыть карту">
   <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
  </button>
@@ -372,7 +394,7 @@ body.rg-window{padding-top:54px}
 <div id="safetyLegend" class="safety-legend" hidden></div>
 <details class="floor-departments" id="floorDepartments"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg><span class="department-heading">Структурные подразделения<span id="floorDepartmentCaption" class="department-caption"></span></span><strong id="departmentFloor" class="department-floor"></strong><svg class="department-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="floorDepartmentList" class="floor-department-list"></div></details>
 </section>
-<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.5.2 · Сборка №73 (интеграция)</span></footer>
+<footer class="foot site-footer"><button class="control report-footer-button" id="reportOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12.5 7.5v4.5m0 3.2h.01"/></svg>Сообщить об ошибке</button><button class="control" id="toggleAdmin" type="button" aria-expanded="false" hidden>⚙ Администратор</button><span>0.5.3 · Сборка №74 (универсальная)</span></footer>
 </main>
 <dialog id="reportDialog" class="report-dialog" aria-labelledby="reportTitle">
 <div class="report-head"><h2 id="reportTitle">Сообщить об ошибке</h2><button class="control" id="reportCancel" type="button" aria-label="Закрыть">×</button></div>
@@ -400,7 +422,14 @@ const EMBEDDED_HOLIDAY_MODE = true;
 const SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const svg=$('map'),drawing=$('drawing');
 const BASE={x:0,y:0,w:1080,h:500};
-const RG_PORTAL_EMBED=window.parent!==window&&new URLSearchParams(location.search).get('rgEmbed')==='1';
+// The generator changes this literal for the protected VK artifact. It is not a URL option.
+const RG_RUNTIME = 'legacy';
+const RG_VK=RG_RUNTIME==='vk';
+const VK_BOOT=RG_VK?window.__RG_VK_BOOT:null;
+if(RG_VK){delete window.__RG_VK_BOOT;if(!VK_BOOT||typeof VK_BOOT.token!=='string'||!VK_BOOT.identity)throw Error('VK HR Tek session required')}
+const VK_IDENTITY=VK_BOOT?.identity;
+const RG_FRAMED=window.parent!==window;
+const RG_PORTAL_EMBED=!RG_VK&&RG_FRAMED&&new URLSearchParams(location.search).get('rgEmbed')==='1';
 const SHOW_SEAT_NOTES=false; // Re-enable when workplace-to-employee integration is available.
 const allFloors=[13,12,11,10,9,8,7,6,5,4,3,2,1,-1];
 const LAST_FLOOR_KEY='rg-layout-last-floor-v1';
@@ -408,7 +437,7 @@ function readLastFloor(){try{const raw=localStorage.getItem(LAST_FLOOR_KEY);if(r
 function rememberFloor(f){if(!allFloors.includes(f))return;try{if(localStorage.getItem(LAST_FLOOR_KEY)!==String(f))localStorage.setItem(LAST_FLOOR_KEY,String(f))}catch{}}
 let view={...BASE},floor=readLastFloor(),renderedFloor=null;
 let seats=[],zoneRefs=new Map(),flipped=false,selectedCode=null,targetCode=null,cardOpen=false,profile=null;
-const demoEmployees=RG_PORTAL_EMBED ? [] : [
+const demoEmployees=(RG_VK||RG_FRAMED) ? [] : [
  {
   "email": "employee1@example.com",
   "full_name": "Иванова Анна Сергеевна (демо)",
@@ -750,14 +779,14 @@ let directoryState=null,directoryPageSize=10;
 // Portal deployment: change enabled to true, keep secrets on the server.
 const RG_MAGNET_CONFIG=Object.freeze({enabled:false,base:'/api/rg-magnet',intervalMs:900000,demoFallback:false,reportsEnabled:false,reportsBase:'/api/reports',layoutBase:'/api/layout',layoutIntervalMs:60000});
 // Independent file-backed service; explicitly opt into local demo with ?demo=1.
-const RG_LOCAL_DEMO=location.protocol==='file:'||(/^https?:$/.test(location.protocol)&&!RG_PORTAL_EMBED&&new URLSearchParams(location.search).get('demo')==='1');
+const RG_LOCAL_DEMO=!RG_VK&&(location.protocol==='file:'||(/^https?:$/.test(location.protocol)&&!RG_FRAMED&&new URLSearchParams(location.search).get('demo')==='1'));
 // All portal/HTTP deployments are server mode irrespective of filename or URL rewrite.
 // A missing API is an offline state, never a fallback to local storage or a demo password.
-const RG_FILE_SERVER=!RG_MAGNET_CONFIG.enabled&&!RG_LOCAL_DEMO;
+const RG_FILE_SERVER=RG_VK||(!RG_MAGNET_CONFIG.enabled&&!RG_LOCAL_DEMO);
 function fileApiBase(){if(!RG_FILE_SERVER||!/^https?:$/.test(location.protocol))return '';try{const url=new URL(document.querySelector('meta[name="rg-map-api-base"]').content,location.href);if(url.origin!==location.origin||url.search||url.hash||url.username||url.password)return '';return url.pathname.replace(/\/?$/,'/')}catch{return ''}}
-const rgFile={token:'',base:fileApiBase(),refreshPromise:null};
+const rgFile={token:RG_VK?VK_BOOT.token:'',base:RG_VK?new URL('./api/',location.href).pathname:fileApiBase(),refreshPromise:null};
 const rgLayout={version:null,ready:false,saving:false,apply:null};
-const rgState={mode:(RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)?'loading':'demo',userId:'',employeeId:'',isAdmin:false,csrf:'',history:[],last:null,stats:null,busy:false,hasSnapshot:false,error:''};
+const rgState={mode:(RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)?'loading':'demo',userId:RG_VK?VK_IDENTITY.id:'',employeeId:'',isAdmin:RG_VK&&VK_IDENTITY.isAdmin===true,csrf:'',history:[],last:null,stats:null,busy:false,hasSnapshot:false,error:''};
 let employees=(RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)?[]:demoEmployees.map(p=>({...p,visibility:'full'}));
 const VISIBILITY={full:'Показывать всё',floor:'Только этаж',private:'Скрыть расположение',hidden:'Скрыть сотрудника'};
 function visibilityValue(v){const s=String(v??'').trim();if(!s)return 'full';if(Object.hasOwn(VISIBILITY,s))return s;const key=Object.keys(VISIBILITY).find(k=>VISIBILITY[k].toLowerCase()===s.toLowerCase());if(!key)throw Error('Неизвестный режим видимости: '+s);return key}
@@ -961,6 +990,7 @@ function searchSeat(raw){
  if(floor!==f){floor=f;selectedCode=null;render()}
  const s=findSeat(code);
  if(!s){message('Рабочее место не найдено.');return false}
+ if(!$('windowBar').hidden){$('windowSeat').textContent=code;$('windowSeat').hidden=false}
  $('mapPanel').hidden=false;
  selectedCode=code===targetCode?null:code;
  message('');paintSelection();showCard();
@@ -996,7 +1026,7 @@ function searchPeople(){
  const query=searchText($('employeeSearch').value);clearResults();message('');
  if(query==='?admin=1'){
   if(adminOpen){$('adminPanel').scrollIntoView({block:'start'});return}
-  $('employeeSearch').value='';$('adminLogin').hidden=false;$('adminLogin').scrollIntoView({block:'center'});$('adminPassword').focus();return;
+  $('employeeSearch').value='';if(RG_VK){if(rgState.isAdmin)setAdmin(true);else message('Нет прав администратора карты.');return} $('adminLogin').hidden=false;$('adminLogin').scrollIntoView({block:'center'});$('adminPassword').focus();return;
  }
  if(!query){message('Введите номер рабочего места.');return}
  if(!$('ed-bar').hidden||assigningSeat){message('Завершите редактирование перед поиском.');return}
@@ -1421,11 +1451,12 @@ function setAdmin(open){
   const p=profile;targetCode=null;selectedCode=null;cardOpen=false;profile=null;message('');$('employeeSearch').value='';$('mapPanel').hidden=false;render();
   if(p&&visibleLevel(p)!=='hidden'&&(!p.seat_code||seatFloor(p.seat_code)===floor)&&(p.location_floor==null||p.location_floor===floor))selectEmployee(p);else{showCard();updateQuickSelection()}
  }
- if(!open&&RG_FILE_SERVER){const oldToken=rgFile.token;rgFile.token='';rgState.isAdmin=false;if(oldToken)fileHttp('logout','POST',{},oldToken).catch(()=>{})}
+ if(!open&&RG_FILE_SERVER&&!RG_VK){const oldToken=rgFile.token;rgFile.token='';rgState.isAdmin=false;if(oldToken)fileHttp('logout','POST',{},oldToken).catch(()=>{})}
  invalidateViewport();
 }
 function cancelLogin(){loginToken++;$('adminLogin').hidden=true;$('adminPassword').value='';$('loginError').textContent='';$('loginSubmit').disabled=false}
 async function submitLogin(){
+ if(RG_VK){cancelLogin();if(rgState.isAdmin)setAdmin(true);else message('Нет прав администратора карты.');return}
  if(RG_MAGNET_CONFIG.enabled){cancelLogin();return;}
  const token=++loginToken,value=$('adminPassword').value;$('adminPassword').value='';$('loginSubmit').disabled=true;$('loginError').textContent='';
  try{const auth=RG_FILE_SERVER?await fileHttp('login','POST',{password:value}):null;
@@ -1491,7 +1522,7 @@ async function importFile(file){
 function initAdmin(){
  for(const f of [2,3,4,5,6,7,8,9,10]){const option=document.createElement('option');option.value=String(f);option.textContent=f+' этаж';$('adminFloor').append(option)}
  for(const [title,key] of EMPLOYEE_COLUMNS){const field=document.createElement('label');field.className='admin-field';field.textContent=title;const input=document.createElement(key==='visibility'?'select':'input');if(key==='visibility'){for(const [v,label] of Object.entries(VISIBILITY)){const option=document.createElement('option');option.value=v;option.textContent=label;input.append(option)}}else input.type='text';input.name=key;if(key==='email')input.type='email';if(key==='email'||key==='full_name')input.required=true;if(key==='birthday')input.placeholder='ДД.ММ';if(key==='seat_code')input.placeholder='6.082 или 6.04.14';field.append(input);$('adminFields').append(field);adminInputs[key]=input}
- $('toggleAdmin').onclick=()=>{if(adminOpen)setAdmin(false);else if(RG_MAGNET_CONFIG.enabled){if(rgState.isAdmin)setAdmin(true)}else{$('adminLogin').hidden=false;$('adminLogin').scrollIntoView({block:'center'});$('adminPassword').focus()}};$('closeAdmin').onclick=()=>setAdmin(false);$('adminLogin').addEventListener('submit',e=>{e.preventDefault();submitLogin()});$('loginCancel').onclick=cancelLogin;
+ $('toggleAdmin').onclick=()=>{if(adminOpen)setAdmin(false);else if(RG_MAGNET_CONFIG.enabled||RG_VK){if(rgState.isAdmin)setAdmin(true)}else{$('adminLogin').hidden=false;$('adminLogin').scrollIntoView({block:'center'});$('adminPassword').focus()}};$('closeAdmin').onclick=()=>setAdmin(false);$('adminLogin').addEventListener('submit',e=>{e.preventDefault();submitLogin()});$('loginCancel').onclick=cancelLogin;
  $('adminFloor').addEventListener('change',refreshAdmin);$('adminSearch').addEventListener('input',refreshAdmin);$('adminSort').addEventListener('change',refreshAdmin);$('adminStatsOpen').onclick=()=>{const open=$('adminStatsPanel').hidden;if(open)closeAdminSections('stats');showAdminStats(open)};$('employeeEditorOpen').onclick=()=>{const open=$('employeeEditorPanel').hidden;if(open)closeAdminSections('employees');setEmployeeEditor(open)};
  $('adminExport').onclick=exportEmployees;$('downloadTemplate').onclick=()=>{if(adminOpen)downloadWorkbook([],'employees_template.xlsx')};
  $('importEmployees').onclick=()=>$('xlsxFile').click();$('xlsxFile').addEventListener('change',e=>importFile(e.target.files[0]));
@@ -2250,7 +2281,7 @@ function reportText(v,max){return String(v??'').trim().slice(0,max)}
 function normalizeReport(r){
  if(!r||!Object.hasOwn(REPORT_TYPES,r.type)||typeof r.id!=='string'||!r.id||r.id.length>120||!['open','closed'].includes(r.status)||!Number.isFinite(Date.parse(r.createdAt)))throw Error('Некорректное обращение.');
  const comment=reportText(r.comment,2000);if(!comment)throw Error('Комментарий не заполнен.');
- return {id:r.id,type:r.type,status:r.status,createdAt:r.createdAt,comment,contact:reportText(r.contact,160),wrongCode:r.type==='seat'?reportText(r.wrongCode,64):'',rightCode:r.type==='seat'?reportText(r.rightCode,64):'',seatCode:r.type==='staff'?reportText(r.seatCode,64):'',closedAt:r.closedAt&&Number.isFinite(Date.parse(r.closedAt))?r.closedAt:''};
+ return {id:r.id,type:r.type,status:r.status,createdAt:r.createdAt,comment,contact:reportText(r.contact,160),wrongCode:r.type==='seat'?reportText(r.wrongCode,64):'',rightCode:r.type==='seat'?reportText(r.rightCode,64):'',seatCode:r.type==='staff'?reportText(r.seatCode,64):'',closedAt:r.closedAt&&Number.isFinite(Date.parse(r.closedAt))?r.closedAt:'',submittedBy:reportText(r.submittedBy,320),closedBy:reportText(r.closedBy,320)};
 }
 function checkedReports(rows){
  if(!Array.isArray(rows))throw Error('Хранилище вернуло неверный список обращений.');
@@ -2276,11 +2307,12 @@ function setReportType(type){
 }
 function rgOwnEmployee(){return RG_MAGNET_CONFIG.enabled&&rgState.userId&&rgState.employeeId&&['live','stale'].includes(rgState.mode)?employees.find(p=>p.employee_id===rgState.employeeId&&p.visibility!=='hidden')||null:null}
 function rgShowOwnWorkplace(){
+ if(RG_VK){if(!$('ed-bar').hidden)return false;const code=VK_IDENTITY.seatCode;if(!code){message('Ваше рабочее место пока не связано с учётной записью.');return false}$('employeeSearch').value=code;return searchSeat(code)}
  if(!RG_MAGNET_CONFIG.enabled||!rgState.userId||!$('ed-bar').hidden)return false;
  const p=rgOwnEmployee();if(!p){message(!rgState.hasSnapshot?'Кадровые данные недоступны. Повторите попытку после обновления.':!rgState.employeeId?'Учётная запись портала не связана с сотрудником 1С Магнит.':'Ваши данные не найдены в доступном кадровом реестре.');return false}
  return selectEmployee(p)
 }
-function rgOwnContact(){const p=rgOwnEmployee();return p?reportText(p.email||p.phone||p.full_name,160):''}
+function rgOwnContact(){if(RG_VK)return VK_IDENTITY.idType==='email'?reportText(VK_IDENTITY.id,160):'';const p=rgOwnEmployee();return p?reportText(p.email||p.phone||p.full_name,160):''}
 function openReport(){
  if(RG_MAGNET_CONFIG.enabled&&!reportAdapter){message('Корпоративная очередь обращений пока не подключена.');return;}
  if(RG_MAGNET_CONFIG.enabled&&!rgState.userId){message('Не удалось подтвердить корпоративную сессию.');return;}
@@ -2319,7 +2351,8 @@ function renderReports(){
   const fields=r.type==='seat'?[['Неправильный номер',r.wrongCode],['Правильный номер',r.rightCode]]:[['Рабочее место',r.seatCode]];
   for(const [name,value] of fields)if(value){const p=document.createElement('p');p.textContent=name+': '+value;item.append(p)}
   const p=document.createElement('p');p.textContent=r.comment;item.append(p);if(r.contact){const contact=document.createElement('p');contact.textContent='Контакт для уточнений: '+r.contact;item.append(contact)}
-  const meta=document.createElement('small');meta.className='admin-note';meta.textContent=r.status==='open'?'Новое':'Обработано'+(r.closedAt?' · '+new Date(r.closedAt).toLocaleString('ru-RU'):'');item.append(meta);
+  if(r.submittedBy){const author=document.createElement('p');author.textContent='Подтверждённый автор: '+r.submittedBy;item.append(author)}
+  const meta=document.createElement('small');meta.className='admin-note';meta.textContent=r.status==='open'?'Новое':'Обработано'+(r.closedAt?' · '+new Date(r.closedAt).toLocaleString('ru-RU'):'')+(r.closedBy?' · '+r.closedBy:'');item.append(meta);
   const actions=document.createElement('div');actions.className='admin-actions';const b=document.createElement('button');b.type='button';b.className='control';b.textContent=r.status==='open'?'Отметить обработанным':'Вернуть в новые';b.onclick=async()=>{b.disabled=true;await changeReportStatus(r.id,r.status==='open'?'closed':'open');b.disabled=false};actions.append(b);item.append(actions);list.append(item);
  }
 }
@@ -2368,11 +2401,11 @@ function toggleExpanded(force){
  $('full').textContent=next?'Закрыть полный экран':'Открыть во весь экран';$('full').setAttribute('aria-pressed',String(next));invalidateViewport();
  requestAnimationFrame(()=>{measureViewport();if(selectedCode)keepNoteZoneVisible();else apply()});
 }
-$('full').hidden=RG_PORTAL_EMBED;
-$('full').onclick=()=>{if(!RG_PORTAL_EMBED)toggleExpanded()};
+$('full').hidden=!RG_LOCAL_DEMO;
+$('full').onclick=()=>{if(RG_LOCAL_DEMO)toggleExpanded()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reportDialog').open)toggleExpanded(false)});
 renderQuickPeople();
-const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED_LOCAL_MODEL){try{loadLocalFloor(EMBEDDED_LOCAL_MODEL);$('unloadFloorModel').hidden=true;$('loadFloorModel').hidden=true;$('saveLocalHtml').hidden=true;setEmployees((RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)?[]:demoEmployees.filter(p=>validMappedSeat(p.seat_code)));if(initialEmail)showEmployee(initialEmail);else{profile=null;targetCode=null;selectedCode=null;cardOpen=false;$('employeeSearch').value='';render();updateQuickSelection()}}catch(err){render();message(err.message)}}else if(initialEmail){render();showEmployee(initialEmail)}else{$('employeeSearch').value='';render();updateQuickSelection()}
+const initialEmail=RG_VK?null:new URLSearchParams(location.search).get('email');if(EMBEDDED_LOCAL_MODEL){try{loadLocalFloor(EMBEDDED_LOCAL_MODEL);$('unloadFloorModel').hidden=true;$('loadFloorModel').hidden=true;$('saveLocalHtml').hidden=true;setEmployees((RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)?[]:demoEmployees.filter(p=>validMappedSeat(p.seat_code)));if(initialEmail)showEmployee(initialEmail);else{profile=null;targetCode=null;selectedCode=null;cardOpen=false;$('employeeSearch').value='';render();updateQuickSelection()}}catch(err){render();message(err.message)}}else if(initialEmail){render();showEmployee(initialEmail)}else{$('employeeSearch').value='';render();updateQuickSelection()}
 
 (function editorBoot(){
  const clone=o=>JSON.parse(JSON.stringify(o)), $e=id=>document.getElementById('ed-'+id);
@@ -2546,7 +2579,7 @@ const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED
  const initialCodes=new Map([...localModels.values()].flatMap(m=>[...m.desks,...(m.secretaries||[])].filter(o=>o.code).map(o=>[o.id,o.code])));
  function draft(){return {schema:2,numberingRevision:39,assistantRevision:41,roomRevision:44,geometryRevision:63,stamp:Date.now(),floors:[...localModels.values()].map(m=>{const v=clone(m);delete v.individualFloors;delete v.typicalFloors;delete v.secondFloorOutline;return v}),renames:[...localModels.values()].flatMap(m=>[...m.desks,...(m.secretaries||[])].filter(o=>initialCodes.has(o.id)&&o.code!==initialCodes.get(o.id)).map(o=>[initialCodes.get(o.id),o.code]))}}
  function saveDraft(){if((RG_MAGNET_CONFIG.enabled||RG_FILE_SERVER)){adminMessage('Для рабочего режима требуется серверное сохранение.');return}try{const d=draft();localStorage.setItem(KEY,JSON.stringify(d));adminMessage('Планировка сохранена в браузере. Для переноса скачайте обновлённый HTML.')}catch(err){adminMessage('Не удалось сохранить в браузере. Скачайте HTML: '+err.message)}}
- async function downloadDraft(){if(!adminOpen)return;let d=draft();if(RG_FILE_SERVER){try{d=(await fileHttp('layout')).layout;prepareBackup(d)}catch(e){backupStatus('Не удалось получить актуальный HTML: '+e.message);return}}const json=JSON.stringify(d).replace(/</g,'\\u003c'),output=SOURCE_HTML.replace(/^const EMBEDDED_EDITOR_STATE = .*;$/m,()=> 'const EMBEDDED_EDITOR_STATE = '+json+';').replace(/^const EMBEDDED_HOLIDAY_MODE = (true|false);$/m,()=> 'const EMBEDDED_HOLIDAY_MODE = '+Boolean($('holidayMode')?.checked)+';');if(output===SOURCE_HTML){adminMessage('Не удалось встроить планировку.');return}const url=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=RG_FILE_SERVER?'RGmap.html':'index.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ async function downloadDraft(){if(RG_VK){if(!adminOpen||open)return;try{const data=await fileHttp('export/html');if(!data||typeof data.html!=='string')throw Error('Некорректный экспорт');const url=URL.createObjectURL(new Blob([data.html],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='index.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);backupStatus('Автономная копия скачана; храните только в разрешённой инфраструктуре.')}catch(e){backupStatus('Не удалось скачать HTML: '+e.message)};return}if(!adminOpen)return;let d=draft();if(RG_FILE_SERVER){try{d=(await fileHttp('layout')).layout;prepareBackup(d)}catch(e){backupStatus('Не удалось получить актуальный HTML: '+e.message);return}}const json=JSON.stringify(d).replace(/</g,'\\u003c'),output=SOURCE_HTML.replace(/^const EMBEDDED_EDITOR_STATE = .*;$/m,()=> 'const EMBEDDED_EDITOR_STATE = '+json+';').replace(/^const EMBEDDED_HOLIDAY_MODE = (true|false);$/m,()=> 'const EMBEDDED_HOLIDAY_MODE = '+Boolean($('holidayMode')?.checked)+';');if(output===SOURCE_HTML){adminMessage('Не удалось встроить планировку.');return}const url=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=RG_FILE_SERVER?'RGmap.html':'index.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 
  function parseLayoutBackup(raw){
  const t=raw.replace(/^\uFEFF/,'').trim();let data;
@@ -2561,7 +2594,7 @@ const initialEmail=new URLSearchParams(location.search).get('email');if(EMBEDDED
  return data
 }
  function backupStatus(t){$e('backup-status').textContent=t||''}
- async function downloadJsonBackup(){if(!adminOpen)return;let d=draft();if(RG_FILE_SERVER&&!open){try{d=(await fileHttp('layout')).layout;prepareBackup(d)}catch(e){backupStatus('Не удалось получить актуальный JSON: '+e.message);return}}const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=RG_FILE_SERVER&&!open?'layout.json':'office-layout-'+new Date(d.stamp).toISOString().slice(0,19).replace(/:/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);backupStatus('JSON подготовлен к скачиванию.')}
+ async function downloadJsonBackup(){if(!adminOpen)return;if(RG_VK){if(open)return;try{const data=await fileHttp('export/layout');prepareBackup(data.layout);const url=URL.createObjectURL(new Blob([JSON.stringify(data.layout,null,2)],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='office-layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);backupStatus('JSON выгружен с сервера.')}catch(e){backupStatus('Не удалось выгрузить JSON: '+e.message)}return}let d=draft();if(RG_FILE_SERVER&&!open){try{d=(await fileHttp('layout')).layout;prepareBackup(d)}catch(e){backupStatus('Не удалось получить актуальный JSON: '+e.message);return}}const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=RG_FILE_SERVER&&!open?'layout.json':'office-layout-'+new Date(d.stamp).toISOString().slice(0,19).replace(/:/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);backupStatus('JSON подготовлен к скачиванию.')}
  function prepareBackup(d){d=migrateGeometry63(d);if(!d||d.schema!==2||d.floors.length!==localModels.size)throw Error('Количество этажей в резервной копии не совпадает.');const next=new Map();for(const m of d.floors){if(!m||!localModels.has(m.floor)||next.has(m.floor))throw Error('Неверный или повторный этаж.');check(m);next.set(m.floor,m)}return next}
  async function importLayoutBackup(file){
   if(!file||!adminOpen||open)return;
@@ -3070,8 +3103,8 @@ function rgUI(){
  $('rgLastSync').textContent='Последняя синхронизация: '+(rgState.last?new Date(rgState.last).toLocaleString('ru-RU'):'не выполнялась');
  $('rgCheck').disabled=rgState.busy;$('rgRefresh').disabled=rgState.busy;
  $('rgIntegrationMessage').textContent=rgState.error||(!RG_MAGNET_CONFIG.enabled?'Разработчику: настройте серверный API и включите RG_MAGNET_CONFIG.enabled.':'Кадровый реестр доступен только для чтения; изменения выполняются в 1С Магнит.');
- $('toggleAdmin').hidden=true;
- $('myWorkplace').hidden=!RG_MAGNET_CONFIG.enabled||!rgState.userId||demo;
+ $('toggleAdmin').hidden=!(RG_VK&&rgState.isAdmin);
+ $('myWorkplace').hidden=RG_VK?!VK_IDENTITY.seatCode:(!RG_MAGNET_CONFIG.enabled||!rgState.userId||demo);
  renderQuickPeople();
 }
 function rgClearIdentity(){
@@ -3079,14 +3112,28 @@ function rgClearIdentity(){
  for(const id of ['reportWrong','reportRight','reportStaffCode','reportSeatComment','reportStaffComment','reportContact'])$(id).value='';
  reportPendingId=null;if($('reportDialog').open)$('reportDialog').close();$('myWorkplace').hidden=true;
 }
+function lockVkSession(detail){
+ if(!rgFile.token)return;
+ rgFile.token='';rgState.isAdmin=false;rgLayout.ready=false;
+ // Do not continue serving data after authentication failure; the SDK starts again on reload.
+ const lock=document.createElement('div');lock.id='vk-session-lock';lock.setAttribute('role','alert');
+ lock.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#f4f7fb;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;color:#173357;font:16px system-ui';
+ const title=document.createElement('strong');title.textContent='Не удалось подтвердить сессию VK HR Tek';
+ const msg=document.createElement('p');msg.textContent=detail;
+ const retry=document.createElement('button');retry.type='button';retry.textContent='Повторить подключение';retry.onclick=()=>location.reload();
+ for(const child of [...document.body.children])child.inert=true;
+ for(const d of document.querySelectorAll('dialog[open]'))d.close();
+ document.body.append(lock);lock.inert=false;retry.focus();
+}
 async function fileHttp(endpoint,method='GET',body,token=rgFile.token){
+ if(RG_VK&&!token)throw Error('Сессия VK HR Tek недоступна. Обновите виджет.');
  if(!rgFile.base)throw Error('Серверный API не настроен. Обратитесь в ИТ.');
  const u=new URL(rgFile.base+endpoint,location.origin);
  if(u.origin!==location.origin)throw Error('Неверный адрес API');
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
  try{
   const response=await fetch(u,{method,credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal,headers:{Accept:'application/json','X-RG-Map':'1',...(token?{Authorization:'Bearer '+token}:{}),...(method!=='GET'?{'Content-Type':'application/json'}:{})},...(method!=='GET'?{body:JSON.stringify(body??{})}:{})});
-  if(!response.ok){let detail='HTTP '+response.status;try{const p=await response.json();if(typeof p.error==='string')detail=p.error}catch{}const e=Error(detail);e.status=response.status;throw e}
+  if(!response.ok){let detail='HTTP '+response.status,code='';try{const p=await response.json();if(typeof p.error==='string')detail=p.error;code=p.code||''}catch{}const e=Error(detail);e.status=response.status;e.code=code;if(RG_VK&&(response.status===401||code==='VK_TOKEN_INVALID'||code==='VK_VALIDATION_UNAVAILABLE'))lockVkSession(detail);throw e}
   if(response.status===204)return null;
   if(!/^application\/json(?:;|$)/i.test(response.headers.get('content-type')||''))throw Error('Сервер вернул не JSON. Проверьте подключение API карты.');
   return await response.json();
@@ -3157,7 +3204,7 @@ async function refreshFileLayout(){
    const selected=selectedCode||targetCode;
    const changed=await syncCorporateLayout();
    if(changed&&selected)searchSeat(selected);
-   $('rgDataNotice').hidden=true;adminConnection('online');if(adminOpen)refreshAdmin();return true;
+   $('rgDataNotice').hidden=true;adminConnection('online');if(RG_VK)rgState.mode='live';if(adminOpen)refreshAdmin();return true;
   }catch(e){adminConnection('offline');$('rgDataNotice').hidden=false;$('rgDataNotice').textContent='Серверное хранилище недоступно. Показана '+(rgLayout.version?'последняя загруженная':'резервная')+' схема. Сохранение отключено. '+(e.message||'')+' Обратитесь в ИТ.';return false}
   finally{rgState.busy=false;rgFile.refreshPromise=null}
  })();rgFile.refreshPromise=task;return task;
@@ -3207,7 +3254,7 @@ if(RG_MAGNET_CONFIG.enabled){
  rgRefresh(false);setInterval(()=>rgRefresh(false),RG_MAGNET_CONFIG.intervalMs);setInterval(()=>rgRefresh(false,true),RG_MAGNET_CONFIG.layoutIntervalMs);
 }
 rgUI();
-if(new URLSearchParams(location.search).get('admin')==='1'&&!adminOpen){$('adminLogin').hidden=false;}
+if(!RG_VK&&new URLSearchParams(location.search).get('admin')==='1'&&!adminOpen){$('adminLogin').hidden=false;}
 // Portal deep link: resolve only after embedded geometry and saved drafts are loaded.
 if(RG_PORTAL_EMBED){
  const params=new URLSearchParams(location.search);
@@ -3260,6 +3307,45 @@ if(RG_PORTAL_EMBED){
   else send('rg-map-escape');
  },true);
 }
+// Any portal viewport, including an independently sized iframe or a new tab.
+if(!RG_LOCAL_DEMO){
+ document.body.classList.add('rg-fluid','rg-window');
+ $('windowBar').hidden=false;
+ const params=new URLSearchParams(location.search),grip=$('windowGrip'),expand=$('windowExpand');
+ $('windowSeat').textContent=normalizeCode(params.get('seat'))||'';
+ $('windowSeat').hidden=!$('windowSeat').textContent;
+ if(!RG_PORTAL_EMBED){
+  grip.classList.add('rg-no-drag');grip.removeAttribute('title');
+  $('windowClose').hidden=true;
+  expand.hidden=!RG_FRAMED||!document.fullscreenEnabled;
+  expand.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{message('Полноэкранный режим ограничен настройками портала.')}};
+  document.addEventListener('fullscreenchange',()=>{expand.title=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';expand.setAttribute('aria-label',expand.title)});
+  if(RG_VK&&RG_FRAMED&&typeof VK_BOOT.openTab==='function'){
+   $('windowNewTab').hidden=false;
+   $('windowNewTab').onclick=()=>{try{VK_BOOT.openTab(selectedCode||targetCode||normalizeCode(params.get('seat')))}catch(e){message(e.message||'Не удалось открыть новую вкладку.')}};
+  }
+ }
+ // Calculate the actual remaining height from the iframe's own viewport. Header,
+ // search, admin sections and bottom controls can change height independently.
+ let fluidFrame=null,lastHeight=0;
+ const scheduleFluid=()=>{if(fluidFrame!==null)return;fluidFrame=requestAnimationFrame(()=>{
+  fluidFrame=null;const panel=$('mapPanel');if(panel.hidden||panel.classList.contains('expanded-panel'))return;
+  const frame=$('frame'),r=frame.getBoundingClientRect();if(!r.width)return;
+  const top=r.top+window.scrollY;
+  const height=e=>e&&!e.hidden?e.getBoundingClientRect().height:0;
+  const bottom=height(panel.querySelector('.toolbar'))+height($('safetyLegend'))+height($('floorDepartments'))+height(document.querySelector('.site-footer'))+32;
+  const available=Math.max(160,Math.floor(window.innerHeight-top-bottom));
+  if(available!==lastHeight){lastHeight=available;document.body.style.setProperty('--rg-map-height',available+'px');invalidateViewport()}
+ })};
+ window.addEventListener('resize',scheduleFluid,{passive:true});
+ window.visualViewport?.addEventListener('resize',scheduleFluid,{passive:true});
+ document.addEventListener('fullscreenchange',scheduleFluid);
+ if(typeof ResizeObserver!=='undefined'){
+  const resize=new ResizeObserver(scheduleFluid);
+  for(const node of [$('windowBar'),document.querySelector('.profile-preview'),$('adminPanel'),$('mapPanel'),$('ed-bar'),$('frame'),$('floorDepartments'),$('safetyLegend'),document.querySelector('.site-footer'),document.querySelector('.toolbar'),document.querySelector('.side-controls')])if(node)resize.observe(node);
+ }
+ scheduleFluid();
+}
 const initialSeat=new URLSearchParams(location.search).get('seat');
 function focusInitialSeat(){
  if(initialSeat===null)return;
@@ -3268,7 +3354,8 @@ function focusInitialSeat(){
  requestAnimationFrame(()=>searchSeat(initialSeat));
 }
 if(RG_FILE_SERVER){
- $('adminModeNote').hidden=true;$('loginDemoNote').hidden=true;adminConnection('loading');
+ $('adminModeNote').hidden=!RG_VK;$('loginDemoNote').hidden=true;adminConnection('loading');
+ if(RG_VK){$('adminLogin').hidden=true;$('adminLogin').inert=true;$('adminModeNote').textContent='VK HR Tek: доступ подтверждён сервером. Планировка и обращения сохраняются централизованно.';$('closeAdmin').textContent='Закрыть';document.querySelector('.profile-preview')?.setAttribute('aria-label','Поиск рабочего места');}
  $('employeeEditorOpen').hidden=true;$('ed-download').hidden=true;
  for(const id of ['loadFloorModel','unloadFloorModel','saveLocalHtml','exportEmployees'])$(id).hidden=true;
  $('rgDataNotice').hidden=false;$('rgDataNotice').textContent='Загружаем актуальную планировку…';
@@ -3277,8 +3364,9 @@ if(RG_FILE_SERVER){
   list:()=>fileHttp('reports'),
   setStatus:(id,status)=>fileHttp('reports/'+encodeURIComponent(id),'PATCH',{status})
  });
- const refreshPortal=()=>{if(!document.hidden){refreshFileLayout();if(adminOpen&&!reportBusy)refreshReports()}};
- refreshFileLayout().then(focusInitialSeat);setInterval(refreshPortal,15000);document.addEventListener('visibilitychange',refreshPortal);window.addEventListener('focus',refreshPortal);
+ const refreshPortal=()=>{if(!document.hidden&&(!RG_VK||rgFile.token)){refreshFileLayout();if(adminOpen&&!reportBusy)refreshReports()}};
+ refreshFileLayout().then(ok=>{if(RG_VK&&!rgFile.token)return;focusInitialSeat();if(RG_VK&&ok&&rgState.isAdmin&&new URLSearchParams(location.search).get('admin')==='1')setAdmin(true)});
+ setInterval(refreshPortal,RG_VK?60000:15000);document.addEventListener('visibilitychange',refreshPortal);window.addEventListener('focus',refreshPortal);
 }else{if(RG_LOCAL_DEMO){$('ed-download').hidden=false;$('adminConnection').dataset.state='offline';$('adminConnection').textContent='Демо · локально';$('adminModeNote').hidden=false}focusInitialSeat();}
 </script>
 </body>
